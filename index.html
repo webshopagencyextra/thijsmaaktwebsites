@@ -1591,6 +1591,7 @@ html:not(.p-over) #over,.p-over :is(#film,#vraag,#resultaat,#klanten,#bel,#werk,
 .mo .ft-i .ft-k,.mo .ft-r svg{border-radius:0}
 @media(max-width:560px){.ft-i .ft-k{flex:1 0 100%;justify-content:center}.ft-r{flex:1}}
 @media(prefers-reduced-motion:reduce){#film{height:830vh}.slt,.wlk.on,.bst.on .b3,.b3>span{animation:none}.slt{color:#fff;background:none}.bst.on .b3{opacity:1;transform:translate3d(calc(var(--x)*var(--bu)),calc(var(--y)*var(--bu)),var(--z)) scale(var(--s))}.b3>span{transform:rotateY(var(--ry)) rotateX(var(--rx))}}
+#contact{scroll-margin-top:76px}
 </style>
 <style>
 /* ===== round 35: a graph anybody can read, the laptop drops in, shop messages, a daydream ===== */
@@ -2814,7 +2815,7 @@ document.addEventListener('click', e => {
   const id = a.getAttribute('href'), el = id === '#top' ? null : $(id);
   if (id !== '#top' && !el) return;
   e.preventDefault();
-  if (lenis) lenis.scrollTo(el || 0, { immediate: true });
+  if (lenis) lenis.scrollTo(el || 0, { immediate: true, offset: el && el.id === 'contact' ? -76 : 0 });
   else if (el) el.scrollIntoView(); else scrollTo(0, 0);
 });
 
