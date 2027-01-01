@@ -152,6 +152,7 @@ document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListen
 /* Scrollen schuift de websites achter het hoofd langs, het gezicht draait de andere kant op. De muis geeft alles een klein zetje */
 (() => {
   /* de websites in de ring: beeld van 1024 x 554 in assets/bio. Meer of minder mag, maar houd PER_RIJ gelijk aan het aantal of lager */
+  const NAMEN = ['Brilsz', 'Waalfront', 'Indra Hunze', 'Van Ree', 'Ducati Deskundige', 'Barista Jordy', 'Loolaan Royaal', 'Seru', 'Beeman Productions', 'De Bondt Transport', 'Mr. Lahmacun'];   // zelfde volgorde, staat in het tabblad
   const WEBSITES = ['brilsz', 'waalfront', 'indra-hunze', 'van-ree', '3xd4u', 'barista-jordy', 'loolaan-royaal', 'seru', 'beeman', 'de-bondt', 'mr-lahmacun'].map(n => `/assets/bio/${n}.webp`);
   const PER_RIJ = 9, RIJEN = 5, TAU = Math.PI * 2, STAP = TAU / PER_RIJ, PER_SCHERM = TAU / 6;   // zes schermen scrollen is een hele ronde
   const stil = matchMedia('(prefers-reduced-motion:reduce)'), klem = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -163,6 +164,20 @@ document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListen
   };
   const textuur = gl => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v)); return t; };
   const laadBeeld = src => new Promise((ja, nee) => { const i = new Image(); i.onload = () => ja(i); i.onerror = nee; i.src = src; });
+
+  /* browserbalk boven een website: tabblad, adresbalk en knopjes zoals in Chrome */
+  const BALK = 92, letter = document.fonts.load('600 21px Madefor').catch(() => {});
+  const inBrowser = async (beeld, naam) => {
+    await letter; const c = document.createElement('canvas'); c.width = 1024; c.height = 554 + BALK; const x = c.getContext('2d');
+    const vak = (a, b, w, h, r, k) => { x.fillStyle = k; x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h); x.fill(); }, rond = (a, b, r, k) => { x.fillStyle = k; x.beginPath(); x.arc(a, b, r, 0, TAU); x.fill(); };
+    x.fillStyle = '#8d929a'; x.fillRect(0, 0, 1024, BALK); [['#ff5f57', 26], ['#febc2e', 52], ['#28c840', 78]].forEach(([k, a]) => rond(a, 23, 8, k));
+    vak(108, 8, 300, 50, 12, '#fff'); rond(132, 26, 8, '#FF7A1A'); x.fillStyle = '#1f1f1f'; x.font = '600 21px Madefor,sans-serif'; x.textBaseline = 'middle'; x.fillText(naam, 150, 27, 216);
+    x.lineCap = x.lineJoin = 'round'; x.lineWidth = 2.6; x.strokeStyle = '#5f6368'; const lijn = (...p) => { x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
+    lijn([382, 21], [392, 31]); lijn([392, 21], [382, 31]); x.strokeStyle = '#33363b'; lijn([430, 17], [430, 33]); lijn([422, 25], [438, 25]);
+    x.strokeStyle = '#5f6368'; x.fillStyle = '#fff'; x.fillRect(0, 44, 1024, BALK - 44); lijn([34, 60], [26, 68], [34, 76]); lijn([26, 68], [44, 68]); x.beginPath(); x.arc(78, 68, 9, 0.5, 5.4); x.stroke(); lijn([86, 56], [86, 63], [79, 63]);
+    vak(112, 51, 840, 34, 17, '#e6e9ee'); vak(130, 65, 15, 12, 2, '#5f6368'); x.beginPath(); x.arc(137.5, 65, 5, Math.PI, 0); x.stroke(); vak(160, 64, 210, 8, 4, '#a3a8af');
+    [60, 68, 76].forEach(b => rond(986, b, 2.6, '#5f6368')); x.drawImage(beeld, 0, BALK, 1024, 554); return c;
+  };
 
   /* ---- websites: rijen op de binnenkant van een trommel ---- */
   const ruimte = document.getElementById('ruimte');
@@ -177,18 +192,18 @@ document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListen
     const gl = ruimte.getContext('webgl2', { alpha: true, antialias: true }); if (!gl) throw 0;
     /* m = straal, camera, kaartbreedte. De strook is groter dan de kaart, in de rand valt een zachte schaduw */
     const u = programma(gl, `in vec2 q;uniform vec2 k;uniform vec3 m;uniform vec2 s;out vec2 v;out float l;out float c;
-      void main(){vec2 g=q*vec2(1.3,1.62);float a=k.x-g.x*m.z/m.x;float z=m.x-m.x*cos(a);vec2 p=vec2(-m.x*sin(a),k.y+g.y*m.z*.541);float w=(m.y-z)/m.y;
+      void main(){vec2 g=q*vec2(1.3,1.62);float a=k.x-g.x*m.z/m.x;float z=m.x-m.x*cos(a);vec2 p=vec2(-m.x*sin(a),k.y+g.y*m.z*.631);float w=(m.y-z)/m.y;
       v=g;c=a;l=smoothstep(.02,.3,w);gl_Position=vec4(p.x*2./s.x,-p.y*2./s.y,0.,w);}`,
       `precision highp float;in vec2 v;in float l;in float c;uniform sampler2D t;uniform float a;uniform float g;out vec4 o;
       float vak(vec2 p,vec2 h,float r){vec2 d=abs(p)-h+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
-      void main(){vec2 p=v*vec2(1.,.541);float d=vak(p,vec2(.5,.2705),.012);float e=fwidth(d);float f=1.-smoothstep(-e,e*.35,d);
-      float h=vak(p-vec2(0.,.03),vec2(.47,.245),.03);float w=mix(.1,.24,g)*pow(1.-smoothstep(-.03,.125,h),2.);
-      vec3 k=texture(t,v+.5).rgb;k=mix(vec3(dot(k,vec3(.3,.59,.11))),k,g*.85);k=mix(vec3(.815),k,mix(.3,.78,g));o=vec4(k*f,f+(1.-f)*w)*a*l;}`);
+      void main(){vec2 p=v*vec2(1.,.631);float d=vak(p,vec2(.5,.3155),.018);float e=fwidth(d);float f=1.-smoothstep(-e,e*.35,d);
+      float h=vak(p-vec2(0.,.03),vec2(.47,.29),.03);float w=mix(.1,.24,g)*pow(1.-smoothstep(-.03,.125,h),2.);
+      vec3 k=texture(t,v+.5).rgb;k=mix(vec3(dot(k,vec3(.3,.59,.11))),k,g*.85);k=mix(vec3(.815),k,mix(mix(.3,.78,g),mix(.66,.9,g),step(v.y,-.3576)));o=vec4(k*f,f+(1.-f)*w)*a*l;}`);
     const punten = []; for (let i = 0; i <= 12; i++) punten.push(i / 12 - 0.5, -0.5, i / 12 - 0.5, 0.5);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(punten), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);                       // sites overlappen niet, dus sluitertijd = gewoon optellen
     const scherp = gl.getExtension('EXT_texture_filter_anisotropic');
-    const texen = WEBSITES.map(src => { const o = { t: textuur(gl), af: 0 }; laadBeeld(src).then(i => {
+    const texen = WEBSITES.map((src, w) => { const o = { t: textuur(gl), af: 0 }; laadBeeld(src).then(i => inBrowser(i, NAMEN[w])).then(i => {
       gl.bindTexture(gl.TEXTURE_2D, o.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (scherp) gl.texParameteri(gl.TEXTURE_2D, scherp.TEXTURE_MAX_ANISOTROPY_EXT, 16); o.af = performance.now(); }).catch(() => {}); return o; });
     tekenSites = (hoek, op, dHoek, dOp, gloed) => {
