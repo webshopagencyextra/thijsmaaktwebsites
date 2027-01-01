@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thijs maakt websites | Alle links</title>
+<meta name="description" content="Vraag een gratis websiteconcept aan, bekijk ons portfolio of neem direct contact op met Thijs.">
+<link rel="canonical" href="https://thijsmaaktwebsites.nl/bio">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:url" content="https://thijsmaaktwebsites.nl/bio"><meta property="og:title" content="Thijs maakt websites"><meta property="og:description" content="Vraag een gratis websiteconcept aan, bekijk ons portfolio of neem direct contact op."><meta property="og:image" content="https://thijsmaaktwebsites.nl/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/madefor.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#cdcdcd">
+<style>
+@font-face{font-family:Madefor;src:url(/assets/madefor.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--grijs:#cdcdcd;--wit:#f0f0f0;--oranje:#FF7A1A;--uit:cubic-bezier(.22,1,.36,1);--w:min(100vw - 36px,520px)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;background:var(--grijs);-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100svh;background:var(--grijs) url(/assets/lucht.webp) 50% 0/cover;color:#000;font:500 17px/1.3 Madefor,system-ui,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}button,input{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{position:relative;width:var(--w);margin:0 auto;padding:max(22px,env(safe-area-inset-top)) 0 max(26px,env(safe-area-inset-bottom))}
+
+/* naam achter het hoofd, net als op de homepage */
+h1{margin:0;font-weight:700;line-height:.9;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
+h1 span{display:block;letter-spacing:-.055em}
+h1 .a{font-size:calc(var(--w)/6.56)}
+h1 .b{font-size:calc(var(--w)/4.94);background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.foto{display:block;position:relative;width:calc(var(--w)*1.16);height:auto;margin:calc(var(--w)*-.07) 0 calc(var(--w)*-.29) calc(var(--w)*-.08);pointer-events:none;-webkit-mask:linear-gradient(#000 72%,transparent 99%);mask:linear-gradient(#000 72%,transparent 99%)}
+
+/* knoppen */
+ul{margin:0;padding:0;list-style:none}
+.knoppen{position:relative;display:grid;gap:8px}
+.rij{display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:12px;width:100%;min-height:62px;padding:9px 14px 9px 9px;border:0;border-radius:0;background:var(--wit);text-align:left;font-size:clamp(15px,4.25vw,18px);font-weight:600;box-shadow:0 10px 24px -12px rgba(0,0,0,.45);transition:transform .3s var(--uit),background .2s}
+.rij small{display:block;font-size:14px;font-weight:500;opacity:.78}
+.vak{display:grid;place-items:center;width:44px;height:44px;background:var(--grijs)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vak svg{width:22px;height:22px}.eind{width:18px;height:18px}
+.hoofd{background:var(--oranje)}.hoofd .vak{background:#fff}
+.zwart{background:#000;color:#fff}.zwart .vak{background:#262626}
+.rij:active{transform:scale(.985)}
+@media(hover:hover){.rij:hover{background:#fff}.hoofd:hover{background:#ff8f3d}.zwart:hover{background:#1c1c1c}.rij .schuin{transition:transform .3s var(--uit)}.rij:hover .schuin{transform:translate(3px,-3px)}}
+.plus{transition:transform .4s var(--uit)}[aria-expanded=true] .plus{transform:rotate(45deg)}
+
+/* uitklappen */
+.klap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--uit),visibility 0s .45s}
+.klap>div{overflow:hidden}
+.open>.klap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--uit),visibility 0s}
+.drie{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:4px}
+.drie a{display:grid;justify-items:center;gap:8px;padding:14px 6px 12px;background:var(--wit);font-size:16px;font-weight:600;transition:background .2s}
+.drie a:active{background:#fff}.drie .vak{border-radius:50%}.drie .app{background:#25D366}
+@media(hover:hover){.drie a:hover{background:#fff}}
+.klap a:focus-visible,.klap input:focus-visible,.klap button:focus-visible{outline-offset:-3px}
+form{display:grid;gap:4px;padding-top:4px}
+form input{width:100%;height:54px;padding:0 16px;border:0;border-radius:0;background:var(--wit);font-size:17px;-webkit-appearance:none;appearance:none}
+form input::placeholder{color:#595959;opacity:1}
+form input:-webkit-autofill{-webkit-text-fill-color:#000;box-shadow:inset 0 0 0 99px var(--wit)}
+form button{height:54px;border:0;border-radius:0;background:#000;color:#fff;font-weight:600}
+form button:disabled{opacity:.6}
+.meld{margin:0;padding:12px 16px;background:var(--wit)}.meld:empty{display:none}.meld a{text-decoration:underline;text-underline-offset:.2em}
+.klaar input,.klaar button{display:none}
+
+.volg{display:flex;justify-content:center;gap:4px;margin-top:16px}
+.volg a{display:grid;place-items:center;width:48px;height:48px;transition:background .2s}
+.volg svg{width:24px;height:24px}
+.site{display:block;width:max-content;margin:2px auto 0;padding:10px;font-size:15px;color:#2e2e2e}
+.site b{font-weight:700;color:#000}
+@media(hover:hover){.volg a:hover{background:var(--wit)}.site:hover{text-decoration:underline;text-underline-offset:.25em}}
+
+@media(prefers-reduced-motion:no-preference){
+  .foto{animation:op .9s var(--uit) backwards}
+  .knoppen>li{animation:op .7s var(--uit) backwards;animation-delay:calc(.12s + var(--i)*.07s)}
+  @keyframes op{from{opacity:0;transform:translateY(28px)}}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <h1><span class="a">Thijs maakt</span> <span class="b">websites</span></h1>
+  <img class="foto" src="/assets/bio-thijs.webp" width="1000" height="848" alt="Thijs, webdesigner uit Apeldoorn" fetchpriority="high">
+
+  <ul class="knoppen">
+    <li style="--i:0">
+      <button class="rij hoofd" type="button" aria-expanded="false" aria-controls="aanvraag">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15"/><path d="M3 9h18M6 6.800h.01M8.600 6.800h.01"/></svg></span>
+        <span>Gratis website concept aanvragen</span>
+        <svg class="eind plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+      </button>
+      <div class="klap" id="aanvraag"><div>
+        <form id="f" novalidate>
+          <label><span class="sr">Je naam</span><input name="naam" type="text" autocomplete="given-name" placeholder="Je naam" maxlength="60"></label>
+          <label><span class="sr">Je telefoonnummer</span><input name="nummer" type="tel" inputmode="tel" autocomplete="tel" placeholder="Je nummer" maxlength="20" required aria-describedby="m"></label>
+          <input name="val_x9" type="text" tabindex="-1" autocomplete="one-time-code" aria-hidden="true" style="display:none">
+          <p class="meld" id="m" role="status"></p>
+          <button type="submit">Vraag mijn concept aan</button>
+        </form>
+      </div></div>
+    </li>
+    <li style="--i:1">
+      <a class="rij" href="https://webpakket.nl/portfolio" target="_blank" rel="noopener">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 17h7v3H4z"/></svg></span>
+        <span>Bekijk ons portfolio</span>
+        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
+      </a>
+    </li>
+    <li style="--i:2">
+      <button class="rij" type="button" aria-expanded="false" aria-controls="contact">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11.500h-8.500L7 20.500v-4H4z"/></svg></span>
+        <span>Contact opnemen</span>
+        <svg class="eind plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+      </button>
+      <div class="klap" id="contact"><div><div class="drie">
+        <a href="https://wa.me/31659143931?text=Hoi%20Thijs%2C%20" target="_blank" rel="noopener"><span class="vak app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a8.800 8.800 0 0 0-7.600 13.200L3.200 20.800l4.500-1.200A8.800 8.800 0 1 0 12 3.200z"/><path d="M8.400 11.900h.01M12 11.900h.01M15.600 11.900h.01" stroke-width="2.600"/></svg></span>WhatsApp</a>
+        <a href="tel:+31629156442"><span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.300 3.500h3l1.500 4-2 1.500a12 12 0 0 0 6.200 6.200l1.500-2 4 1.500v3a2.300 2.300 0 0 1-2.500 2.300A16.500 16.500 0 0 1 4 6a2.300 2.300 0 0 1 2.300-2.500z"/></svg></span>Bellen</a>
+        <a href="mailto:thijs@webpakket.io"><span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.200" width="18" height="13.600" rx="1.500"/><path d="M3.800 7.200 12 13.200l8.200-6"/></svg></span>Mailen</a>
+      </div></div></div>
+    </li>
+    <li style="--i:3">
+      <!-- Tijdelijk naar WhatsApp, tot er een eigen pagina voor webdesigners is -->
+      <a class="rij zwart" href="https://wa.me/31659143931?text=Hoi%20Thijs%2C%20ik%20ben%20webdesigner%20en%20wil%20dit%20ook%20leren." target="_blank" rel="noopener">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg></span>
+        <span>Webdesigner?<small>Wil je dit ook leren? Klik dan hier</small></span>
+        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <nav class="volg" aria-label="Volg mij">
+    <a href="https://www.tiktok.com/@thijsmaaktwebsites" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3v12.200a3.800 3.800 0 1 1-3.800-3.800M13 3c.3 3 2.400 5 5.500 5.200"/></svg></a>
+    <a href="https://www.instagram.com/thijs.maaktwebsites/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.800"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200h.01" stroke-width="2.400"/></svg></a>
+    <a href="https://www.linkedin.com/in/thijs-rutten-3a0b401b8" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 10v9M5.500 5.500h.01M10.500 19v-9M10.500 14a4 4 0 0 1 8 0v5"/></svg></a>
+  </nav>
+  <a class="site" href="/"><b>Thijs</b>maakt<b>websites</b>.nl</a>
+</main>
+<script>
+document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListener('click', () => {
+  const open = k.getAttribute('aria-expanded') !== 'true';
+  document.querySelectorAll('button[aria-controls]').forEach(a => { const o = a === k && open; a.setAttribute('aria-expanded', o); a.parentElement.classList.toggle('open', o); });
+  if (open) setTimeout(() => k.parentElement.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }), 460);
+}));
+/* aanvraag: zelfde route als "Bel mij terug" op de homepage, met WhatsApp als vangnet */
+{
+  const f = document.getElementById('f'), m = document.getElementById('m'), n = f.elements.nummer, knop = f.querySelector('button');
+  n.addEventListener('input', () => { m.textContent = ''; n.removeAttribute('aria-invalid'); });
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (n.value.replace(/\D/g, '').length < 9) { m.textContent = 'Vul even je nummer in, dan kan ik je bellen.'; n.setAttribute('aria-invalid', 'true'); n.focus(); return; }
+    const naam = f.elements.naam.value.trim(), nummer = n.value.trim();
+    knop.disabled = true;
+    try {
+      const r = await fetch('/api/bel', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ naam, nummer, hulp: 'Gratis websiteconcept', val: f.elements.val_x9.value }) });
+      const a = await r.json().catch(() => ({})); if (!r.ok || a.ok !== true) throw 0;
+      f.classList.add('klaar'); m.textContent = `Top${naam ? ', ' + naam : ''}! Ik bel je snel over je gratis concept.`;
+    } catch (x) {
+      m.textContent = 'Versturen lukte niet. '; const w = document.createElement('a');
+      w.href = 'https://wa.me/31659143931?text=' + encodeURIComponent(`Hoi Thijs, ${naam ? 'ik ben ' + naam + '. ' : ''}Ik wil graag een gratis websiteconcept. Je kunt mij bellen op ${nummer}.`);
+      w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Stuur het via WhatsApp'; m.append(w);
+    }
+    knop.disabled = false;
+  });
+}
+</script>
+</body>
+</html>

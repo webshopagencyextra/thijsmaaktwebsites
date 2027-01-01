@@ -1,7 +1,7 @@
 // "Bel mij terug": stuurt naam en nummer via Resend naar de mail van Thijs.
 // De sleutel staat in Vercel als RESEND_API_KEY en nooit in deze code.
 const NAAR = 'thijs@webpakket.io', VAN = 'Thijs maakt websites <website@thijsmaaktwebsites.nl>';
-const KEUZES = ['Een nieuwe website', 'Een webshop', 'Beter gevonden worden', 'Weet ik nog niet'];
+const KEUZES = ['Een nieuwe website', 'Een webshop', 'Beter gevonden worden', 'Weet ik nog niet', 'Gratis websiteconcept'];
 const keer = new Map();   // een rem per bezoeker tegen misbruik
 const schoon = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 
