@@ -1592,6 +1592,7 @@ html:not(.p-over) #over,.p-over :is(#film,#vraag,#resultaat,#klanten,#bel,#werk,
 @media(max-width:560px){.ft-i .ft-k{flex:1 0 100%;justify-content:center}.ft-r{flex:1}}
 @media(prefers-reduced-motion:reduce){#film{height:830vh}.slt,.wlk.on,.bst.on .b3,.b3>span{animation:none}.slt{color:#fff;background:none}.bst.on .b3{opacity:1;transform:translate3d(calc(var(--x)*var(--bu)),calc(var(--y)*var(--bu)),var(--z)) scale(var(--s))}.b3>span{transform:rotateY(var(--ry)) rotateX(var(--rx))}}
 #contact{scroll-margin-top:76px}
+.tbm a{color:inherit;text-underline-offset:.2em}
 .tb .tbr input:-webkit-autofill,.tb .tbr input:-webkit-autofill:hover,.tb .tbr input:-webkit-autofill:focus{-webkit-text-fill-color:#fff;caret-color:#fff;transition:background-color 99999s ease-out 99999s,border-color .2s}.mo .tb .tbr input:-webkit-autofill,.mo .tb .tbr input:-webkit-autofill:hover,.mo .tb .tbr input:-webkit-autofill:focus{-webkit-text-fill-color:#000;caret-color:#000}
 </style>
 <style>
@@ -2947,7 +2948,7 @@ if ('IntersectionObserver' in window) {
 }
 /* call me back: name and number. Where it goes to is set when the site goes live */
 {
-  const NAAR = 'https://formsubmit.co/ajax/thijs@webpakket.io', f = document.getElementById('tb'), m = document.getElementById('tbm'), n = f.elements.nummer;
+  const NAAR = '/api/bel', f = document.getElementById('tb'), m = document.getElementById('tbm'), n = f.elements.nummer;
   const meld = (t, fout) => { m.textContent = t; m.classList.toggle('fout', !!fout); f.classList.toggle('fout', !!fout); };
   const vak = document.getElementById('tbv'), knop = f.querySelector('button[type=submit]');
   f.addEventListener('change', e => { if (e.target.name !== 'interesse') return; const open = f.classList.contains('open'); f.classList.add('open'); vak.inert = false; if (!open && matchMedia('(hover: hover)').matches) setTimeout(() => f.elements.naam.focus({ preventScroll: true }), 420); });
@@ -2955,7 +2956,7 @@ if ('IntersectionObserver' in window) {
   f.addEventListener('submit', async e => {
     e.preventDefault(); if (n.value.replace(/\D/g, '').length < 9) { meld('Vul even je nummer in, dan kan ik je bellen.', true); n.focus(); return; }
     const naam = f.elements.naam.value.trim(), dank = `Top${naam ? ', ' + naam : ''}! Ik bel je snel.`;
-    try { knop.disabled = true; const g = new FormData(f), r = await fetch(NAAR, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ Naam: naam || 'Niet ingevuld', Telefoonnummer: n.value.trim(), 'Waarmee helpen': g.get('interesse') || 'Niet gekozen', _honey: g.get('val_x9') || '', _subject: 'Bel mij terug: ' + (naam || n.value.trim()), _template: 'table', _captcha: 'false' }) }), a = await r.json().catch(() => ({})); if (!r.ok || String(a.success) !== 'true') { console.warn('Formulier:', r.status, a.message || ''); throw 0; } f.classList.add('klaar'); meld(dank); } catch (x) { meld('Dat lukte niet. App of bel me even, dan komt het goed.', true); } finally { knop.disabled = false; }
+    try { knop.disabled = true; const g = new FormData(f), r = await fetch(NAAR, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ naam, nummer: n.value.trim(), hulp: g.get('interesse') || '', val: g.get('val_x9') || '' }) }), a = await r.json().catch(() => ({})); if (!r.ok || a.ok !== true) throw 0; f.classList.add('klaar'); meld(dank); } catch (x) { meld('Versturen lukte niet. ', true); const w = document.createElement('a'), k = f.elements.interesse.value; w.href = 'https://wa.me/31659143931?text=' + encodeURIComponent(`Hoi Thijs, ${naam ? 'ik ben ' + naam + '. ' : ''}Wil je mij bellen op ${n.value.trim()}?${k ? ' Het gaat over: ' + k + '.' : ''}`); w.target = '_blank'; w.rel = 'noopener'; w.textContent = 'Stuur het via WhatsApp'; m.append(w); } finally { knop.disabled = false; }
   });
   /* from the menu straight into the field, so you only have to type */
   document.querySelectorAll('#mnu a[href="#contact"]').forEach(a => a.addEventListener('click', () => setTimeout(() => f.querySelector('.kz input').focus({ preventScroll: true }), 1300)));
