@@ -1855,6 +1855,25 @@ html:not(.p-over) #over,.p-over :is(#film,#vraag,#resultaat,#klanten,#bel,#werk,
   .rail .rvl{opacity:1!important;transform:none!important;translate:none!important}
   .los .czs{position:static;overflow-x:auto;scroll-snap-type:x mandatory}.los .case{scroll-snap-align:center}
 }
+
+/* ===== round 51: on a computer every text a step smaller, with more air around it ===== */
+@media(min-width:761px) and (min-aspect-ratio:4/5){
+  .zgr p{font-size:min(5.300vw,10.200svh,100px)}
+  .ch.plein h2,.mo .ch.plein h2{font-size:min(4.800vw,9.200svh,88px)}.ch .hk12{font-size:clamp(16px,1.250vw,20px)}
+  .vrt{font-size:min(4.800vw,9.200svh,90px)}
+  .gkop:not(#x) b{font-size:clamp(19px,1.500vw,25px)}.gm b{font-size:clamp(26px,min(3vw,5.200vh),48px)}
+  .gk{font-size:clamp(24px,min(2.400vw,4.400vh),38px)}.mo .gk{font-size:clamp(19px,min(1.900vw,3.600vh),31px)}
+  .mr p{font-size:clamp(18px,1.450vw,23px)}
+  #we-h,.mo #we-h{font-size:clamp(38px,4.700vw,78px)}
+  .case h3.brand,.case:nth-child(n) h3.brand,.mo .case h3.brand,.mo .case:nth-child(n) h3.brand{font-size:clamp(42px,6.200vw,104px)}
+  .case:nth-child(2n) h3.brand,.mo .case:nth-child(2n) h3.brand{grid-area:1/1/2/6;justify-self:end}
+  .cr{font-size:clamp(17px,1.400vw,21px)}.cs{font-size:clamp(15px,1.080vw,17px)}
+  .eind .hd,.mo .eind .hd{font-size:clamp(42px,6vw,104px)}.tb legend{font-size:clamp(17px,1.300vw,19px)}
+  .ov-k .hd,.mo .ov-k .hd{font-size:clamp(44px,6.200vw,120px)}.ov-k .sub,.mo .ov-k .sub{font-size:clamp(16px,1.250vw,19px)}
+  .onr{font-size:min(calc(78cqi*var(--fill)/(var(--digits,3)*.62)),19rem,36svh)}.olb{font-size:clamp(19px,1.750vw,28px)}.ops p{font-size:clamp(17px,1.350vw,21px)}
+  .mnu ul a{font-size:clamp(34px,min(3.700vw,7.600vh),70px)}
+  .ft-big{font-size:clamp(21px,1.600vw,26px)}
+}
 </style>
 <dialog class="kv" id="lb" aria-label="Video van Thijs"><div class="kv-v"><video id="lbv" playsinline preload="none"></video><iframe id="lbf" title="TikTok video" allow="autoplay; fullscreen; encrypted-media" allowfullscreen hidden></iframe><button class="kv-p" id="lbp" type="button" aria-label="Pauzeren of verder spelen"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.500 2.500v11l9-5.500z"/></svg></button><p class="kv-n" id="lbn" hidden>Hier speelt straks je video</p><p class="kv-c" id="lbc" aria-hidden="true"></p><button class="kv-g" id="lbg" type="button" aria-label="Geluid uit"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="aan" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.700 7.700 0 0 1 0 11"/><path class="uit" d="m16 9.500 5 5m0-5-5 5"/></svg></button><label class="kv-b"><span class="sr">Plek in de video</span><input id="lbs" type="range" min="0" max="1000" value="0"></label></div>
 <div class="kv-r"><p class="kv-t" data-o="t"></p><p class="kv-w"><b data-o="v"></b> keer bekeken</p><div class="kv-s"><span><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 21S4.500 16.100 2.400 11.800C.8 8.300 2.600 4.500 6.300 4.500c2.300 0 4.100 1.300 5.700 3.400 1.600-2.100 3.400-3.400 5.700-3.400 3.700 0 5.500 3.800 3.900 7.300C19.500 16.100 12 21 12 21z"/></svg><i data-o="l"></i><u class="sr">vind-ik-leuks</u></span><span><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M12 3.500c5.500 0 9.800 3.500 9.800 8s-4.300 8-9.800 8c-.7 0-1.400-.1-2-.2-1.300 1.300-3.200 2.200-5.300 2.400.9-1 1.500-2.300 1.700-3.600C3.800 16.600 2.200 14.200 2.200 11.500c0-4.500 4.300-8 9.800-8zM6.1 11.500a1.300 1.300 0 1 0 2.600 0a1.300 1.300 0 1 0-2.600 0zM10.7 11.500a1.300 1.300 0 1 0 2.600 0a1.300 1.300 0 1 0-2.600 0zM15.3 11.500a1.300 1.300 0 1 0 2.600 0a1.300 1.300 0 1 0-2.600 0z"/></svg><i data-o="c"></i><u class="sr">reacties</u></span><span><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1z"/></svg><i data-o="s"></i><u class="sr">bewaard</u></span><span><svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M13.500 4.200v4.300C6.600 9.200 2.800 13.600 2 20c2.600-3.700 6.200-5.500 11.500-5.500v4.400L22 11.500z"/></svg><i data-o="d"></i><u class="sr">gedeeld</u></span></div><p class="kv-k">Uit de reacties</p><ul id="lbl"></ul></div>
@@ -2192,7 +2211,7 @@ const feest = (() => {
     maat(tl, tr, br, bl, lw, r, fx, fy) {
       const w = stage.clientWidth, h = stage.clientHeight; G = { w, h, r: Math.min(2, devicePixelRatio || 1), s: Math.max(0.62, Math.min(1.15, lw / 700)), tl, tr, br, lw, onder: (bl[1] + br[1]) / 2 }; cv.width = w * G.r; cv.height = h * G.r;
       const [A, B, C, D] = r, c = lw * 0.03, P = (x, y) => x.toFixed(1) + ' ' + y.toFixed(1); a.style.clipPath = `path(evenodd,"M0 0H${w}V${h}H0Z M${P(A[0] - c * 0.03, A[1] + c)}Q${P(...A)} ${P(A[0] + c, A[1])}L${P(B[0] - c, B[1])}Q${P(...B)} ${P(B[0], B[1] + c)}L${P(...C)}L${P(...D)}Z")`; a.style.setProperty('--gx', ((tl[0] + tr[0]) / 2).toFixed(0) + 'px'); a.style.setProperty('--gy', (r[0][1] - lw * 0.05).toFixed(0) + 'px'); a.style.setProperty('--gw', (lw * 0.62).toFixed(0) + 'px'); a.style.setProperty('--gh', (lw * 0.24).toFixed(0) + 'px'); a.style.setProperty('--sx', fx.toFixed(0) + 'px'); a.style.setProperty('--sy', fy.toFixed(0) + 'px'); a.style.setProperty('--sr', (h * 0.55).toFixed(0) + 'px');
-      const hoek = Math.atan2(tr[1] - tl[1], tr[0] - tl[0]); for (const [e, b] of [[o, 0.9], [n, 0.95]]) { e.style.fontSize = '100px'; e.style.left = '0'; const f = 100 * lw * b / e.offsetWidth; Object.assign(e.style, { fontSize: f.toFixed(1) + 'px', left: ((tl[0] + tr[0]) / 2 - lw * b / 2).toFixed(1) + 'px', top: ((r[0][1] + r[1][1]) / 2 - f * 0.805).toFixed(1) + 'px', rotate: hoek.toFixed(4) + 'rad' }); }
+      const hoek = Math.atan2(tr[1] - tl[1], tr[0] - tl[0]); for (const [e, b] of up ? [[o, 0.9], [n, 0.95]] : [[o, 0.72], [n, 0.76]]) { e.style.fontSize = '100px'; e.style.left = '0'; const f = 100 * lw * b / e.offsetWidth; Object.assign(e.style, { fontSize: f.toFixed(1) + 'px', left: ((tl[0] + tr[0]) / 2 - lw * b / 2).toFixed(1) + 'px', top: ((r[0][1] + r[1][1]) / 2 - f * 0.805).toFixed(1) + 'px', rotate: hoek.toFixed(4) + 'rad' }); }
     },
     aan(ja) { box.classList.toggle('ja', ja); cancelAnimationFrame(id); id = 0; ps = []; if (G) x.clearRect(0, 0, cv.width, cv.height); if (!ja || rm || !G) return;
       const N = up ? 58 : 96; for (let i = 0; i < N; i++) { const f = Math.random(), zij = (f - 0.5) * 2; ps.push({ x: G.tl[0] + (G.tr[0] - G.tl[0]) * (0.04 + f * 0.92), y: G.tl[1] + (G.tr[1] - G.tl[1]) * f + 26 * G.s, vx: (zij * 330 + (Math.random() - 0.5) * 240) * G.s, vy: -(520 + Math.random() * 520) * G.s, a: Math.random() * 6.3, va: (Math.random() - 0.5) * 7, f: 2.5 + Math.random() * 3.5, g: (7 + Math.random() * 8) * G.s, k: kl[i % kl.length], blad: i % 5 < 3, t: 0, duur: 3.4 + Math.random() * 1.6, wacht: i % 3 === 2 ? 0.28 + Math.random() * 0.3 : Math.random() * 0.12 }); }
@@ -2236,9 +2255,9 @@ function setOpen(w, h, navh) {
   const twee = kop[1] === '2' || w / h < 1.05; behind.classList.toggle('twee', twee);
   br.style.fontSize = ''; const el = bl.firstElementChild.offsetWidth / 100, er = br.firstElementChild.offsetWidth / 100, gut = clamp(w * 0.022, 14, 40), top = navh * (up ? 1 : 0.86) + (up ? 6 : 0);
   const r2 = twee ? el / er : 1, gp = kop[0] === 'K' ? 0.11 : 0.2;   // on two lines both are equally wide, like a block
-  const f = twee ? Math.min((w - gut * 2) / el, h * (up ? 0.3 : 0.37) / (0.72 + gp + 0.72 * r2)) : Math.min((w - gut * 2) / (el + er + 0.2), h * 0.3), f2 = f * r2, base = top + f * (0.72 + (twee ? gp + 0.72 * r2 : 0)), hair = base - f2 * 0.2;
+  const klein = up || w < 761 ? 1 : 0.86, fx = twee ? Math.min((w - gut * 2) / el, h * (up ? 0.3 : 0.37) / (0.72 + gp + 0.72 * r2)) : Math.min((w - gut * 2) / (el + er + 0.2), h * 0.3), hg = 0.72 + (twee ? gp + 0.72 * r2 : 0), f = fx * klein, f2 = f * r2, base = top + fx * hg, hair = base - f2 * 0.2, tp = base - f * hg;   // smaller letters: he himself stays where he is, the room comes above his name
   br.style.fontSize = twee ? r2.toFixed(4) + 'em' : ''; bl.style.height = twee ? (f * (0.86 + gp) - f2 * 0.14).toFixed(1) + 'px' : ''; br.style.height = twee ? '1em' : '';
-  st.setProperty('--bf', f.toFixed(1) + 'px'); st.setProperty('--bt', (top - f * 0.14).toFixed(1) + 'px'); zdy = 0;
+  st.setProperty('--bf', f.toFixed(1) + 'px'); st.setProperty('--bt', (tp - f * 0.14).toFixed(1) + 'px'); zdy = 0;
   const H = Math.max((h - hair) / 0.905, up ? Math.min(w * 1.9, R0.h * 0.97) : 0); O0 = { h: H, w: H * 16 / 9, x: w / 2 - 0.4948 * H * 16 / 9, y: hair - 0.049 * H }; boxG = -1;
 }
 /* g = 1: the opening, g = 0: exactly the first picture of the film; in between the camera moves in */
@@ -2287,7 +2306,7 @@ function measure() {
     /* every line starts just beside his head, whatever the window: follow his outline and take the largest letters that fit */
     const rechts = w - Math.max(22, w * 0.03), ya = Math.max(R0.y + R0.h * 0.1, Math.min(84, h * 0.16)), yb = R0.y + R0.h * 0.655, ym = (ya + yb) / 2; let best = null;
     for (const L of [KOM4, KOM5]) { const br = L.map(x => komBreed(x)); for (let f = Math.min(200, (yb - ya) / (L.length * 1.02)); f > 14; f -= 1) { const H1 = f * 1.02, t0 = ym - H1 * L.length / 2, xs = L.map((_, n) => R0.x + R0.w * rand0((t0 + n * H1 - R0.y) / R0.h, (t0 + (n + 1) * H1 - R0.y) / R0.h) + f * 0.13).map((_, n, a) => Math.max(...a)); if (xs.every((x, n) => x + br[n] * f <= rechts)) { if (!best || f > best.f * 1.06) best = { f, xs, L }; break; } } }
-    if (best) { const m = Math.min(...best.xs); komZet(best.L, best.xs.map(x => x - m)); Object.assign(ach.style, { left: m + 'px', top: ym + 'px', width: (w - m) + 'px', fontSize: best.f + 'px' }); }
+    if (best) { const L = best.L, f = best.f * 0.76, H1 = f * 1.02, t0 = ym - H1 * L.length / 2; best = { L, f, xs: L.map((_, n) => R0.x + R0.w * rand0((t0 + n * H1 - R0.y) / R0.h, (t0 + (n + 1) * H1 - R0.y) / R0.h) + f * 0.3).map((_, n, a) => Math.max(...a)) }; const m = Math.min(...best.xs); komZet(best.L, best.xs.map(x => x - m)); Object.assign(ach.style, { left: m + 'px', top: ym + 'px', width: (w - m) + 'px', fontSize: best.f + 'px' }); }
   } else { komZet(KOM4); Object.assign(ach.style, { left: '', top: '', width: '', fontSize: '' }); }
   root.style.setProperty('--vx', R0.x + 'px'); root.style.setProperty('--vy', R0.y + 'px');
   root.style.setProperty('--vw', R0.w + 'px'); root.style.setProperty('--vh', R0.h + 'px');
@@ -2711,7 +2730,7 @@ const ring = (() => {
 /* the question comes in word by word while you scroll, stays a moment and goes again */
 const vrg = $('#vraag'), vws = (() => { const e = $('#vrt'), w = e.textContent.split(' '); e.innerHTML = w.map(x => `<span>${x}</span>`).join(' '); return [...e.children]; })();
 const vlp = $('#vlp'), vlw = $('#vlw'), vlz = () => { const s = vlp.firstElementChild, z = vws[vws.length - 1], t = z.style.transform, smal = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)').matches; z.style.transform = vlp.style.translate = 'none'; vlp.style.top = ''; const l = vrb.getBoundingClientRect(), r = z.getBoundingClientRect(), f = parseFloat(getComputedStyle(z).fontSize);
-  vlp.style.bottom = 'auto'; vlp.style.top = (r.top - l.top - f * (smal ? 0.3 : 0.1)).toFixed(1) + 'px';   // narrow: the whole word lies on the screen
+  vlp.style.bottom = 'auto'; vlp.style.top = (r.top - l.top - f * (smal ? 0.3 : -0.05)).toFixed(1) + 'px'; if (!smal) { vlp.style.right = 'auto'; vlp.style.left = (r.left - l.left + r.width * 0.66).toFixed(1) + 'px'; } else vlp.style.right = vlp.style.left = '';   // narrow: the whole word lies on the screen
   const q = s.getBoundingClientRect(); z.style.transform = t; vlp.style.translate = ''; Object.assign(vlw.style, { left: (r.left - l.left).toFixed(1) + 'px', top: (r.top - l.top).toFixed(1) + 'px', fontSize: f + 'px' }); vlp.c = [q.top - r.top, r.right - q.right, r.bottom - q.bottom, q.left - r.left]; if (!rm) vrk(); else vlw.style.clipPath = `inset(${vlp.c.map(v => Math.max(0, v).toFixed(1) + 'px').join(' ')})`; };
 /* the white letters always sit exactly where the laptop is at that moment, also while it slides in or out */
 const vrk = () => { const c = vlp.c, z = vws[vws.length - 1], y = vlp.y || 0; if (!c) return; const m = v => Math.max(0, v).toFixed(1) + 'px'; vlw.style.clipPath = `inset(${m(c[0] + y)} ${m(c[1])} ${m(c[2] - y)} ${m(c[3])})`; vlw.style.opacity = ((vlp.k || 0) * (parseFloat(z.style.opacity) || 0)).toFixed(3); vlw.style.transform = z.style.transform; vlw.style.filter = z.style.filter; };
