@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thijs maakt websites | Concept 2, Door mijn bril</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Vraag een gratis websiteconcept aan, bekijk ons portfolio of neem direct contact op met Thijs.">
+<link rel="canonical" href="https://thijsmaaktwebsites.nl/bio">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:url" content="https://thijsmaaktwebsites.nl/bio"><meta property="og:title" content="Thijs maakt websites"><meta property="og:description" content="Vraag een gratis websiteconcept aan, bekijk ons portfolio of neem direct contact op."><meta property="og:image" content="https://thijsmaaktwebsites.nl/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/madefor.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#cdcdcd">
+<style>
+@font-face{font-family:Madefor;src:url(/assets/madefor.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--grijs:#cdcdcd;--wit:#f0f0f0;--oranje:#FF7A1A;--uit:cubic-bezier(.22,1,.36,1);--w:min(100vw - 36px,520px,70svh)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;background:var(--grijs);-webkit-text-size-adjust:100%}
+body{margin:0;height:900svh;background:var(--grijs);color:#000;font:500 17px/1.3 Madefor,system-ui,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
+.rij,.drie a,.onder{color:#000}.zwart{color:#fff}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* alles staat stil in beeld, scrollen draait alleen de ruimte */
+main{position:fixed;left:0;right:0;top:0}
+.lucht{position:fixed;inset:0;height:100lvh;background:radial-gradient(70vmax 60vmax at 18% 22%,#d6d6d6,transparent 70%),radial-gradient(60vmax 50vmax at 86% 12%,#c5c5c5,transparent 70%),radial-gradient(80vmax 60vmax at 78% 88%,#d3d3d3,transparent 70%),#cacaca}
+main{bottom:0;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) calc((100% - var(--w))/2) max(8px,env(safe-area-inset-bottom))}
+
+/* naam achter het hoofd, net als op de homepage */
+h1{margin:0;font-weight:700;line-height:.9;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
+h1 span{display:block;letter-spacing:-.055em}
+h1 .a{font-size:calc(var(--w)/6.56)}
+h1 .b{font-size:calc(var(--w)/4.94);background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* het hoofd vult de ruimte tussen de naam en de knoppen, de schouders lopen achter de knoppen door */
+h1{position:relative;z-index:0}
+.kop{position:relative;flex:1;min-height:0;margin-top:calc(var(--w)*-.07);pointer-events:none}
+#toneel{position:fixed;left:0;top:0;width:100vw;height:100svh;z-index:1;pointer-events:none}
+.wenk{position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;background:#000;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:opacity .5s}
+.wenk svg{width:16px;height:16px;stroke-width:2.2}.wenk.weg,main:has(.open) .wenk{opacity:0}
+.gewoon{-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}
+@media(max-height:520px) and (orientation:landscape){main:has(.open) .onder{display:none}}
+/* knoppen */
+ul{margin:0;padding:0;list-style:none}
+.knoppen{position:relative;z-index:2;display:grid;gap:6px}.knoppen>li{position:relative}
+.rij{display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 14px 6px 6px;border:0;border-radius:0;background:var(--wit);text-align:left;font-size:clamp(15px,4.25vw,18px);font-weight:600;transition:transform .3s var(--uit),background .2s}
+.hoofd b,.rij small{text-wrap:balance}
+.rij small{display:block;font-size:clamp(13px,3.6vw,14px);font-weight:500;opacity:.78}
+.vak{display:grid;place-items:center;width:44px;height:44px;background:var(--grijs)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vak svg{width:22px;height:22px}.eind{width:18px;height:18px}
+.hoofd .vak{background:#fff}
+.zwart{background:#000;color:#fff}.zwart .vak{background:#262626}
+.hoofd{position:relative;overflow:hidden;min-height:76px;background:var(--oranje);box-shadow:none}.hoofd b{font-size:clamp(18px,5.1vw,23px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.rij:active{transform:scale(.985)}
+@media(hover:hover){.rij:hover{background:#fff}.hoofd:hover{background:#ff8f3d}.zwart:hover{background:#1c1c1c}.rij .schuin{transition:transform .3s var(--uit)}.rij:hover .schuin{transform:translate(3px,-3px)}}
+.plus{transition:transform .4s var(--uit)}[aria-expanded=true] .plus{transform:rotate(45deg)}
+
+/* uitklappen */
+.klap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--uit),visibility 0s .45s}
+.klap>div{overflow:hidden}
+.open>.klap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--uit),visibility 0s}
+.drie{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:4px}
+.drie a{display:grid;justify-items:center;gap:8px;padding:14px 6px 12px;background:var(--wit);font-size:16px;font-weight:600;transition:background .2s}
+.drie a:active{background:#fff}.drie .vak{border-radius:50%}.drie .app{background:#25D366}
+@media(hover:hover){.drie a:hover{background:#fff}}
+.klap a:focus-visible{outline-offset:-3px}
+.onder{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;margin-top:6px;padding:0 14px 0 9px;background:var(--wit)}
+.volg{display:flex}
+.volg a{display:grid;place-items:center;width:44px;height:44px;transition:background .2s}
+.volg svg{width:24px;height:24px}
+.site{padding:10px 0;font-size:15px;color:#2e2e2e}
+.site b{font-weight:700;color:#000}
+@media(hover:hover){.volg a:hover{background:var(--wit)}.site:hover{text-decoration:underline;text-underline-offset:.25em}}
+
+@media(prefers-reduced-motion:no-preference){
+  .knoppen>li{animation:op .7s var(--uit) backwards;animation-delay:calc(.12s + var(--i)*.07s)}
+  .hoofd>*{position:relative;z-index:1}.hoofd::after{content:'';position:absolute;inset:0 auto 0 0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-140%) skewX(-16deg);animation:glans 5s 1.6s ease-in-out infinite;pointer-events:none}
+  @keyframes glans{0%{transform:translateX(-140%) skewX(-16deg)}24%,100%{transform:translateX(400%) skewX(-16deg)}}
+  @keyframes op{from{opacity:0;transform:translateY(28px)}}
+}
+@media(max-width:340px){.onder{padding:0 10px 0 0}.site{font-size:13.5px}}
+/* liggende telefoon: knoppen naast het hoofd */
+@media(max-height:520px) and (orientation:landscape){
+  :root{--w:min(44vw,420px)}
+  main{display:grid;grid-template:auto 1fr auto/1fr 1fr;padding-inline:max(18px,env(safe-area-inset-left));column-gap:18px}
+  
+  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.rij,.hoofd{min-height:50px}.vak{height:38px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gewoon{position:absolute;left:50%;top:0;height:135%;transform:translateX(-50%)}
+h1{transform-origin:50% 100%;will-change:transform}
+.knoppen,.onder{will-change:transform}
+.knoppen>li,.onder{transition:opacity .35s,visibility .35s}
+.binnen .knoppen>li:not(:first-child),.binnen .onder{opacity:0;visibility:hidden}
+.bij{position:absolute;z-index:2;left:0;right:0;pointer-events:none;display:grid;justify-items:center;text-align:center;opacity:0;transition:opacity .35s}
+.bij b{font-size:clamp(25px,7.4vw,38px);font-weight:700;letter-spacing:-.05em;line-height:1}.bij span{margin-top:7px;font-size:15px;font-weight:600;color:#3c3c3c}
+.bij.aan{opacity:1}
+.meter{position:absolute;z-index:2;right:0;top:0;font-size:15px;font-weight:700;opacity:0;transition:opacity .4s;font-variant-numeric:tabular-nums}
+.binnen .meter{opacity:1}
+.wenk svg{animation:zak 1.8s ease-in-out infinite}@keyframes zak{50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.wenk svg{animation:none}}
+@media(max-height:520px) and (orientation:landscape){.bij{right:50%}.bij b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="lucht" aria-hidden="true"></div>
+<main>
+  <h1><span class="a">Thijs maakt</span> <span class="b">websites</span></h1>
+  <div class="kop"><span class="wenk weg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5.500 12.500 12 19l6.500-6.500"/></svg>Scroll en kijk door mijn bril</span></div>
+  <canvas id="toneel" role="img" aria-label="Thijs, webdesigner uit Apeldoorn. In zijn brillenglas zie je websites die hij maakte"></canvas>
+  <div class="bij" aria-hidden="true"><b></b><span></span></div>
+
+
+  <ul class="knoppen">
+    <li style="--i:0">
+      <a class="rij hoofd" href="https://www.webpakket.nl/gratis-websiteconcept?lp=%2F" target="_blank" rel="noopener">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15"/><path d="M3 9h18M6 6.800h.01M8.600 6.800h.01"/></svg></span>
+        <b>Gratis website concept aanvragen</b>
+        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
+      </a>
+    </li>
+    <li style="--i:1">
+      <a class="rij" href="https://webpakket.nl/portfolio" target="_blank" rel="noopener">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 17h7v3H4z"/></svg></span>
+        <span>Bekijk ons portfolio</span>
+        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
+      </a>
+    </li>
+    <li style="--i:2">
+      <button class="rij" type="button" aria-expanded="false" aria-controls="contact">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11.500h-8.500L7 20.500v-4H4z"/></svg></span>
+        <span>Contact opnemen</span>
+        <svg class="eind plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+      </button>
+      <div class="klap" id="contact"><div><div class="drie">
+        <a href="https://wa.me/31659143931?text=Hoi%20Thijs%2C%20" target="_blank" rel="noopener"><span class="vak app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a8.800 8.800 0 0 0-7.600 13.200L3.200 20.800l4.500-1.200A8.800 8.800 0 1 0 12 3.200z"/><path d="M8.400 11.900h.01M12 11.900h.01M15.600 11.900h.01" stroke-width="2.600"/></svg></span>WhatsApp</a>
+        <a href="tel:+31629156442"><span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.300 3.500h3l1.500 4-2 1.500a12 12 0 0 0 6.200 6.200l1.500-2 4 1.500v3a2.300 2.300 0 0 1-2.500 2.300A16.500 16.500 0 0 1 4 6a2.300 2.300 0 0 1 2.300-2.500z"/></svg></span>Bellen</a>
+        <a href="mailto:thijs@webpakket.io"><span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.200" width="18" height="13.600" rx="1.500"/><path d="M3.800 7.200 12 13.200l8.200-6"/></svg></span>Mailen</a>
+      </div></div></div>
+    </li>
+    <li style="--i:3">
+      <a class="rij zwart" href="https://aiwebsitemasterclass.nl/" target="_blank" rel="noopener">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg></span>
+        <span>Webdesigner?<small>Wil je dit ook leren? Klik dan hier</small></span>
+        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <div class="onder"><nav class="volg" aria-label="Volg mij">
+    <a href="https://www.tiktok.com/@thijsmaaktwebsites" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3v12.200a3.800 3.800 0 1 1-3.800-3.800M13 3c.3 3 2.400 5 5.500 5.200"/></svg></a>
+    <a href="https://www.instagram.com/thijs.maaktwebsites/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.800"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200h.01" stroke-width="2.400"/></svg></a>
+    <a href="https://www.linkedin.com/in/thijs-rutten-3a0b401b8" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 10v9M5.500 5.500h.01M10.500 19v-9M10.500 14a4 4 0 0 1 8 0v5"/></svg></a>
+  </nav>
+  <a class="site" href="/"><b>Thijs</b>maakt<b>websites</b>.nl</a></div>
+</main>
+<script>
+document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListener('click', () => {
+  const open = k.getAttribute('aria-expanded') !== 'true';
+  document.querySelectorAll('button[aria-controls]').forEach(a => { const o = a === k && open; a.setAttribute('aria-expanded', o); a.parentElement.classList.toggle('open', o); });
+}));
+const klem = (x, a, b) => Math.max(a, Math.min(b, x)), stap = (a, b, x) => { x = klem((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const stil = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const programma = (gl, vs, fs) => {
+  const p = gl.createProgram();
+  [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([soort, bron]) => { const s = gl.createShader(soort); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + bron); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const plek = {}; return { p, u: new Proxy({}, { get: (o, n) => plek[n] ??= gl.getUniformLocation(p, n) }) };
+};
+const laadBeeld = src => new Promise((ja, nee) => { const i = new Image(); i.onload = () => ja(i); i.onerror = nee; i.src = src; });
+const textuur = (gl, bron, mip) => {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  if (bron) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bron);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  if (mip) { gl.generateMipmap(gl.TEXTURE_2D); const s = gl.getExtension('EXT_texture_filter_anisotropic'); if (s) gl.texParameteri(gl.TEXTURE_2D, s.TEXTURE_MAX_ANISOTROPY_EXT, 8); }
+  return t;
+};
+/* lukt 3D niet, dan staat gewoon de foto er */
+const gewoneFoto = doek => { const i = new Image(); i.src = '/assets/thijs-scherp.webp'; i.alt = 'Thijs, webdesigner uit Apeldoorn'; i.className = 'gewoon'; document.querySelector('.kop').append(i); doek.remove(); document.querySelector('.wenk')?.remove(); };
+/* Concept 2, Door mijn bril. Scrollen zoomt in op het brillenglas, daarachter ligt een ruimte met echte websites.
+   Aan het eind hangt een leeg scherm: dat is voor de bezoeker */
+(async () => {
+  const doek = document.getElementById('toneel'), kop = document.querySelector('.kop'), wenk = document.querySelector('.wenk'), h1 = document.querySelector('h1'), bij = document.querySelector('.bij'), lijst = document.querySelector('.knoppen'), onder = document.querySelector('.onder'), groot = lijst.querySelector('.hoofd'), pagina = document.documentElement;
+  const SITES = [
+    ['/assets/bio/van-ree.webp', 'Van Ree', 'Horloges'], ['/assets/bio/barista-jordy.webp', 'Barista Jordy', 'Koffie op locatie'], ['/assets/bio/seru.webp', 'Seru', 'Huid en schoonheid'],
+    ['/assets/bio/3xd4u.webp', 'Ducati Deskundige', 'Webshop in Apeldoorn'], ['/assets/bio/loolaan-royaal.webp', 'Loolaan Royaal', 'Appartementen'], ['/assets/bio/brilsz.webp', 'Brilsz', 'Brillen'],
+    ['/assets/bio/waalfront.webp', 'Waalfront', 'Crossfit'], ['/assets/bio/indra-hunze.webp', 'Indra Hunze', 'Fotograaf uit Steenwijk'], ['/assets/bio/de-bondt.webp', 'De Bondt Transport', 'Chauffeurs gezocht'],
+    ['/assets/bio/mr-lahmacun.webp', 'Mr. Lahmacun', 'Restaurant'], ['/assets/bio/beeman.webp', 'Beeman Productions', 'Film en foto']];
+  const gl = doek.getContext('webgl2', { alpha: true, antialias: true });
+  const plat = () => { document.body.style.height = '100svh'; gewoneFoto(doek); };
+  if (!gl || stil) return plat();
+  let foto, glas; try { [foto, glas] = await Promise.all(['/assets/thijs-scherp.webp', '/assets/thijs-glas.webp'].map(laadBeeld)); document.fonts.load('800 40px Madefor'); } catch (e) { return plat(); }
+  const VERH = 1100 / 906, AANTAL = SITES.length, TUSSEN = 2.5;            // afstand tussen twee websites, kaartbreedte = 1
+  const BLOK = [0.3409, 0.28698, 0.67273, 0.4415], OOG = [0.3409 + 0.33182 * 541 / 730, 0.28698 + 0.15453 * 138 / 280];
+
+  /* ---- de ruimte achter het glas ---- */
+  const CAM = `uniform vec4 cam;uniform vec3 lens;`;                       // cam = x, y, z, draai. lens = brandpunt x en y, midden hoogte
+  const A = programma(gl, `in vec2 q;out vec2 v;void main(){v=q*2.-1.;gl_Position=vec4(v,0.,1.);}`,
+    `in vec2 v;out vec4 o;${CAM}void main(){vec3 r=vec3(v.x/lens.x,(v.y-lens.z)/lens.y,-1.);float c=cos(cam.w),s=sin(cam.w);r=vec3(r.x*c+r.z*s,r.y,-r.x*s+r.z*c);
+      float hoog=r.y/length(r.xz);vec3 k=mix(vec3(.90),vec3(.77),smoothstep(0.,.7,abs(hoog)));
+      float grond=step(r.y,0.);float h=mix(1.7,cam.y+.62,grond);float t=h/max(abs(r.y),.001);vec2 p=vec2(cam.x,cam.z)+r.xz*t;
+      float f=exp(-t*.16);vec2 w=fwidth(p)+.0005;vec2 g=abs(fract(p/vec2(.62,1.25)+.5)-.5)*vec2(.62,1.25);float lijn=1.-smoothstep(0.,1.,min(g.x/w.x,1e3)-.3);
+      k-=lijn*f*.11;k=mix(k,vec3(.965),grond*f*.28);
+      o=vec4(k,1.);}`);
+  const K = programma(gl, `in vec2 q;out vec2 v;out float d;${CAM}uniform vec4 plek;uniform float spiegel;
+    void main(){v=(q-.5)*vec2(1.3,1.62);vec2 g=v*vec2(1.,.541);float b=plek.w;vec3 p=vec3(g.x*cos(b),-g.y,g.x*sin(b));p.z+=g.x*g.x*.28;p+=plek.xyz;if(spiegel>.5)p.y=-1.24-p.y;
+    p-=cam.xyz;float c=cos(cam.w),s=sin(cam.w);p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c);d=-p.z;gl_Position=vec4(p.x*lens.x,p.y*lens.y+lens.z*d,0.,d);}`,
+    `in vec2 v;in float d;out vec4 o;uniform sampler2D t;uniform float a;uniform float spiegel;
+    float vak(vec2 p,vec2 h,float r){vec2 d=abs(p)-h+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
+    void main(){vec2 p=v*vec2(1.,.541);float e=vak(p,vec2(.5,.2705),.012),w=fwidth(e),f=1.-smoothstep(-w,w*.4,e);float s=vak(p-vec2(0.,.035),vec2(.46,.235),.03);
+    float mist=exp(-max(d-1.6,0.)*.2),dicht=smoothstep(.28,.75,d)*a;vec3 k=mix(vec3(.87),texture(t,v+.5).rgb,mist);
+    float sch=.34*pow(1.-smoothstep(-.03,.13,s),2.)*mist*(1.-spiegel);float z=spiegel>.5?.2*smoothstep(-.35,.5,v.y)*dicht:dicht;o=vec4(k*f,f+(1.-f)*sch)*z;}`);
+  /* ---- de foto met het glas ---- */
+  const T = programma(gl, `in vec2 q;out vec2 u;uniform vec4 plaat;void main(){u=q;gl_Position=vec4(plaat.xy+q*plaat.zw,0.,1.);}`,
+    `in vec2 u;out vec4 o;uniform sampler2D foto,glas,zaal;uniform vec2 maat;uniform float open,diepte,sch;uniform vec2 muis;
+    void main(){vec2 s=gl_FragCoord.xy/maat;vec2 g=(u-vec2(${BLOK[0]},${BLOK[1]}))/vec2(${(BLOK[2] - BLOK[0]).toFixed(5)},${(BLOK[3] - BLOK[1]).toFixed(5)});
+      float d=-20.;if(g.x>0.&&g.x<1.&&g.y>0.&&g.y<1.)d=(texture(glas,g).r*255.-128.)/6.;
+      vec4 c=texture(foto,u);c*=1.-smoothstep(.8,.99,u.y)*(1.-diepte);float pen=.5/max(sch,.001);float in_=smoothstep(-pen,pen,d);
+      vec2 mid=vec2(u.x<.5?.423:.5867,.363);vec2 r=(u-mid)*vec2(1.,${(1 / VERH).toFixed(4)});float rand=1.-smoothstep(0.,16.,d);
+      vec2 b=r*rand*(-2.6)*(1.-diepte);vec3 w=vec3(texture(zaal,s+b*1.15).r,texture(zaal,s+b).g,texture(zaal,s+b*.85).b);
+      /* dicht: zijn ogen, met een zachte spiegeling. Open: je kijkt erdoor */
+      float veeg=smoothstep(.05,0.,abs(fract((u.x-mid.x)*6.+(u.y-mid.y)*4.+muis.x*.7)-.5)-.1);
+      vec3 oog=c.rgb+w*.05*(1.-open)+veeg*.045*(1.-open)*smoothstep(0.,5.,d);
+      vec3 door=w*(1.-rand*.28*(1.-diepte))+smoothstep(2.2,0.,abs(d-2.4))*.14*(1.-diepte);
+      o=mix(c,vec4(mix(oog,door,open),1.),in_);}`);
+
+  const vlak = gl.createVertexArray(); gl.bindVertexArray(vlak); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW); [A, T].forEach(P => gl.bindAttribLocation(P.p, 0, 'q')); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const strook = gl.createVertexArray(), r = []; for (let i = 0; i <= 16; i++) r.push(i / 16, 0, i / 16, 1); gl.bindVertexArray(strook); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(r), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const tFoto = textuur(gl, foto, true), tGlas = textuur(gl, glas), tZaal = textuur(gl), zaal = gl.createFramebuffer();
+  const texen = SITES.map(([src]) => { const o = {}; laadBeeld(src).then(i => { o.t = textuur(gl, i, true); o.af = performance.now(); }).catch(() => {}); return o; });
+  /* het lege scherm */
+  const leeg = {}; document.fonts.ready.then(() => document.fonts.load('800 40px Madefor')).then(() => {
+    const c = document.createElement('canvas'); c.width = 1024; c.height = 554; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 554); x.fillStyle = '#ececec'; x.fillRect(0, 0, 1024, 54);
+    ['#FF7A1A', '#c4c4c4', '#c4c4c4'].forEach((k, i) => { x.fillStyle = k; x.beginPath(); x.arc(34 + i * 28, 27, 8, 0, 7); x.fill(); }); x.fillStyle = '#fff'; x.fillRect(300, 13, 424, 28); x.fillStyle = '#6b6b6b'; x.font = '600 18px Madefor'; x.textAlign = 'center'; x.fillText('jouwbedrijf.nl', 512, 33);
+    x.fillStyle = '#000'; x.font = '800 118px Madefor'; x.letterSpacing = '-7px'; x.fillText('Hier komt', 508, 262); x.fillText('jouw website', 508, 372); x.strokeStyle = '#FF7A1A'; x.lineWidth = 5; x.setLineDash([22, 15]); x.strokeRect(40, 92, 944, 424); leeg.t = textuur(gl, c, true); leeg.af = performance.now(); });
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  /* ---- maten ---- */
+  let b = 0, h = 0, B = 0, H = 0, fijn = 2, traag = 0, kx = 0, kb = 0, kh = 1, zak = 0, zicht = 0.5;
+  const meet = () => { b = doek.clientWidth; h = doek.clientHeight; const d = Math.min(devicePixelRatio, fijn), m = Math.round(b * d), n = Math.round(h * d); if (B !== m || H !== n) { doek.width = B = m; doek.height = H = n; gl.bindTexture(gl.TEXTURE_2D, tZaal); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, B, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); gl.bindFramebuffer(gl.FRAMEBUFFER, zaal); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tZaal, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null); } };
+  const plaats = () => { const r = kop.getBoundingClientRect(), w = r.width; kh = Math.min((r.height + w * 0.1) / 0.74, w * 1.16 / VERH * 1.5); kx = r.left + w / 2; kb = r.bottom; zak = Math.max(0, innerHeight - 14 - (lijst.offsetTop + groot.offsetHeight)); };
+  addEventListener('resize', meet); meet(); plaats();
+
+  /* ---- beweging ---- */
+  history.scrollRestoration = 'manual';
+  let s1 = 0, s2 = 0, mx = 0, my = 0, x1 = 0, y1 = 0, vorig = 0, begin = 0, toon = -2, binnen = false, liggend = false;
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && (e.clientX || e.clientY)) { mx = e.clientX / b * 2 - 1; my = e.clientY / h * 2 - 1; } });
+  const kant = i => i >= AANTAL ? 0 : (i % 2 ? 1 : -1) * 0.5;
+  const pad = f => { const i = klem(Math.floor(f), 0, AANTAL), x = f - i, z = x * x * x * (x * (x * 6 - 15) + 10); return [i, x * 0.35 + z * 0.65]; };   // blijft even hangen bij elke website
+  const beeld = nu => {
+    if (!begin) begin = vorig = nu; const dt = Math.min(nu - vorig, 50) / 1000; vorig = nu;
+    if (nu - begin > 3000) { traag = klem(traag + (dt > .024 ? 1 : -1), 0, 60); if (traag > 50 && fijn > 1) { fijn -= .5; traag = 0; meet(); } }
+    const k = 1 - Math.exp(-dt * 8.5); s1 += (scrollY - s1) * k; s2 += (s1 - s2) * k; const g = 1 - Math.exp(-dt * 4); x1 += (mx - x1) * g; y1 += (my - y1) * g;
+    plaats();
+    const eind = Math.max(1, pagina.scrollHeight - innerHeight), p = klem(s2 / eind, 0, 1), Z = 0.2;            // eerste vijfde: naar het glas toe
+    const zoom = stap(0, Z, p), diep = klem((p - Z * 0.94) / (0.965 - Z * 0.94), 0, 1), klaar = stap(0.95, 0.995, p);
+    /* knoppen: onderweg blijft alleen de oranje staan, aan het eind komen ze terug */
+    const weg = stap(0.02, Z * 0.7, p) * (1 - klaar), nuBinnen = weg > 0.5; liggend = lijst.offsetLeft > b * 0.4;
+    const y = liggend ? 0 : weg * zak; lijst.style.transform = onder.style.transform = `translateY(${y.toFixed(1)}px)`;
+    if (nuBinnen !== binnen) { binnen = nuBinnen; document.body.classList.toggle('binnen', binnen); if (binnen) document.querySelector('button[aria-expanded=true]')?.click(); }
+    h1.style.transform = `scale(${(1 + zoom * 1.3).toFixed(4)}) translateY(${(-zoom * 60).toFixed(1)}%)`; h1.style.opacity = 1 - stap(0.03, 0.11, p);
+    wenk.classList.toggle('weg', p > 0.006 || nu - begin < 1600);
+
+    /* camera in de ruimte */
+    const f = diep * (AANTAL + 0.0001), [i, x] = pad(f), fz = i + x, staand = b / h, vrijBoven = 0, vrijOnder = (liggend ? 0 : innerHeight - (lijst.offsetTop + y)) + (b < 620 ? 84 : 92);
+    const ruimH = h - vrijOnder, kaart = Math.min(b * (b < 620 ? 0.88 : 0.66), ruimH * 0.72 / 0.541, liggend ? b * .42 : 1e9), AF = 1.12, br = kaart * AF;   // br = brandpunt in beeldpunten
+    const doelY = liggend ? 0.5 : (ruimH * 0.53) / h; zicht = doelY;
+    const cx = kant(i) + (kant(i + 1) - kant(i)) * stap(0.1, 0.95, x), cz = AF - fz * TUSSEN + (1 - zoom) * 1.1, cam = [cx + x1 * 0.07 + (liggend ? .56 : 0), -y1 * 0.03, cz, x1 * 0.025 + Math.sin(x * Math.PI) * (kant(i + 1) - kant(i)) * -0.1];
+    const lens = [br * 2 / b, br * 2 / h, 1 - doelY * 2];
+    if (p > 0.995 || zoom >= 1) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); } else gl.bindFramebuffer(gl.FRAMEBUFFER, zaal);
+    gl.viewport(0, 0, B, H); gl.disable(gl.BLEND); gl.bindVertexArray(vlak); gl.useProgram(A.p); gl.uniform4f(A.u.cam, ...cam); gl.uniform3f(A.u.lens, ...lens); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.enable(gl.BLEND);
+    gl.bindVertexArray(strook); gl.useProgram(K.p); gl.uniform4f(K.u.cam, ...cam); gl.uniform3f(K.u.lens, ...lens); gl.activeTexture(gl.TEXTURE0);
+    for (let n = Math.min(AANTAL, i + 5); n >= Math.max(0, i - 1); n--) { const o = n === AANTAL ? leeg : texen[n]; if (!o.t) continue; const z = -n * TUSSEN; if (cz - z < 0.25) continue;
+      gl.bindTexture(gl.TEXTURE_2D, o.t); gl.uniform1f(K.u.a, Math.min(1, (nu - o.af) / 500)); gl.uniform4f(K.u.plek, kant(n), 0, z, klem((cz - z - AF) * 0.1, 0, 0.3) * Math.sign(-kant(n)));
+      for (const sp of n === AANTAL ? [0] : [1, 0]) { gl.uniform1f(K.u.spiegel, sp); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 34); } }
+
+    /* foto eroverheen, steeds dichterbij */
+    if (zoom < 1) {
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      const uit = Math.max(b / (kh * VERH * 0.09), h / (kh * 0.085)) * 1.25, S = Math.exp(Math.log(uit) * zoom), fb = kh * VERH, ky = kb - kh * 0.74;
+      const ox = kx - fb * .503 + OOG[0] * fb, oy = ky + OOG[1] * kh, zx = ox + (b / 2 - ox) * stap(0, .7, zoom) + x1 * -5 * (1 - zoom), zy = oy + (h * zicht - oy) * stap(0, .7, zoom) + y1 * -3 * (1 - zoom);
+      const L = zx - OOG[0] * fb * S, Bo = zy - OOG[1] * kh * S;
+      gl.bindVertexArray(vlak); gl.useProgram(T.p); gl.uniform4f(T.u.plaat, L / b * 2 - 1, 1 - Bo / h * 2, fb * S / b * 2, -kh * S / h * 2); gl.uniform2f(T.u.maat, B, H); gl.uniform1f(T.u.open, stap(.12, .5, zoom)); gl.uniform1f(T.u.diepte, stap(.45, .95, zoom)); gl.uniform1f(T.u.sch, S * fb / 1100 * B / b); gl.uniform2f(T.u.muis, x1, y1);
+      [[tFoto, 'foto'], [tGlas, 'glas'], [tZaal, 'zaal']].forEach(([t, n], q) => { gl.activeTexture(gl.TEXTURE0 + q); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(T.u[n], q); }); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.activeTexture(gl.TEXTURE0);
+    }
+    /* naam bij de website */
+    const dichtst = Math.round(fz), wie = zoom > 0.97 && dichtst < AANTAL && fz - dichtst > -0.3 && fz - dichtst < 0.07 ? dichtst : -1;
+    bij.style.top = `${Math.round(Math.min(h * doelY + kaart * 0.27 + 22, h - vrijOnder + 14))}px`;
+    if (wie !== toon) { toon = wie; bij.classList.toggle('aan', wie >= 0); if (wie >= 0) { bij.children[0].textContent = SITES[wie][1]; bij.children[1].textContent = SITES[wie][2]; } }
+    requestAnimationFrame(beeld);
+  };
+  doek.addEventListener('webglcontextlost', plat);
+  requestAnimationFrame(beeld);
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Thijs maakt websites | Concept 1, Stof</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Vraag een gratis websiteconcept aan, bekijk ons portfolio of neem direct contact op met Thijs.">
+<link rel="canonical" href="https://thijsmaaktwebsites.nl/bio">
+<meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:url" content="https://thijsmaaktwebsites.nl/bio"><meta property="og:title" content="Thijs maakt websites"><meta property="og:description" content="Vraag een gratis websiteconcept aan, bekijk ons portfolio of neem direct contact op."><meta property="og:image" content="https://thijsmaaktwebsites.nl/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/madefor.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#cdcdcd">
+<style>
+@font-face{font-family:Madefor;src:url(/assets/madefor.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--grijs:#cdcdcd;--wit:#f0f0f0;--oranje:#FF7A1A;--uit:cubic-bezier(.22,1,.36,1);--w:min(100vw - 36px,520px,70svh)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip;background:var(--grijs);-webkit-text-size-adjust:100%}
+body{margin:0;height:100svh;background:var(--grijs);color:#000;font:500 17px/1.3 Madefor,system-ui,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
+.rij,.drie a,.onder{color:#000}.zwart{color:#fff}
+:focus-visible{outline:3px solid #000;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* alles staat stil in beeld, scrollen draait alleen de ruimte */
+main{position:fixed;left:0;right:0;top:0}
+.lucht{position:fixed;inset:0;height:100lvh;background:radial-gradient(70vmax 60vmax at 18% 22%,#d6d6d6,transparent 70%),radial-gradient(60vmax 50vmax at 86% 12%,#c5c5c5,transparent 70%),radial-gradient(80vmax 60vmax at 78% 88%,#d3d3d3,transparent 70%),#cacaca}
+main{bottom:0;display:flex;flex-direction:column;padding:max(18px,env(safe-area-inset-top)) calc((100% - var(--w))/2) max(8px,env(safe-area-inset-bottom))}
+
+/* naam achter het hoofd, net als op de homepage */
+h1{margin:0;font-weight:700;line-height:.9;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
+h1 span{display:block;letter-spacing:-.055em}
+h1 .a{font-size:calc(var(--w)/6.56)}
+h1 .b{font-size:calc(var(--w)/4.94);background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* het hoofd vult de ruimte tussen de naam en de knoppen, de schouders lopen achter de knoppen door */
+h1{position:relative;z-index:0}
+.kop{position:relative;flex:1;min-height:0;margin-top:calc(var(--w)*-.07);pointer-events:none}
+#toneel{position:fixed;left:0;top:0;width:100vw;height:100svh;z-index:1;pointer-events:none}
+.wenk{position:absolute;z-index:3;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:7px 12px 7px 9px;background:#000;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;transition:opacity .5s}
+.wenk svg{width:16px;height:16px;stroke-width:2.2}.wenk.weg,main:has(.open) .wenk{opacity:0}
+.gewoon{-webkit-mask:linear-gradient(#000 78%,transparent 99%);mask:linear-gradient(#000 78%,transparent 99%)}
+@media(max-height:520px) and (orientation:landscape){main:has(.open) .onder{display:none}}
+/* knoppen */
+ul{margin:0;padding:0;list-style:none}
+.knoppen{position:relative;z-index:2;display:grid;gap:6px}.knoppen>li{position:relative}
+.rij{display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 14px 6px 6px;border:0;border-radius:0;background:var(--wit);text-align:left;font-size:clamp(15px,4.25vw,18px);font-weight:600;transition:transform .3s var(--uit),background .2s}
+.hoofd b,.rij small{text-wrap:balance}
+.rij small{display:block;font-size:clamp(13px,3.6vw,14px);font-weight:500;opacity:.78}
+.vak{display:grid;place-items:center;width:44px;height:44px;background:var(--grijs)}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vak svg{width:22px;height:22px}.eind{width:18px;height:18px}
+.hoofd .vak{background:#fff}
+.zwart{background:#000;color:#fff}.zwart .vak{background:#262626}
+.hoofd{position:relative;overflow:hidden;min-height:76px;background:var(--oranje);box-shadow:none}.hoofd b{font-size:clamp(18px,5.1vw,23px);font-weight:800;letter-spacing:-.035em;line-height:1.1}
+.rij:active{transform:scale(.985)}
+@media(hover:hover){.rij:hover{background:#fff}.hoofd:hover{background:#ff8f3d}.zwart:hover{background:#1c1c1c}.rij .schuin{transition:transform .3s var(--uit)}.rij:hover .schuin{transform:translate(3px,-3px)}}
+.plus{transition:transform .4s var(--uit)}[aria-expanded=true] .plus{transform:rotate(45deg)}
+
+/* uitklappen */
+.klap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--uit),visibility 0s .45s}
+.klap>div{overflow:hidden}
+.open>.klap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--uit),visibility 0s}
+.drie{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:4px}
+.drie a{display:grid;justify-items:center;gap:8px;padding:14px 6px 12px;background:var(--wit);font-size:16px;font-weight:600;transition:background .2s}
+.drie a:active{background:#fff}.drie .vak{border-radius:50%}.drie .app{background:#25D366}
+@media(hover:hover){.drie a:hover{background:#fff}}
+.klap a:focus-visible{outline-offset:-3px}
+.onder{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;margin-top:6px;padding:0 14px 0 9px;background:var(--wit)}
+.volg{display:flex}
+.volg a{display:grid;place-items:center;width:44px;height:44px;transition:background .2s}
+.volg svg{width:24px;height:24px}
+.site{padding:10px 0;font-size:15px;color:#2e2e2e}
+.site b{font-weight:700;color:#000}
+@media(hover:hover){.volg a:hover{background:var(--wit)}.site:hover{text-decoration:underline;text-underline-offset:.25em}}
+
+@media(prefers-reduced-motion:no-preference){
+  .knoppen>li{animation:op .7s var(--uit) backwards;animation-delay:calc(.12s + var(--i)*.07s)}
+  .hoofd>*{position:relative;z-index:1}.hoofd::after{content:'';position:absolute;inset:0 auto 0 0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-140%) skewX(-16deg);animation:glans 5s 1.6s ease-in-out infinite;pointer-events:none}
+  @keyframes glans{0%{transform:translateX(-140%) skewX(-16deg)}24%,100%{transform:translateX(400%) skewX(-16deg)}}
+  @keyframes op{from{opacity:0;transform:translateY(28px)}}
+}
+@media(max-width:340px){.onder{padding:0 10px 0 0}.site{font-size:13.5px}}
+/* liggende telefoon: knoppen naast het hoofd */
+@media(max-height:520px) and (orientation:landscape){
+  :root{--w:min(44vw,420px)}
+  main{display:grid;grid-template:auto 1fr auto/1fr 1fr;padding-inline:max(18px,env(safe-area-inset-left));column-gap:18px}
+  
+  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.rij,.hoofd{min-height:50px}.vak{height:38px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gewoon{position:absolute;left:50%;top:0;width:auto;height:135%;transform:translateX(-50%)}
+.kop{pointer-events:auto;cursor:crosshair;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.wenk{display:none}}
+</style>
+</head>
+<body>
+<div class="lucht" aria-hidden="true"></div>
+<main>
+  <h1><span class="a">Thijs maakt</span> <span class="b">websites</span></h1>
+  <div class="kop"><span class="wenk weg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.500a1.700 1.700 0 0 1 3.400 0V11l5 1.200a2 2 0 0 1 1.500 2.300l-1 5.500H10l-4-5.500a1.600 1.600 0 0 1 2.500-2z"/></svg>Tik op mijn hoofd</span></div>
+  <canvas id="toneel" role="img" aria-label="Thijs, webdesigner uit Apeldoorn"></canvas>
+
+
+  <ul class="knoppen">
+    <li style="--i:0">
+      <a class="rij hoofd" href="https://www.webpakket.nl/gratis-websiteconcept?lp=%2F" target="_blank" rel="noopener">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15"/><path d="M3 9h18M6 6.800h.01M8.600 6.800h.01"/></svg></span>
+        <b>Gratis website concept aanvragen</b>
+        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
+      </a>
+    </li>
+    <li style="--i:1">
+      <a class="rij" href="https://webpakket.nl/portfolio" target="_blank" rel="noopener">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 17h7v3H4z"/></svg></span>
+        <span>Bekijk ons portfolio</span>
+        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
+      </a>
+    </li>
+    <li style="--i:2">
+      <button class="rij" type="button" aria-expanded="false" aria-controls="contact">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11.500h-8.500L7 20.500v-4H4z"/></svg></span>
+        <span>Contact opnemen</span>
+        <svg class="eind plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+      </button>
+      <div class="klap" id="contact"><div><div class="drie">
+        <a href="https://wa.me/31659143931?text=Hoi%20Thijs%2C%20" target="_blank" rel="noopener"><span class="vak app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a8.800 8.800 0 0 0-7.600 13.200L3.200 20.800l4.500-1.200A8.800 8.800 0 1 0 12 3.200z"/><path d="M8.400 11.900h.01M12 11.900h.01M15.600 11.900h.01" stroke-width="2.600"/></svg></span>WhatsApp</a>
+        <a href="tel:+31629156442"><span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.300 3.500h3l1.500 4-2 1.500a12 12 0 0 0 6.200 6.200l1.500-2 4 1.500v3a2.300 2.300 0 0 1-2.500 2.300A16.500 16.500 0 0 1 4 6a2.300 2.300 0 0 1 2.300-2.500z"/></svg></span>Bellen</a>
+        <a href="mailto:thijs@webpakket.io"><span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.200" width="18" height="13.600" rx="1.500"/><path d="M3.800 7.200 12 13.200l8.200-6"/></svg></span>Mailen</a>
+      </div></div></div>
+    </li>
+    <li style="--i:3">
+      <a class="rij zwart" href="https://aiwebsitemasterclass.nl/" target="_blank" rel="noopener">
+        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg></span>
+        <span>Webdesigner?<small>Wil je dit ook leren? Klik dan hier</small></span>
+        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <div class="onder"><nav class="volg" aria-label="Volg mij">
+    <a href="https://www.tiktok.com/@thijsmaaktwebsites" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3v12.200a3.800 3.800 0 1 1-3.800-3.800M13 3c.3 3 2.400 5 5.500 5.200"/></svg></a>
+    <a href="https://www.instagram.com/thijs.maaktwebsites/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.800"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200h.01" stroke-width="2.400"/></svg></a>
+    <a href="https://www.linkedin.com/in/thijs-rutten-3a0b401b8" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 10v9M5.500 5.500h.01M10.500 19v-9M10.500 14a4 4 0 0 1 8 0v5"/></svg></a>
+  </nav>
+  <a class="site" href="/"><b>Thijs</b>maakt<b>websites</b>.nl</a></div>
+</main>
+<script>
+document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListener('click', () => {
+  const open = k.getAttribute('aria-expanded') !== 'true';
+  document.querySelectorAll('button[aria-controls]').forEach(a => { const o = a === k && open; a.setAttribute('aria-expanded', o); a.parentElement.classList.toggle('open', o); });
+}));
+const klem = (x, a, b) => Math.max(a, Math.min(b, x)), stap = (a, b, x) => { x = klem((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const stil = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const programma = (gl, vs, fs) => {
+  const p = gl.createProgram();
+  [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([soort, bron]) => { const s = gl.createShader(soort); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + bron); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
+  gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const plek = {}; return { p, u: new Proxy({}, { get: (o, n) => plek[n] ??= gl.getUniformLocation(p, n) }) };
+};
+const laadBeeld = src => new Promise((ja, nee) => { const i = new Image(); i.onload = () => ja(i); i.onerror = nee; i.src = src; });
+const textuur = (gl, bron, mip) => {
+  const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  if (bron) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, bron);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+  if (mip) { gl.generateMipmap(gl.TEXTURE_2D); const s = gl.getExtension('EXT_texture_filter_anisotropic'); if (s) gl.texParameteri(gl.TEXTURE_2D, s.TEXTURE_MAX_ANISOTROPY_EXT, 8); }
+  return t;
+};
+/* lukt 3D niet, dan staat gewoon de foto er */
+const gewoneFoto = doek => { const i = new Image(); i.src = '/assets/thijs-scherp.webp'; i.alt = 'Thijs, webdesigner uit Apeldoorn'; i.className = 'gewoon'; document.querySelector('.kop').append(i); doek.remove(); document.querySelector('.wenk')?.remove(); };
+/* Concept 1, Stof. De foto heeft diepte en valt uiteen in duizenden deeltjes. Per knop vormen die iets anders:
+   een browser, een muur met echte websites, een tekstballon of code. Aanraken blaast het stof weg */
+(async () => {
+  const doek = document.getElementById('toneel'), kop = document.querySelector('.kop'), wenk = document.querySelector('.wenk');
+  const gl = doek.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true });
+  if (!gl) return gewoneFoto(doek);
+  const SITES = ['/assets/c/vanreewatches.webp', '/assets/c/barista-jordy.webp', '/assets/c/serucosmetics.webp', '/assets/c/de-bondt-transport.webp', '/assets/c/loolaan-royaal.webp', '/assets/c/crossfit-waalfront.webp', '/assets/c/brilsz.webp', '/assets/c/misterlahmacun.webp', '/assets/c/beeman-productions.webp'];
+  let foto, diepte; try { [foto, diepte] = await Promise.all(['/assets/thijs-scherp.webp', '/assets/thijs-diepte.webp'].map(laadBeeld)); await document.fonts.load('800 40px Madefor'); } catch (e) { return gewoneFoto(doek); }
+  const VERH = 1100 / 906, klein = innerWidth < 760, MAX = klein ? 52000 : 110000;
+
+  /* ---- deeltjes: een plek op de foto, en straks een plek in een vorm ---- */
+  const lees = (bron, w, h, teken) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); teken ? teken(x, w, h) : x.drawImage(bron, 0, 0, w, h); return x.getImageData(0, 0, w, h).data; };
+  const fb = Math.round(Math.sqrt(MAX * VERH / 0.52)), fh = Math.round(fb / VERH), fd = lees(foto, fb, fh), plek = [];
+  for (let y = 0; y < fh; y++) for (let x = 0; x < fb; x++) { const k = (y * fb + x) * 4; if (fd[k + 3] > 120) plek.push((x + Math.random()) / fb, (y + Math.random()) / fh, Math.random(), Math.random()); }
+  const N = plek.length / 4, KORREL = 1 / fh;
+  const volgorde = new Uint32Array(N).map((_, i) => i); for (let i = N - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[volgorde[i], volgorde[j]] = [volgorde[j], volgorde[i]]; }
+  /* vorm uit een tekening: ieder deeltje krijgt een gekleurd puntje. Maten: 1 = hoogte van de vorm */
+  const vorm = (w, h, teken, diep) => {
+    const d = lees(0, w, h, teken), p = []; for (let i = 0; i < w * h; i++) if (d[i * 4 + 3] > 127) p.push(i);
+    const uit = new Float32Array(N * 7), n = p.length, per = N / n;
+    for (let q = 0; q < N; q++) {
+      const i = p[Math.floor(q / per) % n], o = volgorde[q] * 7, x = (i % w + Math.random()) / h - w / h / 2, y = ((i / w | 0) + Math.random()) / h - 0.5;
+      uit[o] = x; uit[o + 1] = y; uit[o + 2] = diep(x, y); uit[o + 3] = d[i * 4] / 255; uit[o + 4] = d[i * 4 + 1] / 255; uit[o + 5] = d[i * 4 + 2] / 255; uit[o + 6] = Math.min(1.9, Math.sqrt(n / N)) / h;
+    }
+    uit.breed = w / h; return uit;
+  };
+  const rond = (x, a, b, w, h, r, k) => { x.fillStyle = k; x.beginPath(); x.roundRect(a, b, w, h, r); x.fill(); };
+  const dik = () => (Math.random() - 0.5) * 0.11;
+  const VORMEN = [
+    /* gratis concept: een browser met een lege plek voor jouw website */
+    () => vorm(460, 300, x => {
+      rond(x, 0, 0, 460, 300, 10, '#111'); rond(x, 5, 34, 450, 261, 6, '#f4f4f4');
+      ['#ff7a1a', '#8b8b8b', '#8b8b8b'].forEach((k, i) => { x.fillStyle = k; x.beginPath(); x.arc(20 + i * 18, 18, 5.5, 0, 7); x.fill(); });
+      rond(x, 90, 9, 270, 18, 9, '#3b3b3b'); x.fillStyle = '#000'; x.font = '800 62px Madefor'; x.letterSpacing = '-3px'; x.fillText('Jouw', 32, 122); x.fillText('website', 32, 178);
+      rond(x, 32, 212, 168, 44, 0, '#ff7a1a'); x.fillStyle = '#000'; x.font = '800 29px Madefor'; x.letterSpacing = '-1px'; x.fillText('Bestel nu', 52, 244); rond(x, 292, 66, 136, 190, 0, '#cfcfcf'); x.fillStyle = '#9a9a9a'; x.beginPath(); x.moveTo(292, 256); x.lineTo(345, 170); x.lineTo(382, 222); x.lineTo(400, 200); x.lineTo(428, 256); x.fill();
+      x.beginPath(); x.arc(392, 108, 15, 0, 7); x.fill();
+    }, () => (Math.random() < 0.12 ? -Math.random() * 0.09 : 0)),
+    /* portfolio: negen echte websites op een gebogen muur */
+    async () => { const b = await Promise.all(SITES.map(laadBeeld)); return vorm(624, 352, x => b.forEach((i, k) => x.drawImage(i, k % 3 * 211, (k / 3 | 0) * 120, 202, 110)), x => x * x * 0.34 - 0.06); },
+    /* contact: een tekstballon */
+    () => vorm(440, 300, x => {
+      rond(x, 0, 0, 440, 226, 40, '#000'); x.beginPath(); x.moveTo(58, 210); x.lineTo(58, 296); x.lineTo(150, 215); x.fill();
+      x.fillStyle = '#f4f4f4'; x.font = '800 76px Madefor'; x.letterSpacing = '-4px'; x.textAlign = 'center'; x.fillText('Hoi Thijs!', 217, 139);
+    }, dik),
+    /* webdesigner: code */
+    () => vorm(520, 300, x => { x.strokeStyle = '#000'; x.lineWidth = 46; x.lineJoin = 'miter'; x.beginPath(); x.moveTo(146, 46); x.lineTo(40, 150); x.lineTo(146, 254); x.moveTo(374, 46); x.lineTo(480, 150); x.lineTo(374, 254); x.stroke(); x.strokeStyle = '#ff7a1a'; x.beginPath(); x.moveTo(300, 14); x.lineTo(220, 286); x.stroke(); }, () => (Math.random() - 0.5) * 0.2)
+  ];
+  const klaar = []; const haal = i => klaar[i] ??= Promise.resolve(VORMEN[i]());
+
+  const RUIS = `float h1(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+    float ruis(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h1(i),h1(i+vec3(1,0,0)),f.x),mix(h1(i+vec3(0,1,0)),h1(i+vec3(1,1,0)),f.x),f.y),mix(mix(h1(i+vec3(0,0,1)),h1(i+vec3(1,0,1)),f.x),mix(h1(i+vec3(0,1,1)),h1(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
+  /* kop: midden, hoogte. Alles in beeldpunten, camera op afstand C */
+  const RUIMTE = `uniform vec2 scherm;uniform vec3 kop;uniform vec2 kantel;uniform sampler2D diep;const float C=1400.;
+    vec3 draai(vec3 p){float a=kantel.x,b=kantel.y;p=vec3(p.x*cos(a)+p.z*sin(a),p.y,-p.x*sin(a)+p.z*cos(a));return vec3(p.x,p.y*cos(b)-p.z*sin(b),p.y*sin(b)+p.z*cos(b));}
+    vec3 opFoto(vec2 u){float d=textureLod(diep,u,0.).r;return vec3((u.x-.503)*${VERH.toFixed(4)},u.y-.5,(d-.45)*.34);}
+    vec4 scherp(vec3 p,vec2 m){float w=(C-p.z)/C;vec2 q=m+p.xy/w;return vec4(q.x/scherm.x*2.-1.,1.-q.y/scherm.y*2.,0.,1.);}`;
+  const F = programma(gl, `in vec2 q;out vec2 u;${RUIMTE}void main(){u=q;gl_Position=scherp(draai(opFoto(q)*kop.z),kop.xy);}`,
+    `in vec2 u;out vec4 o;uniform sampler2D foto;uniform sampler2D veld;uniform float m;uniform float er;${RUIS}
+    void main(){vec4 c=texture(foto,u);float n=ruis(vec3(u*vec2(46.,38.),1.))*.65+ruis(vec3(u*160.,4.))*.35;
+    float s=max(texture(veld,u).b*1.5,max(m*3.2,1.-er));float z=1.-smoothstep(n*.8,n*.8+.2,s);o=c*z*(1.-smoothstep(.8,.99,u.y));}`);
+  const D = programma(gl, `in vec4 a;in vec3 b;in vec4 c;in vec3 b2;in vec4 c2;out vec4 k;${RUIMTE}${RUIS}
+    uniform sampler2D foto;uniform sampler2D veld;uniform float m,er,wis,t,dpr;uniform vec4 maat;uniform vec2 midden;
+    vec3 wervel(vec3 p){return vec3(ruis(p),ruis(p+19.7),ruis(p+43.1))*2.-1.;}
+    void main(){vec4 f=texture(foto,a.xy);vec3 p=opFoto(a.xy)*kop.z;vec4 v=textureLod(veld,a.xy,0.);vec2 w=(v.rg-.5)*2.;float s=v.b;
+      float i=smoothstep(a.z*.5,a.z*.5+.5,er),g=smoothstep(a.z*.45,a.z*.45+.55,m),h=smoothstep(a.w*.45,a.w*.45+.55,wis);
+      vec3 r=wervel(vec3(a.xy*5.,t*.16)),r2=wervel(vec3(a.xy*19.,t*.2+7.));
+      p.xy+=w*s*kop.z*(.16+.34*a.z);p+=(r*.17+r2*.07)*s*kop.z*(.3+a.w);p.z+=s*a.z*kop.z*.3;
+      vec3 d1=vec3(b.xy*maat.x,b.z*maat.x),d2=vec3(b2.xy*maat.y,b2.z*maat.y);vec3 d=mix(d1,d2,h)+(r*.2+r2*.1)*sin(h*3.1416)*maat.y;
+      d.xy+=midden-kop.xy;d+=(r2)*maat.y*.004;
+      vec3 e=mix(p,d,g)+(r*.34+r2*.16)*sin(g*3.1416)*kop.z*.55;
+      e+=(r*.9+r2*.4+vec3(0.,-.25,.5*a.z))*(1.-i)*kop.z;
+      vec3 q=draai(e);gl_Position=scherp(q,kop.xy);
+      vec3 z=f.a>.01?f.rgb/f.a:vec3(.5);vec3 j=mix(c.rgb,c2.rgb,h);k=vec4(mix(z,j,smoothstep(.25,.8,g)),1.);
+      float groot=mix(${KORREL.toFixed(6)}*kop.z*1.25,mix(c.a*maat.x,c2.a*maat.y,h)*1.95,g);
+      float zien=max(max(smoothstep(.02,.2,s),smoothstep(0.,.12,m)),1.-smoothstep(.93,1.,er));
+      k.a=zien*mix(1.-smoothstep(.72,.9,a.y),1.,g)*smoothstep(0.,.25,i);
+      gl_PointSize=max(1.,groot*dpr*C/(C-q.z)*(1.+.5*s))*step(.01,k.a);if(k.a<.01)gl_Position=vec4(9.);}`,
+    `in vec4 k;out vec4 o;void main(){float d=length(gl_PointCoord-.5);float a=k.a*(1.-smoothstep(.38,.52,d));o=vec4(k.rgb*a,a);}`);
+
+  const tFoto = textuur(gl, foto, true), tDiep = textuur(gl, diepte), tVeld = textuur(gl);
+  /* de foto als bol vlak */
+  const GX = 90, GY = 74, punten = [], driehoek = []; for (let y = 0; y <= GY; y++) for (let x = 0; x <= GX; x++) punten.push(x / GX, y / GY);
+  for (let y = 0; y < GY; y++) for (let x = 0; x < GX; x++) { const i = y * (GX + 1) + x; driehoek.push(i, i + 1, i + GX + 1, i + 1, i + GX + 2, i + GX + 1); }
+  const buf = (d, soort = gl.ARRAY_BUFFER, hoe = gl.STATIC_DRAW) => { const b = gl.createBuffer(); gl.bindBuffer(soort, b); gl.bufferData(soort, d, hoe); return b; };
+  const vF = gl.createVertexArray(); gl.bindVertexArray(vF); buf(new Float32Array(punten)); { const l = gl.getAttribLocation(F.p, 'q'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0); } buf(new Uint16Array(driehoek), gl.ELEMENT_ARRAY_BUFFER);
+  const vD = gl.createVertexArray(); gl.bindVertexArray(vD); const at = (n, g, s, o) => { const l = gl.getAttribLocation(D.p, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, g, gl.FLOAT, false, s, o); };
+  buf(new Float32Array(plek)); at('a', 4, 16, 0); const leeg = new Float32Array(N * 7), b1 = buf(leeg, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW), b2 = buf(leeg, gl.ARRAY_BUFFER, gl.DYNAMIC_DRAW);
+  let oud = b1, nieuw = b2, breedOud = 1.5, breedNieuw = 1.5;
+  const koppel = () => { gl.bindVertexArray(vD); gl.bindBuffer(gl.ARRAY_BUFFER, oud); at('b', 3, 28, 0); at('c', 4, 28, 12); gl.bindBuffer(gl.ARRAY_BUFFER, nieuw); at('b2', 3, 28, 0); at('c2', 4, 28, 12); }; koppel();
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  /* ---- veld: waar je langs het gezicht gaat, laat het stof even los ---- */
+  const VB = 44, VH = 36, kracht = new Float32Array(VB * VH), sx = new Float32Array(VB * VH), sy = new Float32Array(VB * VH), pix = new Uint8Array(VB * VH * 4); let onrust = 0;
+  const veeg = (x, y, dx, dy, sterk, straal) => { for (let j = 0; j < VH; j++) for (let i = 0; i < VB; i++) { const ax = (i + .5) / VB - x, ay = ((j + .5) / VH - y) / VERH, g = Math.exp(-(ax * ax + ay * ay) / (straal * straal)) * sterk, k = j * VB + i; if (g < .01) continue; kracht[k] = Math.min(1, kracht[k] + g); sx[k] += (klem(dx + ax * 3, -1, 1) - sx[k]) * g; sy[k] += (klem(dy + ay * 3, -1, 1) - sy[k]) * g; } onrust = 1; };
+  const veldBij = dt => { if (!onrust) return; const d = Math.exp(-dt * 1.5); onrust = 0; for (let k = 0; k < VB * VH; k++) { kracht[k] *= d; if (kracht[k] < .012) kracht[k] = 0; else onrust = 1; pix[k * 4] = 127.5 + sx[k] * 127; pix[k * 4 + 1] = 127.5 + sy[k] * 127; pix[k * 4 + 2] = kracht[k] * 255; pix[k * 4 + 3] = 255; } gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tVeld); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, VB, VH, 0, gl.RGBA, gl.UNSIGNED_BYTE, pix); };
+  onrust = 1;
+
+  /* ---- maten ---- */
+  let b = 0, h = 0, dpr = 1, kx = 0, ky = 0, kh = 1, mx0 = 0, my0 = 0, vrijB = 1, vrijH = 1, fijn = 2, traag = 0;
+  const meet = () => { b = doek.clientWidth; h = doek.clientHeight; dpr = Math.min(devicePixelRatio, fijn); const m = Math.round(b * dpr), n = Math.round(h * dpr); if (doek.width !== m || doek.height !== n) { doek.width = m; doek.height = n; } };
+  const plaats = () => { const r = kop.getBoundingClientRect(), w = r.width; kh = Math.min((r.height + w * 0.1) / 0.74, w * 1.16 / VERH * 1.5); kx = r.left + w / 2; ky = r.bottom - kh * 0.74 + kh / 2; mx0 = kx; my0 = r.top + r.height * 0.56; vrijB = Math.min(b - 28, Math.max(w * 1.12, 0)); vrijH = r.height * 0.78; };
+  addEventListener('resize', meet); meet(); plaats();
+  const maatVan = br => Math.min(vrijB / br, vrijH);
+
+  /* ---- welke vorm ---- */
+  let doel = -1, actief = -1, m = 0, wis = 1, er = stil ? 1 : 0, bezig = false, straks = null;
+  const toon = async i => {
+    doel = i; if (i < 0 || bezig) return; if (i === actief && m > 0) return; bezig = true;
+    const d = await haal(i);
+    if (doel >= 0) { if (doel !== i) { bezig = false; return toon(doel); }
+      if (m > 0.02) { [oud, nieuw] = [nieuw, oud]; breedOud = breedNieuw; wis = 0; } else wis = 1;
+      gl.bindBuffer(gl.ARRAY_BUFFER, nieuw); gl.bufferSubData(gl.ARRAY_BUFFER, 0, d); breedNieuw = d.breed; koppel(); actief = i; }
+    setTimeout(() => { bezig = false; if (doel >= 0 && doel !== actief) toon(doel); }, 420);
+  };
+  const rijen = [...document.querySelectorAll('.knoppen>li')], contact = rijen[2].querySelector('button'), rust = () => contact.getAttribute('aria-expanded') === 'true' ? 2 : -1;
+  rijen.forEach((li, i) => {
+    li.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(straks); straks = setTimeout(() => toon(i), 110); });
+    li.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse') return; clearTimeout(straks); straks = setTimeout(() => toon(rust()), 260); });
+    li.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) toon(i); }); li.addEventListener('focusout', () => toon(rust()));
+  });
+  contact.addEventListener('click', () => { clearTimeout(straks); setTimeout(() => toon(rust()), 30); });
+
+  /* ---- muis en vinger ---- */
+  let px = 0, py = 0, x1 = 0, y1 = 0, vx = null, vy = 0, volgende = 1, laatste = 0;
+  addEventListener('pointermove', e => {
+    if (!e.clientX && !e.clientY) return; if (e.pointerType === 'mouse') { px = e.clientX / b * 2 - 1; py = e.clientY / h * 2 - 1; }
+    const fx = (e.clientX - kx) / (kh * VERH) + .5, fy = (e.clientY - ky) / kh + .5;
+    if (vx !== null && !stil && m < .3) { const dx = (e.clientX - vx) / 26, dy = (e.clientY - vy) / 26, v = Math.hypot(dx, dy); if (v > .04 && fx > -.1 && fx < 1.1 && fy > -.1 && fy < .8) veeg(fx, fy, klem(dx, -1, 1), klem(dy, -1, 1), klem(v * .5, .1, .55), .085); }
+    vx = e.clientX; vy = e.clientY;
+  });
+  kop.addEventListener('pointerdown', e => { vx = e.clientX; vy = e.clientY; });
+  /* tikken: het hoofd wordt even iets anders */
+  kop.addEventListener('click', () => { if (stil) return; wenk.classList.add('weg'); laatste = performance.now(); const i = volgende; volgende = [1, 2, 3, 0][[0, 1, 2, 3].indexOf(i)]; toon(i); clearTimeout(straks); straks = setTimeout(() => toon(rust()), 3000); });
+
+  /* ---- beeld ---- */
+  let vorig = 0, begin = 0;
+  const beeld = nu => {
+    if (!begin) { begin = vorig = nu; } const dt = Math.min(nu - vorig, 50) / 1000, t = (nu - begin) / 1000; vorig = nu;
+    if (t > 4) { traag = klem(traag + (dt > .024 ? 1 : -1), 0, 60); if (traag > 50 && fijn > 1) { fijn -= .5; traag = 0; meet(); } }
+    plaats(); if (er < 1) er = Math.min(1, er + dt / 2.3);
+    m = klem(m + (doel >= 0 && actief >= 0 ? 1 : -1) * dt / (stil ? .01 : doel >= 0 ? .95 : 1.15), 0, 1); wis = klem(wis + dt / (stil ? .01 : .8), 0, 1);
+    veldBij(dt); const g = 1 - Math.exp(-dt * 4); x1 += (px - x1) * g; y1 += (py - y1) * g;
+    const wieg = stil ? 0 : 1, ka = x1 * .2 + Math.sin(t * .5) * .05 * wieg, kb = -y1 * .09 + Math.sin(t * .37 + 1) * .018 * wieg;
+    gl.viewport(0, 0, doek.width, doek.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tFoto); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tDiep); gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, tVeld);
+    const ee = er, em = m;
+    for (const P of [F, D]) { gl.useProgram(P.p); gl.uniform2f(P.u.scherm, b, h); gl.uniform3f(P.u.kop, kx, ky, kh); gl.uniform2f(P.u.kantel, ka, kb); gl.uniform1i(P.u.foto, 0); gl.uniform1i(P.u.diep, 1); gl.uniform1i(P.u.veld, 2); gl.uniform1f(P.u.m, em); }
+    if (m < .6) { gl.useProgram(F.p); gl.uniform1f(F.u.er, stap(.8, 1, ee)); gl.bindVertexArray(vF); gl.drawElements(gl.TRIANGLES, driehoek.length, gl.UNSIGNED_SHORT, 0); }
+    if (m > 0 || onrust || er < 1) { gl.useProgram(D.p); gl.uniform1f(D.u.er, ee); gl.uniform1f(D.u.wis, wis); gl.uniform1f(D.u.t, t); gl.uniform1f(D.u.dpr, dpr); gl.uniform2f(D.u.midden, mx0, my0); gl.uniform4f(D.u.maat, maatVan(breedOud), maatVan(breedNieuw), 0, 0); gl.bindVertexArray(vD); gl.drawArrays(gl.POINTS, 0, N); }
+    requestAnimationFrame(beeld);
+  };
+  doek.addEventListener('webglcontextlost', () => gewoneFoto(doek));
+  requestAnimationFrame(beeld);
+  setTimeout(() => [0, 1, 2, 3].forEach(haal), 2600); setTimeout(() => { if (!laatste && !stil) wenk.classList.remove('weg'); }, 3200);
+})();
+
+</script>
+</body>
+</html>
