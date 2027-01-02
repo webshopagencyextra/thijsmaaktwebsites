@@ -165,6 +165,9 @@ h1 .b,.groot .b{background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-backgro
 
 /* stippellijntje tussen film en grafiek */
 #resultaat{position:relative;padding-top:clamp(170px,28vh,290px)}.stippel{position:absolute;left:0;width:100%;overflow:visible;pointer-events:none}.stippel path{fill:none;stroke:rgba(0,0,0,.42);stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 8}.stippel circle{fill:var(--oranje);stroke:none}
+/* persoonlijk stukje tussen de twee films: woorden worden donker terwijl je leest */
+.zeg{margin:0 auto clamp(130px,24vh,250px);max-width:940px;text-align:center}.zeg blockquote{margin:0;font:330 clamp(25px,3.05vw,44px)/1.24 Koppen,Inter;letter-spacing:-.035em;text-wrap:balance}.zeg p+p{margin-top:.75em}.zeg b{font-weight:640}.zeg .wo{opacity:var(--o,1)}
+.zeg figcaption{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:clamp(28px,4.5vh,44px);font-size:16px;font-weight:600}.zeg figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 /* korte film: de grafiek staat op het beeldscherm, de camera staat stil. Lagen: lege kamer, scherm, mensen ervoor */
 .kijk{height:380svh;margin-top:clamp(10px,3vh,40px)}.kpin{position:sticky;top:0;height:100svh;display:grid;align-content:center;justify-items:center;gap:14px;padding:70px 0 74px}.kijk .noot{margin:0;padding-inline:var(--rand);text-wrap:balance}
 .kamer{position:relative;width:min(84vw,(100svh - 186px)*1.7778);aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#b9b9b9;box-shadow:0 30px 60px -34px rgba(0,0,0,.45)}
@@ -307,7 +310,8 @@ form{max-width:640px;margin:clamp(30px,5vh,48px) auto 0}
   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 </div></section>
 
-<section class="deel" id="resultaat"><svg class="stippel" id="stippel" aria-hidden="true"></svg><div class="in"><div class="mid"><h2 class="wd">Mooi hoor. Maar wat kan zo’n nieuwe site nou <b>echt opleveren?</b></h2></div>
+<section class="deel" id="resultaat"><svg class="stippel" id="stippel" aria-hidden="true"></svg><div class="in"><figure class="zeg"><blockquote id="zeg"><p>Wat ik vaak verkeerd zie gaan? Een goede zaak met een website die dat niet laat zien. Dus dat pakken we meestal als eerste aan.</p><p>En als de nieuwe dan live staat, is het verschil enorm. <b>Dat geeft mij de meeste voldoening.</b></p></blockquote><figcaption><img src="/assets/plein-gezicht.webp" width="240" height="240" alt="" loading="lazy">Thijs</figcaption></figure>
+  <div class="mid"><h2 class="wd">En dat verschil zie je <b>terug in de cijfers.</b></h2></div>
 </div>
   <div class="kijk" id="kijk"><div class="kpin"><p class="ktitel">Resultaat nieuwe website bloemist</p>
     <div class="kamer" id="kamer"><div class="podium" id="podium"><img src="/assets/rs-plaat.webp" loading="lazy" decoding="async" width="1540" height="1038" alt=""><div class="glas" id="glas"><svg id="lijn" role="img" aria-label="Voorbeeldgrafiek op het beeldscherm. Met de oude website blijven bezoekers, vertoningen, bestellingen en aanvragen laag. Zodra de nieuwe website live is, stijgen alle vier de lijnen hard."></svg></div><img class="pa" src="/assets/rs-a.webp" loading="lazy" decoding="async" width="1540" height="1038" alt="Thijs en een collega kijken samen naar de grafiek op het beeldscherm"><img class="pb" src="/assets/rs-b.webp" loading="lazy" decoding="async" width="1540" height="1038" alt="Thijs lacht en wijst naar de stijgende lijn"></div></div>
@@ -605,10 +609,12 @@ form{max-width:640px;margin:clamp(30px,5vh,48px) auto 0}
 
   /* stippellijntje van de bloemist naar de volgende sectie. Blijft in de baan tussen twee achtergrondlijnen en groeit mee met scrollen */
   { const sv = $('stippel'), deel = $('resultaat'); let h = 0, pad, knip2, punt, lengte = 0;
-    const bouw = () => { if (html.classList.contains('opslot')) return; const baan = innerWidth / (innerWidth <= 620 ? 6 : 10), cx = baan * (innerWidth <= 620 ? 3.5 : 6.5), a = baan * .24, onder = pin.getBoundingClientRect().bottom - doekje.getBoundingClientRect().bottom - 16; h = onder + deel.querySelector('h2').getBoundingClientRect().top - deel.getBoundingClientRect().top - 24;
+    const bouw = () => { if (html.classList.contains('opslot')) return; const baan = innerWidth / (innerWidth <= 620 ? 6 : 10), cx = baan * (innerWidth <= 620 ? 3.5 : 6.5), a = baan * .24, onder = pin.getBoundingClientRect().bottom - doekje.getBoundingClientRect().bottom - 16; h = onder + $('zeg').getBoundingClientRect().top - deel.getBoundingClientRect().top - 24;
       sv.setAttribute('viewBox', `0 0 ${innerWidth} ${h}`); sv.style.cssText = `top:${-onder}px;height:${h}px`; sv.innerHTML = `<clipPath id="stk"><rect width="${innerWidth}" height="0" y="-4"/></clipPath><path clip-path="url(#stk)" d="M${cx} 2C${cx + a * 1.6} ${h * .33} ${cx - a * 1.6} ${h * .62} ${cx} ${h - 6}"/><circle r="4"/>`; pad = sv.querySelector('path'); knip2 = sv.querySelector('rect'); punt = sv.querySelector('circle'); lengte = pad.getTotalLength(); loopt(); };
     const loopt = () => { if (!pad) return; const t = stil ? 1 : klem((innerHeight * .9 - sv.getBoundingClientRect().top) / (h + innerHeight * .22)), q = pad.getPointAtLength(lengte * t); knip2.setAttribute('height', q.y + 4); punt.setAttribute('transform', `translate(${q.x.toFixed(1)} ${q.y.toFixed(1)})`); punt.style.opacity = klem(t * 12); };
     addEventListener('resize', bouw); addEventListener('scroll', loopt, { passive: true }); document.fonts && document.fonts.ready.then(bouw); }
+  /* persoonlijk stukje: elk woord wordt donker op het moment dat je erbij bent */
+  if (!stil) { const z = $('zeg'); knip(z, false); const w = [...z.querySelectorAll('.wo')], n = w.length, kleur = () => { const r = z.getBoundingClientRect(), H = innerHeight; if (r.top > H * 1.2 || r.bottom < -H * .2) return; const t = klem((H * .84 - r.top) / (r.height + H * .24)) * (n + 7); w.forEach((e, i) => e.style.setProperty('--o', (.16 + .84 * klem((t - i) / 7)).toFixed(3))); }; addEventListener('scroll', kleur, { passive: true }); addEventListener('resize', kleur); kleur(); }
   /* korte film met de grafiek op het beeldscherm. Cijfers zijn verzonnen, dat staat eronder. Alles hangt aan scroll, de camera staat stil */
   { const kijk = $('kijk'), kamer = $('kamer'), podium = $('podium'), glas = $('glas'), svg = $('lijn'), BW = 1540, BH = 1038, HOEK = [[374.5, 68.5], [1457, 51.5], [1444, 506.5], [391, 514.5]], E = 200, LIVE = 114;
     const golf = (i, a, b) => Math.sin(i / 7.3 + a) * .6 + Math.sin(i / 3.9 + b) * .4, g = i => klem((i - LIVE) / (E - LIVE)), m = (a, b, t) => a + (b - a) * t;

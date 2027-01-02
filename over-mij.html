@@ -159,6 +159,9 @@ h1 .b,.groot .b{background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-backgro
 
 /* stippellijntje tussen film en grafiek */
 #resultaat{position:relative;padding-top:clamp(170px,28vh,290px)}.stippel{position:absolute;left:0;width:100%;overflow:visible;pointer-events:none}.stippel path{fill:none;stroke:rgba(0,0,0,.42);stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 8}.stippel circle{fill:var(--oranje);stroke:none}
+/* persoonlijk stukje tussen de twee films: woorden worden donker terwijl je leest */
+.zeg{margin:0 auto clamp(130px,24vh,250px);max-width:940px;text-align:center}.zeg blockquote{margin:0;font:330 clamp(25px,3.05vw,44px)/1.24 Koppen,Inter;letter-spacing:-.035em;text-wrap:balance}.zeg p+p{margin-top:.75em}.zeg b{font-weight:640}.zeg .wo{opacity:var(--o,1)}
+.zeg figcaption{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:clamp(28px,4.5vh,44px);font-size:16px;font-weight:600}.zeg figcaption img{width:48px;height:48px;border-radius:50%;object-fit:cover}
 /* korte film: de grafiek staat op het beeldscherm, de camera staat stil. Lagen: lege kamer, scherm, mensen ervoor */
 .kijk{height:380svh;margin-top:clamp(10px,3vh,40px)}.kpin{position:sticky;top:0;height:100svh;display:grid;align-content:center;justify-items:center;gap:14px;padding:70px 0 74px}.kijk .noot{margin:0;padding-inline:var(--rand);text-wrap:balance}
 .kamer{position:relative;width:min(84vw,(100svh - 186px)*1.7778);aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#b9b9b9;box-shadow:0 30px 60px -34px rgba(0,0,0,.45)}
