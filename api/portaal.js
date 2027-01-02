@@ -5,7 +5,7 @@ const { NAAR, opmaak, stuur, voornaam } = require('./_mail');
 const schoon = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const lijst = (x, max, n) => (Array.isArray(x) ? x : []).slice(0, max).map(s => schoon(s, n)).filter(Boolean);
 /* bestandstype komt uit de inhoud, niet uit de naam */
-const soortVan = b => b.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])) ? 'jpg' : b.subarray(0, 4).toString('latin1') === '\x89PNG' ? 'png' : b.subarray(0, 5).toString() === '%PDF-' ? 'pdf' : b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP' ? 'webp' : /<svg[\s>]/i.test(b.subarray(0, 3000).toString()) && !/<script|<foreignObject|\son\w+\s*=|javascript:/i.test(b.toString()) ? 'svg' : '';
+const soortVan = b => b.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])) ? 'jpg' : b.subarray(0, 4).toString('latin1') === '\x89PNG' ? 'png' : b.subarray(0, 5).toString() === '%PDF-' ? 'pdf' : b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP' ? 'webp' : /<svg[\s>]/i.test(b.subarray(0, 3000).toString()) && !/<script|<foreignObject|\son\w+\s*=|javascript:/i.test(b.toString()) ? 'svg' : b.subarray(0, 4).equals(Buffer.from([0x1a, 0x45, 0xdf, 0xa3])) ? 'webm' : b.subarray(4, 8).toString() === 'ftyp' ? 'm4a' : '';
 const keer = new Map();   // een rem per link tegen misbruik
 
 module.exports = async (req, res) => {
@@ -21,14 +21,15 @@ module.exports = async (req, res) => {
   const nu = Date.now(), eerder = (keer.get(b.code) || []).filter(t => nu - t < 3600000);
   if (eerder.length >= 5) return res.status(429).json({ ok: false });
 
-  const a = b.antwoorden, wat = schoon(a.wat, 900), klant = schoon(a.klant, 120), regio = schoon(a.regio, 80), diensten = lijst(a.diensten, 4, 80), actie = schoon(a.actie, 40), waarom = schoon(a.waarom, 900);
-  const sites = lijst(a.sites, 6, 40), kleuren = lijst(a.kleuren, 3, 7).filter(k => /^#[0-9a-f]{6}$/i.test(k)), kleurkeus = schoon(a.kleurkeus, 40), mooi = schoon(a.mooi, 300), niet = schoon(a.niet, 200);
-  if (wat.length < 10 || waarom.length < 10 || klant.length < 2 || !diensten.length || !actie) return res.status(400).json({ ok: false });
+  const a = b.antwoorden, branche = schoon(a.branche, 40), diensten = [...lijst(a.diensten, 4, 80), schoon(a.dienstzelf, 80)].filter(Boolean), klant = lijst(a.klant, 3, 40), regio = lijst(a.regio, 1, 40), plaats = /^Mijn/.test(regio[0]) ? schoon(a.plaats, 60) : '', actie = schoon(a.actie, 40), waarom = lijst(a.waarom, 3, 40), verhaal = schoon(a.verhaal, 900);
+  const sites = lijst(a.sites, 6, 40), kleuren = lijst(a.kleuren, 3, 7).filter(k => /^#[0-9a-f]{6}$/i.test(k)), kleurkeus = schoon(a.kleurkeus, 40);
+  if (!branche || !diensten.length || !klant.length || !regio.length || !actie || !waarom.length) return res.status(400).json({ ok: false });
 
-  const bijlagen = []; let fotos = 0, logo = false, mislukt = 0;
-  for (const f of (Array.isArray(b.bestanden) ? b.bestanden : []).slice(0, 6)) {
+  const bijlagen = []; let fotos = 0, logo = false, stem = false, mislukt = 0;
+  for (const f of (Array.isArray(b.bestanden) ? b.bestanden : []).slice(0, 7)) {
     const inhoud = Buffer.from(String(f?.data || '').replace(/^data:[^,]*,/, ''), 'base64'), type = soortVan(inhoud);
     if (!type || inhoud.length > 3e6) { mislukt++; continue; }
+    if (/^(webm|m4a)$/.test(type)) { stem = true; bijlagen.push({ filename: `ingesproken verhaal.${type}`, content: inhoud.toString('base64') }); continue; }
     const naam = schoon(f.naam, 80).replace(/\.[^.]*$/, '').replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 50) || 'bestand';
     if (f.soort === 'logo') logo = true; else fotos++;
     bijlagen.push({ filename: `${f.soort === 'logo' ? 'logo' : `foto ${fotos}`} ${naam}.${type}`, content: inhoud.toString('base64') });
@@ -36,9 +37,10 @@ module.exports = async (req, res) => {
 
   keer.size > 2000 && keer.clear(); keer.set(b.code, [...eerder, nu]);
   const nvt = 'Niet ingevuld', beeld = [logo && 'Logo', fotos && `${fotos} ${fotos === 1 ? 'foto' : 'foto\'s'}`, mislukt && `${mislukt} bestand${mislukt === 1 ? '' : 'en'} niet te openen, vraag ernaar`].filter(Boolean).join(', ') || 'Niets meegestuurd';
-  const rijen = [['Wat ze doen', wat], ['Ideale klant', klant], ['Regio', regio || nvt], ['Aanbod', diensten], ['Belangrijkste knop', actie], ['Waarom zij', waarom], ['Stijl', sites.length ? sites : nvt], ['Kleuren', kleuren.length ? kleuren : kleurkeus || nvt], ['Mooie website', mooi || nvt], ['Zeker niet', niet || nvt], ['Logo en foto\'s', beeld],
+  const eigen = [stem && 'Ingesproken, zie de bijlage', verhaal].filter(Boolean);
+  const rijen = [['Branche', branche], ['Aanbod', diensten], ['Klanten', klant], ['Waar', [regio[0], plaats].filter(Boolean).join(': ')], ['Belangrijkste knop', actie], ['Waarom zij', waarom], ['Stijl', sites.length ? sites : nvt], ['Kleuren', kleuren.length ? kleuren : kleurkeus || nvt], ['Logo en foto\'s', beeld], ['Eigen verhaal', eigen.length ? eigen : nvt],
     ['Naam', wie.naam], ['Telefoon', wie.telefoon], ['E-mail', wie.email], ['Website', wie.website || nvt], ['Herkent', wie.herken.length ? wie.herken : nvt], ['Wil bereiken', wie.doel.length ? wie.doel : nvt], ['Hoe ver', wie.fase || nvt], ['Budget', wie.budget || nvt]];
-  const bericht = { to: [NAAR], reply_to: wie.email, subject: `Portaal ingevuld: ${wie.bedrijf}`, ...opmaak({ kop: ['Klaar om te ontwerpen:', wie.bedrijf], voor: [`${wie.naam} heeft het portaal ingevuld.${bijlagen.length ? ' De bestanden zitten als bijlage bij deze mail.' : ''}`], rijen, na: [`Antwoord op deze mail gaat direct naar ${wie.naam}.`], groet: false, preview: wat.slice(0, 90) }) };
+  const bericht = { to: [NAAR], reply_to: wie.email, subject: `Portaal ingevuld: ${wie.bedrijf}`, ...opmaak({ kop: ['Klaar om te ontwerpen:', wie.bedrijf], voor: [`${wie.naam} heeft het portaal ingevuld.${bijlagen.length ? ' De bestanden zitten als bijlage bij deze mail.' : ''}`], rijen, na: [`Antwoord op deze mail gaat direct naar ${wie.naam}.`], groet: false, preview: diensten.join(', ').slice(0, 90) }) };
   if (bijlagen.length) bericht.attachments = bijlagen;
   if (!await stuur(bericht)) return res.status(502).json({ ok: false });
 
