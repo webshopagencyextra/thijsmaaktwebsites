@@ -43,7 +43,7 @@ const stuur = async bericht => {
 /* alleen een voornaam van letters, zodat niemand via het formulier reclame kan rondsturen */
 const voornaam = naam => (/^[\p{L}'-]{2,20}(?= |$)/u.exec(naam) || [''])[0];
 /* mails aan Thijs zelf: eerst wat hij meteen wil weten en de knoppen, daarna alle antwoorden */
-const kort = tel => tel.replace(/[^\d+]/g, ''), appLink = (tel, tekst = '') => `https://wa.me/${kort(tel).replace(/^\+/, '').replace(/^00/, '').replace(/^0(?=\d{9}$)/, '31').replace(/^310/, '31')}${tekst ? '?text=' + encodeURIComponent(tekst) : ''}`;
+const kort = tel => tel.replace(/\(0\)/g, '').replace(/[^\d+]/g, ''), appLink = (tel, tekst = '') => `https://wa.me/${kort(tel).replace(/^\+/, '').replace(/^00/, '').replace(/^0(?=\d{9}$)/, '31').replace(/^310/, '31')}${tekst ? '?text=' + encodeURIComponent(tekst) : ''}`;
 const contact = (naam, tel, tekst) => [{ tekst: `Bel ${voornaam(naam) || 'nu'}`, url: `tel:${kort(tel)}` }, { tekst: 'WhatsApp', url: appLink(tel, tekst) }];
 const aanvraagMail = (a, regel, extra = []) => {
   const leeg = x => x && x.length ? x : 'Niet ingevuld', v = voornaam(a.naam);
