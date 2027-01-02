@@ -323,7 +323,7 @@ document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListen
   document.head.append(s);
 
   const KNOPPEN = [['.rij.hoofd', 'Knop: gratis concept'], ['a[href*="portfolio"]', 'Knop: portfolio'], ['a[href*="wa.me"]', 'Contact: WhatsApp'], ['a[href^="tel:"]', 'Contact: bellen'], ['a[href^="mailto:"]', 'Contact: mailen'],
-    ['a[href*="aiwebsitemasterclass"]', 'Knop: webdesigner'], ['a[href*="tiktok"]', 'Social: TikTok'], ['a[href*="instagram"]', 'Social: Instagram'], ['a[href*="linkedin"]', 'Social: LinkedIn'], ['a.site', 'Link: homepage']];
+    ['a[href*="aiwebsitemasterclass"]', 'Knop: webdesigner'], ['a[href*="tiktok"]', 'Social: TikTok'], ['a[href*="instagram"]', 'Social: Instagram'], ['a[href*="linkedin"]', 'Social: LinkedIn'], ['.info a[href="/"]', 'Link: homepage'], ['.info a[href*="privacy"]', 'Link: privacy'], ['.info a[href*="voorwaarden"]', 'Link: voorwaarden']];
   const klik = e => {
     const k = e.target.closest && e.target.closest('a,button'); if (!k || (e.type === 'auxclick' && e.button !== 1)) return;
     if (k.matches('button[aria-controls="contact"]')) { if (k.getAttribute('aria-expanded') === 'true') meld('Knop: contact opengeklapt'); return; }
