@@ -27,7 +27,7 @@
   const KLANTEN = ['Particulieren', 'Bedrijven', 'Gezinnen', 'Jongeren', 'Ouderen', 'Iedereen'], REGIOS = ['Mijn plaats', 'Mijn regio', 'Heel Nederland', 'Ook online'];
   const WAAROM = ['Persoonlijk contact', 'Jarenlange ervaring', 'Snel geregeld', 'Eerlijke prijs', 'Echt vakwerk', 'Goede reviews', 'Alles onder één dak', 'Familiebedrijf', 'Uniek in de buurt', 'Duurzaam'];
   const ACTIES = ['Bellen', 'Appen', 'Offerte aanvragen', 'Afspraak maken', 'Iets kopen', 'Langskomen'];
-  const SITES = [['brilsz', 'Strak en licht'], ['barista-jordy', 'Stoer en opvallend'], ['indra-hunze', 'Rustig en warm'], ['van-ree', 'Luxe en donker'], ['seru', 'Zacht en elegant'], ['waalfront', 'Krachtig en sportief']];
+  const SITES = [['groot', 'Groot en krachtig'], ['warm', 'Warm en persoonlijk'], ['vol', 'Sfeervol, veel foto'], ['strak', 'Strak en licht'], ['luxe', 'Luxe en donker'], ['speels', 'Vrolijk en kleurrijk']];
   const KLEUREN = [['Zwart', '#111214'], ['Blauw', '#1d4fd7'], ['Lichtblauw', '#8cc5f2'], ['Groen', '#1f7a4d'], ['Geel', '#f4c025'], ['Oranje', '#f26a1b'], ['Rood', '#c8281e'], ['Roze', '#eba3b8'], ['Paars', '#6b3fa0'], ['Beige', '#d9c7ab']];
   const VRAGEN = [
     { id: 'branche', deel: 0, moet: 1, een: () => Object.keys(BRANCHES), vraag: () => `Wat voor bedrijf is <b>${veilig(wie.bedrijf)}</b>?` },
@@ -35,7 +35,7 @@
     { id: 'klant', deel: 1, moet: 1, groepen: () => [['klant', KLANTEN, 3], ['regio', REGIOS, 1, 'En waar?']], vraag: () => 'Voor <b>wie</b> werk je?', uitleg: 'Tik aan wat past.' },
     { id: 'actie', deel: 1, moet: 1, een: () => ACTIES, vraag: () => 'Wat moet een bezoeker <b>doen</b>?', uitleg: 'Dit wordt de belangrijkste knop op je website.' },
     { id: 'waarom', deel: 2, moet: 1, groepen: () => [['waarom', WAAROM, 3]], vraag: () => 'Waarom kiezen klanten <b>voor jou</b>?', uitleg: 'Kies er maximaal drie.' },
-    { id: 'sites', deel: 3, vraag: () => 'Welke stijl <b>past bij je</b>?', uitleg: 'Deze websites hebben we gemaakt. Kies er één of meer.' },
+    { id: 'sites', deel: 3, vraag: () => 'Welke stijl <b>past bij je</b>?', uitleg: 'Kies er één of meer, puur op gevoel.' },
     { id: 'kleuren', deel: 3, vraag: () => 'Welke <b>kleuren</b> horen bij je?', uitleg: 'Kies er maximaal drie.' },
     { id: 'beeld', deel: 4, vraag: () => 'Heb je een <b>logo</b> of <b>foto\'s</b>?', uitleg: 'Met je eigen beeld voelt het concept meteen van jou.' },
     { id: 'verhaal', deel: 4, vraag: () => 'Wat maakt jouw bedrijf <b>bijzonder</b>?', uitleg: 'Spreek het in alsof je het een klant vertelt. Een halve minuut is genoeg.' }];
@@ -80,7 +80,7 @@
       + (v.zelf ? `<label class="veld zelf"><input id="${v.zelf[0]}" name="${v.zelf[0]}" maxlength="80" autocomplete="off" aria-label="Zelf invullen" placeholder="${v.zelf[1]}" value="${veilig(A[v.zelf[0]])}"></label>` : '')
       + (v.id === 'klant' ? `<label class="veld zelf plaats"${plaatsNodig() ? '' : ' hidden'}><input id="plaats" name="plaats" maxlength="60" autocomplete="address-level2" aria-label="Plaatsnaam" placeholder="Welke plaats? Mag je overslaan" value="${veilig(A.plaats)}"></label>` : '');
     if (v.id === 'verhaal') return `<div class="stem"></div><button type="button" class="stil" data-doe="typen"${A.verhaal ? ' hidden' : ''}>Liever typen</button><label class="veld"${A.verhaal ? '' : ' hidden'}><textarea id="verhaal" name="verhaal" maxlength="900" aria-label="Je verhaal" placeholder="Eén of twee zinnen is genoeg">${veilig(A.verhaal)}</textarea></label><p class="fout" role="alert"></p>`;
-    if (v.id === 'sites') return `<div class="keus plaat">${SITES.map(([s, n]) => `<button type="button" data-site="${s}" aria-pressed="${A.sites.includes(s)}"><img src="/assets/bio/${s}.webp" alt="">${n}</button>`).join('')}</div>`;
+    if (v.id === 'sites') return `<div class="keus plaat">${SITES.map(([s, n]) => `<button type="button" data-site="${s}" aria-pressed="${A.sites.includes(s)}"><img src="/assets/portaal/stijl-${s}.webp" alt="">${n}</button>`).join('')}</div>`;
     if (v.id === 'kleuren') { const eigen = A.kleuren.filter(k => !KLEUREN.some(x => x[1] === k)); return `<div class="verf">${[...KLEUREN, ...eigen.map(k => ['Eigen kleur ' + k, k])].map(([n, k]) => `<button type="button" data-kleur="${veilig(k)}" style="--k:${veilig(k)};--op:${licht(k)}" aria-label="${veilig(n)}" aria-pressed="${A.kleuren.includes(k)}">${VINK}</button>`).join('')}<label title="Eigen kleur">${PLUS}<input id="eigenkleur" type="color" value="#2f6f6a" aria-label="Eigen kleur kiezen"></label></div>
       <div class="pil">${[wie.website && 'Zoals op mijn huidige site', 'Kiezen jullie maar'].filter(Boolean).map(t => `<button type="button" data-kleurkeus="${t}" aria-pressed="${A.kleurkeus === t}">${t}</button>`).join('')}</div>`; }
     return `<div class="laad"><label>${LOGO}<b>Logo</b><small>PNG, SVG, PDF of JPG</small><input id="logo" type="file" data-soort="logo" accept=".png,.jpg,.jpeg,.webp,.svg,.pdf" aria-label="Logo kiezen"></label><label>${FOTO}<b>Foto's</b><small>Maximaal ${MAXFOTO}, van je werk of team</small><input id="fotos" type="file" data-soort="foto" accept="image/*" multiple aria-label="Foto's kiezen"></label></div><ul class="mini">${miniaturen()}</ul><p class="fout" role="alert"></p>`;
