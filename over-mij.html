@@ -109,10 +109,24 @@ h1 span,.groot span{display:block;letter-spacing:-.05em}h1 .tw{display:inline-bl
 .keur strong{color:var(--ink);font-weight:600}.g{width:16px;height:16px;stroke:none}.ster{width:14px;height:14px;stroke:none;fill:var(--ink)}
 @media(max-height:620px){.pin main,.toneel{padding-top:64px}}
 
+/* reis: Thijs zit in een eigen laag. Na het eerste scherm zakt hij draaiend mee naar beneden, de sites en de knop blijven boven achter */
+.reis{position:relative;height:545svh}.begin{position:relative;z-index:1}
+.voorgrond{position:absolute;z-index:3;left:0;right:0;top:0;height:290svh;pointer-events:none}.voorgrond .doen{pointer-events:auto}.reis.los .voorgrond{z-index:1}.vpin{position:sticky;top:0;height:100svh;overflow:hidden}.voorgrond .toneel{justify-content:flex-end}.schim{visibility:hidden}
+.binnen{position:absolute;z-index:2;inset:0;pointer-events:none}.bpin{position:sticky;top:0;height:100lvh;overflow:hidden;--bh:min(31svh,300px)}
+.lijf{position:absolute;z-index:5;flex:none;margin:0;transform-origin:50% 100%;will-change:transform}.lijf #hoofd{-webkit-mask:linear-gradient(#000 calc(100% - var(--f,0)*17%),rgba(0,0,0,calc(1 - var(--f,0))) calc(100% - var(--f,0)*3%));mask:linear-gradient(#000 calc(100% - var(--f,0)*17%),rgba(0,0,0,calc(1 - var(--f,0))) calc(100% - var(--f,0)*3%))}
+.btekst{position:absolute;z-index:1;left:18px;right:18px;top:max(84px,11svh);text-align:center;visibility:hidden}.btekst h2{font:250 clamp(34px,min(5.3vw,9.4svh),84px)/1.02 Koppen,Inter,sans-serif;letter-spacing:-.05em}.btekst h2 span{display:block;will-change:transform}.btekst b{font-weight:700}.btekst p{max-width:33em;margin:clamp(12px,2.2svh,22px) auto 0;font-size:clamp(16px,1.35vw,20px);line-height:1.42;letter-spacing:-.015em;color:#2b2d30;text-wrap:balance}
+.kaart{position:absolute;left:50%;top:0;width:calc(var(--bh)*.7);height:var(--bh);margin:calc(var(--bh)/-2) 0 0 calc(var(--bh)*-.35);padding:0;border:0;border-radius:18px;overflow:hidden;background:#b9b9b9;box-shadow:0 24px 44px -22px rgba(0,0,0,.6);cursor:pointer;visibility:hidden;will-change:transform}
+.kaart img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.92);transition:filter .6s}.kaart.voor img{filter:none}.kaart i{position:absolute;left:50%;top:50%;display:grid;place-items:center;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(255,255,255,.94);transition:scale .35s var(--uit),opacity .4s}.kaart:not(.voor) i{opacity:0}.kaart i svg{width:19px;height:19px;margin-left:3px;fill:var(--ink);stroke:none}@media(hover:hover){.kaart:hover i{scale:1.14}}.kaart:focus-visible{outline:3px solid var(--oranje);outline-offset:3px}
+@media(max-width:620px){.bpin{--bh:min(25svh,215px)}.kaart{border-radius:14px}.kaart i{width:46px;height:46px;margin:-23px}.btekst{top:max(74px,10svh)}.btekst h2{font-size:min(9.4vw,5.6svh)}.btekst p{font-size:clamp(14.5px,4.1vw,16.5px)}}
+/* video speelt op de site zelf, TikTok laadt pas na de klik */
+.speler{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;color:var(--ink)}.speler[open]{display:grid;place-items:center}.speler::backdrop{background:rgba(205,205,205,.88);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.sdoos{width:min(88vw,(100svh - 150px)*.5625,430px)}.sbeeld{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#111;box-shadow:0 40px 80px -36px rgba(0,0,0,.7)}.sbeeld img,.sbeeld iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}.sbeeld p{position:absolute;left:14px;right:14px;bottom:14px;padding:13px 16px;border-radius:14px;background:#fff;font-size:14.5px;line-height:1.4;text-align:center}
+.sonder{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 4px 0;font-size:15px}.sonder strong{font-weight:600}
+#sdicht{position:fixed;right:var(--rand);top:16px;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:#fff;cursor:pointer}#sdicht svg{width:20px;height:20px}
+@media(prefers-reduced-motion:no-preference){.speler[open] .sdoos{animation:op .55s var(--uit)}@keyframes op{from{opacity:0;transform:translateY(40px) scale(.72)}}}
+
 /* de bloemist: de film in zwart-wit, alleen de website heeft kleur */
 .film{height:340svh}.film.los{height:500svh}
-/* eerst slepen: tot die tijd eindigt de pagina hier */
-.opslot #film~*{display:none}
 .film .pin{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center;padding:76px var(--rand) 34px}
 .film .pin::before{display:none}
 .doekje{position:relative;z-index:1;width:min(84vw,(100svh - 150px)*1.7778);aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#b9b9b9;box-shadow:0 30px 60px -34px rgba(0,0,0,.45)}
@@ -203,7 +217,7 @@ h1 span,.groot span{display:block;letter-spacing:-.05em}h1 .tw{display:inline-bl
 .noot{margin-top:20px;font-size:14px;color:var(--zacht)}
 
 /* logo's */
-.begin .logos{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));opacity:0}.begin .logos img{height:23px;margin-right:clamp(38px,4vw,62px)}
+.reis .logos{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));opacity:0}.reis .logos img{height:23px;margin-right:clamp(38px,4vw,62px)}
 .logos{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .band{display:flex;width:max-content;animation:loop var(--t,60s) linear infinite}.band.om{animation-direction:reverse}
 .logos img{height:34px;width:auto;max-width:none;margin-right:clamp(50px,6vw,92px);filter:brightness(0);opacity:.72;object-fit:contain}
@@ -346,11 +360,11 @@ form{max-width:640px;margin:clamp(30px,5vh,48px) auto 0}
   /* vaste knop linksonder: pas na de film, op Over mij na het eerste scherm */
   let weg = false; try { weg = sessionStorage.getItem('knopweg') === '1'; } catch (e) {}
   $('vast').querySelector('button').addEventListener('click', () => { weg = true; try { sessionStorage.setItem('knopweg', '1'); } catch (e) {} vast(); });
-  const vf = $('film'), vast = () => { const na = vf ? vf.getBoundingClientRect().bottom < innerHeight * .6 : scrollY > innerHeight * .5; for (const k of ['vast', 'wa']) $(k).classList.toggle('start', !na || (k === 'vast' && weg)); };
+  const vf = $('reis'), vast = () => { const na = vf ? vf.getBoundingClientRect().bottom < innerHeight * .6 : scrollY > innerHeight * .5; for (const k of ['vast', 'wa']) $(k).classList.toggle('start', !na || (k === 'vast' && weg)); };
   addEventListener('scroll', vast, { passive: true }); addEventListener('resize', vast); vast();
-  /* logo: alleen bij omhoog scrollen. Op de homepage pas vanaf het moment dat de nieuwe webshop ontgrendeld is */
+  /* logo: alleen bij omhoog scrollen. Op de homepage pas na de reis met de video's */
   const balk = $('boven'); let logoAan = !vf, logoY = scrollY;
-  const logo = () => { const y = scrollY, d = y - logoY; if (Math.abs(d) > 5) { logoAan = d < 0; logoY = y; } const aan = vf ? logoAan && !root.classList.contains('opslot') && vf.getBoundingClientRect().top < innerHeight * .45 : logoAan || y < 40; if (!aan && balk.classList.contains('logo')) balk.classList.add('vlot'); balk.classList.toggle('logo', aan); };
+  const logo = () => { const y = scrollY, d = y - logoY; if (Math.abs(d) > 5) { logoAan = d < 0; logoY = y; } const aan = vf ? logoAan && vf.getBoundingClientRect().bottom < innerHeight * .45 : logoAan || y < 40; if (!aan && balk.classList.contains('logo')) balk.classList.add('vlot'); balk.classList.toggle('logo', aan); };
   const logoNu = () => { logoAan = true; logoY = scrollY; logo(); };
   addEventListener('scroll', logo, { passive: true });
   
