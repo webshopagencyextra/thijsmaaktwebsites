@@ -8,17 +8,15 @@
 <link rel="canonical" href="https://thijsmaaktwebsites.nl/bio">
 <meta property="og:type" content="website"><meta property="og:locale" content="nl_NL"><meta property="og:url" content="https://thijsmaaktwebsites.nl/bio"><meta property="og:title" content="Thijs maakt websites"><meta property="og:description" content="Vraag een gratis websiteconcept aan, bekijk ons portfolio of neem direct contact op."><meta property="og:image" content="https://thijsmaaktwebsites.nl/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="/assets/madefor.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/inter.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="theme-color" content="#cdcdcd">
 <style>
 @font-face{font-family:Titel;src:url(/assets/inter-tight-800.woff2) format("woff2");font-weight:800;font-display:swap}
-@font-face{font-family:Madefor;src:url(/assets/madefor.woff2) format("woff2");font-weight:400 800;font-display:swap}
 :root{color-scheme:light;--grijs:#cdcdcd;--wit:#f0f0f0;--oranje:#FF7A1A;--uit:cubic-bezier(.22,1,.36,1);--w:min(100vw - 36px,520px,70svh)}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;background:var(--grijs);-webkit-text-size-adjust:100%}
-body{margin:0;height:700svh;background:var(--grijs);color:#000;font:500 17px/1.3 Madefor,system-ui,sans-serif;letter-spacing:-.02em;-webkit-font-smoothing:antialiased}
+body{margin:0;height:700svh;background:var(--grijs);color:#000;font:400 17px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
-.rij,.drie a,.onder{color:#000}.zwart{color:#fff}
 :focus-visible{outline:3px solid #000;outline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* alles staat stil in beeld, scrollen draait alleen de ruimte */
@@ -32,61 +30,56 @@ main{bottom:0;display:flex;flex-direction:column;padding:max(18px,env(safe-area-
 @media(max-width:620px){.ruimte::after{top:0;width:100%;height:calc(var(--w)*.56);background:linear-gradient(rgba(205,205,205,.84) 68%,rgba(205,205,205,0))}}
 
 /* naam achter het hoofd, net als op de homepage */
-h1{margin:0;font-family:Titel,Madefor,sans-serif;font-weight:800;line-height:.9;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
+h1{margin:0;font-family:Titel,Inter,sans-serif;font-weight:800;line-height:.9;letter-spacing:-.055em;text-transform:uppercase;white-space:nowrap}
 h1 span{display:block;letter-spacing:-.05em}
 h1 .a{font-size:calc(var(--w)/6.2)}
 h1 .b{font-size:calc(var(--w)/4.66);background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* het hoofd vult de ruimte tussen de naam en de knoppen */
 .kop{position:relative;flex:1;min-height:0;container-type:size;margin-top:calc(var(--w)*-.05);pointer-events:none}
-#hoofd{position:absolute;left:50%;bottom:-1px;width:min(130cqw,151cqh);aspect-ratio:4/3;transform:translateX(-50%);opacity:0;transition:opacity .7s}#hoofd.er,img#hoofd{opacity:1}
+#hoofd{position:absolute;left:50%;bottom:-1px;width:min(150cqw,151cqh);aspect-ratio:4/3;transform:translateX(-50%);opacity:0;transition:opacity .7s}#hoofd.er,img#hoofd{opacity:1}
 .kop::before{content:"";position:absolute;left:50%;bottom:-6%;width:min(118cqw,136cqh);height:96%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.2),rgba(0,0,0,.07) 62%,transparent)}
 @media(max-width:620px){.ruimte{--lijn:calc(100vw/6)}}
 
 @container (max-height:110px){#hoofd{visibility:hidden}}
 
-/* knoppen */
-ul{margin:0;padding:0;list-style:none}
-.knoppen{position:relative;z-index:2;display:grid;gap:5px;background:var(--grijs)}.knoppen>li{position:relative}.knoppen>li:first-child{background:var(--grijs)}
-.rij{display:grid;grid-template-columns:44px 1fr 18px;align-items:center;gap:12px;width:100%;min-height:56px;padding:6px 14px 6px 6px;border:0;border-radius:0;background:var(--wit);text-align:left;font-size:clamp(15px,4.25vw,18px);font-weight:600;transition:transform .3s var(--uit),background .2s}
-.hoofd b,.rij small{text-wrap:balance}
-.rij small{display:block;font-size:clamp(13px,3.6vw,14px);font-weight:500;opacity:.78}
-.vak{display:grid;place-items:center;width:44px;height:44px;background:var(--grijs)}
-svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.vak svg{width:22px;height:22px}.eind{width:18px;height:18px}
-.hoofd .vak{background:#fff}
-.zwart{background:#000;color:#fff}.zwart .vak{background:#262626}.zwart b{display:block;font-size:clamp(11.6px,3.62vw,17px);font-weight:700;letter-spacing:-.035em;line-height:1.25;white-space:nowrap}.zwart small{font-size:clamp(11.5px,3.4vw,14px);letter-spacing:-.02em;white-space:nowrap}
-.hoofd{position:relative;overflow:hidden;background:var(--oranje)}.hoofd b{display:block;font-size:clamp(13px,3.9vw,19px);font-weight:800;letter-spacing:-.035em;line-height:1.2;white-space:nowrap}
+/* knoppen: zelfde stijl als het formulier, rond, rustig en met een oranje knop als enige kleur */
+ul,p{margin:0;padding:0;list-style:none}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.knoppen{position:relative;z-index:2;display:grid;gap:8px}.knoppen>li{position:relative}
+/* zachte waas achter de knoppen, zodat er geen websites door de tekst lopen */
+.knoppen::before{content:'';position:absolute;z-index:-1;inset:40px -60px -70px;background:#cbcbcb;opacity:.9;filter:blur(22px);transition:opacity .4s}.gc .knoppen::before{opacity:0}
+.rij{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:8px 10px;border:0;border-radius:16px;background:#fff;box-shadow:0 10px 22px -12px rgba(0,0,0,.2);color:#0b0b0c;font-size:clamp(14.5px,4.1vw,16px);white-space:nowrap;transition:transform .3s var(--uit),background .2s}
+.rij svg{flex:none;width:18px;height:18px}
+.hoofd{min-height:62px;gap:10px;background:var(--oranje);color:#000;box-shadow:none;font-size:clamp(16px,4.5vw,18px);font-weight:500}
+.hoofd svg,.dun svg{transition:transform .3s var(--uit)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);column-gap:8px}
+.trio .plus{width:14px;height:14px;transition:transform .4s var(--uit)}[aria-expanded=true] .plus{transform:rotate(45deg)}
+.dun{min-height:46px;background:none;box-shadow:none;font-size:clamp(13.5px,3.8vw,15px)}.dun svg{width:16px;height:16px}
 .rij:active{transform:scale(.985)}
-@media(hover:hover){.rij:hover{background:#fff}.hoofd:hover{background:#ff8f3d}.zwart:hover{background:#1c1c1c}.rij .schuin{transition:transform .3s var(--uit)}.rij:hover .schuin{transform:translate(3px,-3px)}}
-.plus{transition:transform .4s var(--uit)}[aria-expanded=true] .plus{transform:rotate(45deg)}
+@media(hover:hover){.rij:hover{transform:translateY(-2px)}.hoofd:hover{background:#ff8f3d}:is(.hoofd,.dun):hover svg{transform:translateX(3px)}}
 
-/* Google-score, los boven de knoppen over het shirt */
-.keur{position:absolute;z-index:2;left:0;bottom:12px;display:flex;align-items:center;gap:9px;color:#000;font-size:clamp(13px,3.6vw,15px);font-weight:600;letter-spacing:-.025em;line-height:1.2;white-space:nowrap}
-.keur strong{display:flex;align-items:center;gap:4px;font-size:1.2em;font-weight:800}.keur svg{width:16px;height:16px;stroke:none}.keur .g{width:27px;height:27px;fill:#000}.keur .s{fill:#000}.keur .v{fill:#0b7fd4}
-@container (max-height:90px){.keur{display:none}}
+/* Google-score, een rustige regel onder de oranje knop */
+.keur{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 0 8px;color:#3f4145;font-size:14px;line-height:1.2;white-space:nowrap}
+.keur strong{color:#0b0b0c;font-weight:600}.keur svg{stroke:none}.keur .g{width:16px;height:16px}.keur .s{width:14px;height:14px;margin-left:-2px;fill:#0b0b0c}
 
-/* tweede regel in de oranje knop: plekken deze week */
-.plek{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:clamp(12.5px,3.5vw,14px);font-weight:600;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
-.plek i{width:8px;height:8px;border-radius:50%;background:#c20d0d}.plek:has(i[hidden]) i{display:none}
-
-/* geel label met kloppend rood stipje, hangt schuin over de rechterbovenhoek van de oranje knop */
-.sticker{position:absolute;z-index:3;right:-8px;top:-37px;display:flex;align-items:center;gap:9px;padding:0 13px 0 12px;transform:rotate(-2.5deg);background:#ffd51e;color:#0b0b0c;font-size:clamp(14px,3.9vw,16px);font-weight:800;letter-spacing:-.035em;line-height:38px;white-space:nowrap;pointer-events:none;box-shadow:0 5px 12px -3px rgba(0,0,0,.35)}
-.sticker i{position:relative;width:11px;height:11px;border-radius:50%;background:#dc1410}
-.sticker i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#dc1410;opacity:0}
-@media(max-width:350px){.sticker{font-size:12.5px;line-height:30px;right:-8px;padding:0 9px;gap:6px}.sticker i{width:9px;height:9px}}
+/* zwart label met kloppend rood stipje, half over de bovenrand van de oranje knop */
+.sticker{position:absolute;z-index:3;left:50%;top:-21px;display:flex;align-items:center;gap:9px;padding:0 16px 0 14px;transform:translateX(-50%);border-radius:99px;background:#0b0b0c;color:#fff;font-size:14.5px;font-weight:500;line-height:34px;white-space:nowrap;pointer-events:none}
+.sticker+.keur{padding-top:11px}.hoofd:has(+.sticker){min-height:68px;padding-top:16px}
+.sticker i{position:relative;width:9px;height:9px;border-radius:50%;background:#ff3b30}
+.sticker i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#ff3b30;opacity:0}
 
 /* uitklappen */
 .klap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--uit),visibility 0s .45s}
 .klap>div{overflow:hidden}
 .open>.klap{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--uit),visibility 0s}
-.drie{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding-top:4px}
-.drie a{display:grid;justify-items:center;gap:8px;padding:14px 6px 12px;background:var(--wit);font-size:16px;font-weight:600;transition:background .2s}
-.drie a:active{background:#fff}.drie .vak{border-radius:50%}.drie .app{background:#25D366}
-@media(hover:hover){.drie a:hover{background:#fff}}
+.klap{grid-column:1/-1}
+.drie{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 0 2px}
+.drie a{display:grid;justify-items:center;gap:8px;padding:14px 6px 12px;border-radius:16px;background:#fff;color:#0b0b0c;font-size:15px;transition:background .2s}
+.vak{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e9e9e9}.vak svg{width:22px;height:22px}.drie .app{background:#25D366}
 .klap a:focus-visible{outline-offset:-3px}
 /* voet: klein en los van de knoppen */
-.onder{display:flex;align-items:center;justify-content:space-between;gap:0 12px;position:relative;z-index:2;margin-top:12px;color:#1c1c1c;font-size:12px;letter-spacing:-.01em;line-height:1.2}
+.onder{display:flex;align-items:center;justify-content:space-between;gap:0 12px;position:relative;z-index:2;margin-top:6px;color:#3f4145;font-size:12px;letter-spacing:-.01em;line-height:1.2}
 .volg{display:flex;margin-left:-9px}
 .volg a{display:grid;place-items:center;width:38px;height:36px}.volg svg{width:19px;height:19px}
 .info{display:flex;align-items:center;gap:0 12px;white-space:nowrap}.info a{padding:8px 0;text-decoration:underline;text-decoration-color:rgba(0,0,0,.3);text-underline-offset:.25em}
@@ -96,24 +89,19 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 
 @media(prefers-reduced-motion:no-preference){
   .knoppen>li{animation:op .7s var(--uit) backwards;animation-delay:calc(.12s + var(--i)*.07s)}
-  .hoofd>*{position:relative;z-index:1}.hoofd::after{content:'';position:absolute;inset:0 auto 0 0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-140%) skewX(-16deg);animation:glans 5s 1.6s ease-in-out infinite;pointer-events:none}
-  .sticker{animation:plak .5s .9s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes plak{from{opacity:0;transform:rotate(-12deg) scale(1.4)}}
   .sticker i{animation:klop 1.5s ease-in-out infinite}.sticker i::after{animation:golf 1.5s ease-out infinite}@keyframes klop{50%{transform:scale(1.3)}}@keyframes golf{0%{opacity:.55;transform:none}80%,100%{opacity:0;transform:scale(2.5)}}
-  @keyframes glans{0%{transform:translateX(-140%) skewX(-16deg)}24%,100%{transform:translateX(400%) skewX(-16deg)}}
   @keyframes op{from{opacity:0;transform:translateY(28px)}}
 }
-@media(max-width:385px){.zwart b{font-size:13.5px;line-height:1.15;white-space:normal;text-wrap:balance}.zwart small{margin-top:2px}}
-@media(max-width:350px){.zwart{grid-template-columns:44px 1fr}.zwart .eind{display:none}.hoofd{grid-template-columns:44px 1fr;padding-right:6px}.hoofd .eind{display:none}}
-/* lage telefoon: knoppen iets platter, zodat het hoofd de ruimte houdt */
-@media(max-height:720px) and (orientation:portrait){.knoppen{gap:4px}.rij{min-height:46px;padding-block:4px;line-height:1.2}.rij small{line-height:1.15}.rij .vak{height:38px}.drie .vak{width:38px;height:38px}.onder{margin-top:2px;gap:0}.volg{margin:0}.volg a{height:32px}.info a,.info span{padding-block:4px}.plek{margin-top:1px}.zwart small{margin-top:0}.sticker{top:-35px;line-height:34px}.keur{bottom:9px}}
-@media(max-height:600px) and (orientation:portrait){h1{text-align:center}h1 .a{font-size:calc(var(--w)/7)}h1 .b{font-size:calc(var(--w)/5.26)}.rij{min-height:44px}.rij .vak{height:36px}main:has(.open) .kop::before{display:none}main{padding-top:12px}.keur{bottom:6px;font-size:12.5px;gap:7px}.keur svg{width:14px;height:14px}.keur .g{width:23px;height:23px}}
-@media(max-width:350px) and (orientation:portrait){.sticker{top:-31px;line-height:30px}.keur{gap:5px}.keur .g{width:19px;height:19px}}
+/* lage telefoon: alles iets platter, zodat het hoofd de ruimte houdt */
+@media(max-height:720px) and (orientation:portrait){.rij{min-height:48px}.hoofd:has(+.sticker){min-height:60px}.dun{min-height:38px}.keur{padding:9px 0 5px!important}.onder{margin-top:0;gap:0}.volg{margin:0}.volg a{height:32px}.info a,.info span{padding-block:4px}}
+@media(max-width:350px){.hoofd{font-size:15px;gap:7px}}
+@media(max-height:600px) and (orientation:portrait){h1{text-align:center}h1 .a{font-size:calc(var(--w)/7)}h1 .b{font-size:calc(var(--w)/5.26)}main:has(.open) .kop::before{display:none}main{padding-top:12px}}
 /* liggende telefoon: knoppen naast het hoofd */
 @media(max-height:520px) and (orientation:landscape){
   :root{--w:min(44vw,420px)}
   main{display:grid;grid-template:auto 1fr auto/1fr 1fr;padding-inline:max(18px,env(safe-area-inset-left));column-gap:18px}
   .ruimte::after{left:calc(var(--w)*.5 + 18px)}
-  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.knoppen{gap:4px;margin-top:6px}.rij{min-height:46px;padding-block:3px;line-height:1.2}.rij .vak{height:38px}.hoofd b{font-size:clamp(12px,2.05vw,17px)}.zwart b{font-size:clamp(11px,1.78vw,15.5px)}.zwart small{font-size:clamp(11px,1.75vw,14px)}.onder{flex-direction:column;margin-top:4px}.volg{margin:0}.volg a{height:30px}.info{font-size:11.5px}.info a{padding:5px 0}main:has(.open) .onder{display:none}main:has(.open) .knoppen{grid-area:1/2/4/3}main:has(.open) .rij{min-height:44px}main:has(.open) .drie a{padding:8px 6px;gap:4px}.rij .vak{height:38px}#hoofd{bottom:-20px!important}.sticker{font-size:13px;line-height:26px;top:-25px}main:has(.open) .sticker{display:none}.drie .vak{width:38px;height:38px}
+  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.rij{min-height:46px}.hoofd:has(+.sticker){min-height:58px}.dun{min-height:40px}.keur{padding:8px 0 5px!important}.sticker{line-height:30px;top:-18px}.onder{flex-direction:column;margin-top:0}.volg{margin:0}.volg a{height:30px}.info{font-size:11.5px}.info a{padding:5px 0}main:has(.open) .onder{display:none}main:has(.open) .knoppen{grid-area:1/2/4/3}#hoofd{bottom:-20px!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -124,48 +112,25 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 <div class="ruimte" aria-hidden="true"><canvas id="ruimte"></canvas></div>
 <main>
   <h1><span class="a">Thijs maakt</span> <span class="b">websites</span></h1>
-  <div class="kop"><canvas id="hoofd" role="img" aria-label="Thijs, webdesigner uit Apeldoorn"></canvas><span class="keur"><svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.500c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><span><strong>4,9<svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z"/></svg><svg class="v" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500l2.700 2.100 3.400-.3 1.100 3.200 2.900 1.800-.9 3.300.9 3.300-2.900 1.800-1.100 3.200-3.400-.3L12 21.700l-2.700-2.100-3.400.3-1.100-3.200-2.900-1.800.9-3.300-.9-3.300 2.900-1.800 1.100-3.200 3.400.3z"/><path d="m7.800 11.800 2.900 2.900 5.500-5.800" fill="none" stroke="#fff" stroke-width="2.300"/></svg></strong>35+ reviews</span></span></div>
+  <div class="kop"><canvas id="hoofd" role="img" aria-label="Thijs, webdesigner uit Apeldoorn"></canvas></div>
 
   <ul class="knoppen">
     <li style="--i:0">
-      <a class="rij hoofd" href="/gratisconcept">
-        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15"/><path d="M3 9h18M6 6.800h.01M8.600 6.800h.01"/></svg></span>
-        <span><b>Gratis website concept aanvragen</b><span class="plek"><i></i><span>Kijk of je in aanmerking komt</span></span></span>
-        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
-      </a>
+      <a class="rij hoofd" href="/gratisconcept">Gratis websiteconcept aanvragen<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+      <p class="keur"><svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.500c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><strong>4,9</strong><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z"/></svg><span>uit 35+ reviews</span></p>
     </li>
-    <li style="--i:1">
-      <a class="rij" href="https://webpakket.nl/portfolio" target="_blank" rel="noopener">
-        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM15 4h5v5h-5zM15 13h5v7h-5zM4 17h7v3H4z"/></svg></span>
-        <span>Bekijk ons portfolio</span>
-        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
-      </a>
-    </li>
-    <li style="--i:2">
-      <a class="rij" href="https://www.webpakket.nl/prijzen" target="_blank" rel="noopener">
-        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 3.500h8.200L21 12.800 12.800 21 3.500 11.700z"/><path d="M8 8h.01" stroke-width="2.600"/></svg></span>
-        <span>Prijzen en pakketten<small>Bij Webpakket</small></span>
-        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
-      </a>
-    </li>
-    <li style="--i:3">
-      <button class="rij" type="button" aria-expanded="false" aria-controls="contact">
-        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11.500h-8.500L7 20.500v-4H4z"/></svg></span>
-        <span>Contact opnemen</span>
-        <svg class="eind plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
-      </button>
+    <li class="trio" style="--i:1">
+      <a class="rij" href="https://webpakket.nl/portfolio" target="_blank" rel="noopener">Portfolio</a>
+      <a class="rij" href="https://www.webpakket.nl/prijzen" target="_blank" rel="noopener">Prijzen</a>
+      <button class="rij" type="button" aria-expanded="false" aria-controls="contact">Contact<svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg></button>
       <div class="klap" id="contact"><div><div class="drie">
         <a href="https://wa.me/31659143931?text=Hoi%20Thijs%2C%20" target="_blank" rel="noopener"><span class="vak app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.200a8.800 8.800 0 0 0-7.600 13.200L3.200 20.800l4.500-1.200A8.800 8.800 0 1 0 12 3.200z"/><path d="M8.400 11.900h.01M12 11.900h.01M15.600 11.900h.01" stroke-width="2.600"/></svg></span>WhatsApp</a>
         <a href="tel:+31629156442"><span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.300 3.500h3l1.500 4-2 1.500a12 12 0 0 0 6.200 6.200l1.500-2 4 1.500v3a2.300 2.300 0 0 1-2.500 2.300A16.500 16.500 0 0 1 4 6a2.300 2.300 0 0 1 2.300-2.500z"/></svg></span>Bellen</a>
         <a href="mailto:thijs@webpakket.io"><span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.200" width="18" height="13.600" rx="1.500"/><path d="M3.800 7.200 12 13.200l8.200-6"/></svg></span>Mailen</a>
       </div></div></div>
     </li>
-    <li style="--i:4">
-      <a class="rij zwart" href="https://aiwebsitemasterclass.nl/" target="_blank" rel="noopener">
-        <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg></span>
-        <span><b>Join de gratis NL webdesign community</b><small>Voor webdesigners en wie het wil leren</small></span>
-        <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
-      </a>
+    <li style="--i:2">
+      <a class="rij dun" href="https://aiwebsitemasterclass.nl/" target="_blank" rel="noopener">Join de gratis NL webdesign community<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
     </li>
   </ul>
 
@@ -177,10 +142,9 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
   <div class="info"><a href="/">thijsmaaktwebsites.nl</a><a href="/privacybeleid">Privacy</a><a href="/algemene-voorwaarden">Voorwaarden</a><span>Geen cookies</span></div></footer>
 </main>
 <script>
-/* Plekken voor een gratis concept deze week. Vul hier het echte aantal in, bijvoorbeeld 2. Bij 0 staat er geen aantal in de knop */
+/* Plekken voor een gratis concept deze week. Vul hier het echte aantal in, bijvoorbeeld 2. Bij 0 is er geen label */
 const PLEKKEN = 2;
 if (PLEKKEN > 0) {
-  document.querySelector('.plek i').hidden = true;
   document.querySelector('.hoofd').insertAdjacentHTML('afterend', `<div class="sticker"><i></i>Nog ${PLEKKEN} ${PLEKKEN === 1 ? 'plek' : 'plekken'} deze week</div>`);
 }
 
@@ -205,12 +169,12 @@ document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListen
   const laadBeeld = src => new Promise((ja, nee) => { const i = new Image(); i.onload = () => ja(i); i.onerror = nee; i.src = src; });
 
   /* browserbalk boven een website: tabblad, adresbalk en knopjes zoals in Chrome */
-  const BALK = 92, letter = document.fonts.load('600 21px Madefor').catch(() => {});
+  const BALK = 92, letter = document.fonts.load('500 21px Inter').catch(() => {});
   const inBrowser = async (beeld, naam) => {
     await letter; const c = document.createElement('canvas'); c.width = 1024; c.height = 554 + BALK; const x = c.getContext('2d');
     const vak = (a, b, w, h, r, k) => { x.fillStyle = k; x.beginPath(); x.roundRect ? x.roundRect(a, b, w, h, r) : x.rect(a, b, w, h); x.fill(); }, rond = (a, b, r, k) => { x.fillStyle = k; x.beginPath(); x.arc(a, b, r, 0, TAU); x.fill(); };
     x.fillStyle = '#8d929a'; x.fillRect(0, 0, 1024, BALK); [['#ff5f57', 26], ['#febc2e', 52], ['#28c840', 78]].forEach(([k, a]) => rond(a, 23, 8, k));
-    vak(108, 8, 300, 50, 12, '#fff'); rond(132, 26, 8, '#FF7A1A'); x.fillStyle = '#1f1f1f'; x.font = '600 21px Madefor,sans-serif'; x.textBaseline = 'middle'; x.fillText(naam, 150, 27, 216);
+    vak(108, 8, 300, 50, 12, '#fff'); rond(132, 26, 8, '#FF7A1A'); x.fillStyle = '#1f1f1f'; x.font = '500 21px Inter,sans-serif'; x.textBaseline = 'middle'; x.fillText(naam, 150, 27, 216);
     x.lineCap = x.lineJoin = 'round'; x.lineWidth = 2.6; x.strokeStyle = '#5f6368'; const lijn = (...p) => { x.beginPath(); p.forEach(([a, b], i) => i ? x.lineTo(a, b) : x.moveTo(a, b)); x.stroke(); };
     lijn([382, 21], [392, 31]); lijn([392, 21], [382, 31]); x.strokeStyle = '#33363b'; lijn([430, 17], [430, 33]); lijn([422, 25], [438, 25]);
     x.strokeStyle = '#5f6368'; x.fillStyle = '#fff'; x.fillRect(0, 44, 1024, BALK - 44); lijn([34, 60], [26, 68], [34, 76]); lijn([26, 68], [44, 68]); x.beginPath(); x.arc(78, 68, 9, 0.5, 5.4); x.stroke(); lijn([86, 56], [86, 63], [79, 63]);
