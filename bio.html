@@ -74,7 +74,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 .sticker svg,.sticker>span{grid-area:1/1}.sticker svg{width:100%;height:100%;fill:#d4140f;stroke:#d4140f;stroke-width:2}.sticker span{position:relative}
 .sticker b{display:block;margin:1px 0 2px;font-size:19px;font-weight:800;letter-spacing:-.05em;line-height:1}
 .knoppen:has(.sticker) .hoofd .eind{align-self:end;margin-bottom:2px}
-@media(max-width:350px){main:has(.open) .sticker{display:none}.sticker{width:66px;height:66px;right:-11px;top:-56px;font-size:9px}.sticker b{font-size:16px}main:has(.sticker) .keur{left:41%}}
+@media(max-width:385px){.sticker{width:66px;height:66px;right:-11px;top:-56px;font-size:9px}.sticker b{font-size:16px}}
+@media(max-width:350px){main:has(.open) .sticker{display:none}main:has(.sticker) .keur{left:41%}}
 
 /* uitklappen */
 .klap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--uit),visibility 0s .45s}
