@@ -494,7 +494,7 @@ form{max-width:640px;margin:clamp(30px,5vh,48px) auto 0}
     if (!blij) { blij = true; rond = { van: gezicht, naar: TAU * Math.ceil(gezicht / TAU + 0.55), t: performance.now() }; }
     return Math.max(0, rond.t + RONDJE + LACHEN - performance.now());
   };
-  let zelf = 0, gloed = 0, basis = 0, begin = -1, s1 = scrollY, s2 = s1, mx = 0, my = 0, x1 = 0, y1 = 0, x2 = 0, y2 = 0, vorig = 0, vHoek = 0, vOp = 0, eerste = true;
+  let zelf = 0, gloed = 0, basis = 0, begin = -1, s1 = scrollY, s2 = s1, mx = 0, my = 0, x1 = 0, y1 = 0, x2 = 0, y2 = 0, vorig = 0, vHoek = 0, vOp = 0, eerste = true, vorigeY = scrollY;
   if (!stil.matches) addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && (e.clientX || e.clientY)) { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; } });
   document.documentElement.addEventListener('pointerleave', () => { mx = my = 0; });
   const beeld = nu => {
@@ -503,6 +503,7 @@ form{max-width:640px;margin:clamp(30px,5vh,48px) auto 0}
     /* haalt het toestel het niet, dan een stapje minder scherp in plaats van haperen */
     if (nu - begin > 3000 && begin > 0) { traag = klem(traag + (dt > 0.022 ? 1 : -1), 0, 60); if (traag > 45 && fijn > 1) { fijn = fijn > 1.5 ? 1.5 : 1; traag = 0; meet(); } }
     const k = 1 - Math.exp(-dt * 9), g = 1 - Math.exp(-dt * 4);
+    if (blij && Math.abs(scrollY - vorigeY) > 2) window.lach(false); vorigeY = scrollY;
     s1 += (basis + scrollY - s1) * k; s2 += (s1 - s2) * k;
     x1 += (mx - x1) * g; x2 += (x1 - x2) * g; y1 += (my - y1) * g; y2 += (y1 - y2) * g;
     if (begin < 0) begin = nu; const in_ = stil.matches ? 0 : Math.pow(1 - Math.min(1, (nu - begin) / 2200), 4);      // binnenkomst: de ring draait uit
@@ -517,12 +518,14 @@ form{max-width:640px;margin:clamp(30px,5vh,48px) auto 0}
     if (!document.documentElement.classList.contains('gc')) {
       const kijk = draai - 0.35 * Math.sin(draai) + x2 * 0.2, was = gezicht;
       if (blij) { const f = klem((nu - rond.t) / RONDJE, 0, 1), z = f < 0.5 ? 2 * f * f : 1 - Math.pow(2 - 2 * f, 2) / 2; extra = rond.van + (rond.naar - rond.van) * z - kijk; if (f > 0.97) { lachen = Math.min(1, lachen + dt * 1000 / LACHEN); doek.classList.add('blij'); } }
-      else if (lachen > 0) { lachen = Math.max(0, lachen - dt * 1000 / LACHEN); extra = Math.round(gezicht / TAU) * TAU - kijk; }
+      else if (lachen > 0) { lachen = Math.max(0, lachen - dt * 1000 / 140); extra = Math.round(gezicht / TAU) * TAU - kijk; }
       else { extra -= Math.round(extra / TAU) * TAU; extra *= Math.exp(-dt * 2.5); }
       gezicht = kijk + extra; tekenHoofd(gezicht, Math.abs(gezicht - was) / Math.max(dt, 0.004), lachen);
     }
   };
-  window.ring = px => { basis += px; };                                        // gratisconcept.js laat de websites per vraag een stukje doorschuiven
+  window.ring = px => { basis += px; }; window.hoofdhoek = () => gezicht;
+  let tikY = null; addEventListener('wheel', e => { if (scrollY < 1 && e.deltaY < 0 && !e.ctrlKey) { if (blij) window.lach(false); basis += Math.max(-160, e.deltaY * (e.deltaMode ? 30 : 1)); } }, { passive: true });
+  addEventListener('touchstart', e => { tikY = e.touches[0].clientY; }, { passive: true }); addEventListener('touchmove', e => { const y = e.touches[0].clientY; if (scrollY < 1 && tikY !== null && y > tikY) basis -= (y - tikY) * 1.2; tikY = y; }, { passive: true });                                        // gratisconcept.js laat de websites per vraag een stukje doorschuiven
   addEventListener('resize', meet); meet();
   try { bouwSites(); } catch (e) {}
   bouwHoofd().catch(terugval);
