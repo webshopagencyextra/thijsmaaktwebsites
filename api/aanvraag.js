@@ -1,6 +1,6 @@
 // Aanvraag van /gratisconcept: mailt de antwoorden naar Thijs en stuurt de aanvrager na 60 seconden een reactie.
 // De sleutel staat in Vercel als RESEND_API_KEY en nooit in deze code. Opmaak: _mail.js, persoonlijke link: _portaal.js
-const { NAAR, opmaak, stuur, voornaam } = require('./_mail.js'), { HERKEN, DOEL, FASE, maakLink } = require('./_portaal.js');
+const { NAAR, opmaak, stuur, voornaam, aanvraagMail } = require('./_mail.js'), { HERKEN, DOEL, FASE, maakLink } = require('./_portaal.js');
 const WACHT = 60;   // seconden tot de reactie
 const BUDGET = /^(Ik wil eerst advies|€ [\d.]{2,6}\+? (in één keer|per maand))$/;
 /* Iedereen wordt goedgekeurd, behalve wie zich er heel kort van afmaakt: bij beide vinkvragen maar een antwoord en ook geen budget gekozen. Dan eerst een gesprek */
@@ -29,13 +29,9 @@ module.exports = async (req, res) => {
   if (keer.size > 2000) keer.clear(); keer.set(ip, [...eerder, nu]);
 
   if (!sleutel) { console.error('RESEND_API_KEY ontbreekt'); return res.status(503).json({ ok: false }); }
-  const a = { naam, bedrijf, email, telefoon, website, herken, doel, fase, budget }, akkoord = goedgekeurd(a), voor = voornaam(naam), leeg = x => x && x.length ? x : 'Niet ingevuld';
+  const a = { naam, bedrijf, email, telefoon, website, herken, doel, fase, budget }, akkoord = goedgekeurd(a), voor = voornaam(naam);
   const link = akkoord ? maakLink(a) : '', bel = telefoon.replace(/[^\d+]/g, '');
-  if (!await stuur({ to: [NAAR], reply_to: email, subject: `Gratis concept: ${bedrijf}`, ...opmaak({
-    kop: ['Nieuwe aanvraag van', bedrijf], preview: `${naam}, ${budget || 'geen budget'}`, groet: false,
-    voor: [akkoord ? `Automatisch goedgekeurd. ${naam} krijgt over een minuut de link naar het portaal.` : `Niet direct goedgekeurd, want de antwoorden zijn heel kort. ${naam} krijgt over een minuut een mail om eerst met jou te praten.`],
-    rijen: [['Naam', naam], ['Telefoon', telefoon], ['E-mail', email], ['Website', leeg(website)], ['Budget', leeg(budget)], ['Hoe ver', leeg(fase)], ['Herkent', leeg(herken)], ['Moet opleveren', leeg(doel)]],
-    knoppen: [{ tekst: `Bel ${voor || 'nu'}`, url: `tel:${bel}` }, ...(link ? [{ tekst: 'Bekijk het portaal', url: link }] : [])], klein: `Antwoord op deze mail gaat direct naar ${naam}.` }) })) return res.status(502).json({ ok: false });
+  if (!await stuur(aanvraagMail(a, akkoord ? '**Automatisch goedgekeurd.** De mail met de link naar het portaal gaat over een minuut weg.' : '**Eerst een gesprek.** De antwoorden zijn heel kort. Over een minuut gaat de uitnodiging om te bellen weg.', link ? [{ tekst: 'Bekijk het portaal', url: link }] : []))) return res.status(502).json({ ok: false });
 
   /* de reactie aan de aanvrager bevat geen vrije tekst, alleen de voornaam */
   const reactie = akkoord ? { subject: voor ? `${voor}, je bent goedgekeurd` : 'Je bent goedgekeurd', ...opmaak({ foto: 'feest', kop: [voor ? `Gefeliciteerd ${voor},` : 'Gefeliciteerd,', 'je bent', 'goedgekeurd'], preview: 'Nog twee dingen te doen voor je gratis websiteconcept.',
