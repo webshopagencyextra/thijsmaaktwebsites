@@ -78,7 +78,7 @@ h2 b,.zin b{font-weight:600}
 @media(min-width:621px){.wa{display:none}}@media(max-width:620px){.conceptknop{display:none}}
 
 /* begin: naam achter het hoofd, sites eromheen. Scrollen draait alles */
-.begin{height:240svh}
+.begin{height:290svh}
 .pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .pin main,.toneel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:max(84px,10.5svh) 18px max(18px,env(safe-area-inset-bottom))}
 #ruimte{position:absolute;left:0;top:0;width:100%;height:100lvh}
@@ -90,8 +90,8 @@ h1,.voet .groot{font-family:Titel,Inter,sans-serif;font-weight:800;line-height:.
 h1 span,.groot span{display:block;letter-spacing:-.05em}h1 .tw{display:inline-block}
 h1 .a{font-size:calc(var(--w)/6.2)}h1 .b{font-size:calc(var(--w)/4.66)}
 h1 .b,.groot .b{background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.zin{position:absolute;left:50%;top:0;width:min(100vw - 36px,calc(var(--w)*1.16));transform:translateX(-50%);font:250 clamp(25px,calc(var(--w)/14.2),46px)/1.12 Koppen,Inter,sans-serif;letter-spacing:-.038em;text-align:center;text-wrap:balance}
-.zin span{display:inline-block;opacity:0}
+.zin{position:absolute;left:50%;bottom:calc(var(--w)*.115);width:min(100vw - 36px,calc(var(--w)*1.16));transform:translateX(-50%);font:250 clamp(25px,calc(var(--w)/14.2),46px)/1.12 Koppen,Inter,sans-serif;letter-spacing:-.038em;text-align:center;text-wrap:balance}
+@media(max-width:620px){.zin{bottom:calc(var(--w)*.155)}}.zin .regel{display:block;white-space:nowrap;opacity:0}.zin:not(.meet){text-wrap:initial}
 .kop{position:relative;flex:1;width:100%;min-height:0;container-type:size;margin-top:calc(var(--w)*-.05);pointer-events:none}
 #hoofd{position:absolute;left:50%;bottom:-1px;width:min(118cqw,151cqh);max-width:none;aspect-ratio:4/3;transform:translateX(-50%);transform-origin:50% 100%;opacity:0;transition:opacity .7s,transform .6s cubic-bezier(.3,1.8,.5,1)}
 @media(max-width:620px){#hoofd{width:151cqh}.toneel{justify-content:flex-end}.kop{flex:0 1 122vw}}
@@ -115,7 +115,7 @@ h1 .b,.groot .b{background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-backgro
 .doekje{position:relative;z-index:1;width:min(84vw,(100svh - 150px)*1.7778);aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#b9b9b9;box-shadow:0 30px 60px -34px rgba(0,0,0,.45)}
 /* tekst rechts in beeld: wit op het beeld, zwart waar hij eruit steekt (een kopie achter het beeld) */
 .koppen{--f:clamp(27px,min(3.5vw,6.1svh),58px);position:absolute;right:calc(var(--f)*-1.95);bottom:6.5%;width:calc(var(--f)*10);display:grid;align-items:end;font-size:var(--f);color:#fff;pointer-events:none}.koppen.buiten{color:var(--ink);z-index:0}
-.koppen h2{grid-area:1/1;font-size:inherit;font-weight:330;line-height:1.05;text-wrap:balance;transition:opacity .45s,transform .7s var(--uit)}.koppen h2 b{display:block;font-weight:640}.koppen h2:not(.aan){opacity:0;transform:translateY(18px)}.koppen h2.weg{transform:translateY(-18px)}
+.koppen h2{grid-area:1/1;font-size:inherit;font-weight:330;line-height:1.05;text-wrap:balance;transition:opacity .45s,transform .7s var(--uit)}.koppen h2 b{display:block;font-weight:640}.koppen em{font-style:normal;color:#ff2446;text-shadow:0 0 .5em rgba(255,30,70,.55)}.koppen.buiten em{text-shadow:none}.koppen h2:not(.aan){opacity:0;transform:translateY(18px)}.koppen h2.weg{transform:translateY(-18px)}
 .waas{position:absolute;right:0;bottom:0;width:62%;height:82%;background:radial-gradient(ellipse 100% 100% at 100% 100%,rgba(0,0,0,.78),rgba(0,0,0,.6) 34%,rgba(0,0,0,.24) 66%,transparent);pointer-events:none}
 .vlak{position:absolute;left:50%;top:0;height:100%;aspect-ratio:16/9;transform:translateX(-50%)}
 .vlak canvas,.vlak .blij{position:absolute;inset:0;width:100%;height:100%;max-width:none}.vlak .blij{opacity:0;transition:opacity .9s}.open .blij{opacity:1}
@@ -176,7 +176,7 @@ h1 .b,.groot .b{background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-backgro
 .noot{margin-top:20px;font-size:14px;color:var(--zacht)}
 
 /* logo's */
-.toneel .logos{flex:none;align-self:stretch;margin:12px -18px -17px}.toneel{padding-bottom:0!important}
+.begin .logos{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom));opacity:0}.begin .logos img{height:23px;margin-right:clamp(38px,4vw,62px)}
 .logos{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .band{display:flex;width:max-content;animation:loop var(--t,60s) linear infinite}.band.om{animation-direction:reverse}
 .logos img{height:34px;width:auto;max-width:none;margin-right:clamp(50px,6vw,92px);filter:brightness(0);opacity:.72;object-fit:contain}
