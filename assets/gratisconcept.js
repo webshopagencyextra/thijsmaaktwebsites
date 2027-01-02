@@ -2,6 +2,7 @@
    De aanvraag wordt nog NERGENS heen gestuurd: dat komt in verstuur() */
 (() => {
   const html = document.documentElement, main = document.querySelector('main'), knop = document.querySelector('.hoofd');
+  const REVIEWS = `<p class="keur"><svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.500c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><strong>4,9</strong><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z"/></svg><span>uit 35+ reviews</span></p>`;
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d.split('|').map(p => `<path d="${p}"/>`).join('')}</svg>`;
   const PIJL = 'M4 12h16|M14 6l6 6-6 6', VINK = 'M5 12.500 10 17.500 19.500 7.500', TERUG = 'M20 12H4|M10 6l-6 6 6 6';
 
@@ -27,6 +28,7 @@
       'Per maand': { van: 50, tot: 250, stap: 25, begin: 125, kort: 'per maand' } } }
   ];
   const ADVIES = 'Ik wil eerst advies';
+  const CONCEPTEN = ['dreameezy', 'keper', 'awelia'];
   const PLAN = [['Nu', 'Je krijgt een bevestiging in je mail.'], ['Binnen 1 werkdag', 'We bekijken je aanvraag en nemen contact op.'], ['Daarna', 'Je krijgt drie concepten in je mail.'], ['Tot slot', 'Jij kiest. Je zit nergens aan vast.']];
   const MAILS = [[/@(gmail|googlemail)\./, 'https://mail.google.com/'], [/@(outlook|hotmail|live|msn)\./, 'https://outlook.live.com/mail/'], [/@(icloud|me|mac)\.com$/, 'https://www.icloud.com/mail'], [/@yahoo\./, 'https://mail.yahoo.com/'], [/@ziggo\.nl$/, 'https://webmail.ziggo.nl/'], [/@(kpnmail|planet|hetnet|kpnplanet)\.nl$/, 'https://webmail.kpnmail.nl/']];
   const AANTAL = VRAGEN.length, GEGEVENS = AANTAL + 1, KLAAR = AANTAL + 2;
@@ -45,7 +47,8 @@
   <div class="balk"><button type="button" class="terug">${svg(TERUG)}Terug</button><a class="thuis" href="/bio" aria-label="Thijs maakt websites, terug naar alle links"></a><span class="tel"></span><div class="baan" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="${GEGEVENS}"><i></i></div></div>
   <div class="rol"><form novalidate>
     <div class="bouw"><svg viewBox="0 0 124 78" aria-hidden="true"><g class="stip">${LAGEN.map(l => l.split('|').map(p => `<path d="${p}"/>`).join('')).join('')}</g>${LAGEN.map(l => `<g class="vol">${l.split('|').map(p => `<path pathLength="1" d="${p}"/>`).join('')}</g>`).join('')}</svg><p class="bij"></p><div class="gekozen"></div></div>
-    <section data-stap="0" class="start"><h2 tabindex="-1">Kom je in aanmerking voor een <b>gratis websiteconcept</b>?</h2><p class="uitleg">Vier korte vragen.</p><button type="button" class="door volgende">Ja, ik wil een gratis websiteconcept${svg(PIJL)}</button><img class="laptop" src="/assets/gc-laptop.webp" width="1080" height="1037" alt="Iemand in een leren jas houdt een open laptop vast"></section>
+    <section data-stap="0" class="start"><h2 tabindex="-1">Kom je in aanmerking voor een <b>gratis websiteconcept</b> voor jouw bedrijf?</h2><p class="uitleg">Vier korte vragen.</p><button type="button" class="door volgende">Ja, ik wil een gratis websiteconcept${svg(PIJL)}</button>${REVIEWS}
+      <div class="foto"><div class="vellen"><div>${CONCEPTEN.map(n => `<img class="vel" src="/assets/gc-schets-${n}.webp" width="900" height="600" alt="">`).join('')}</div></div><div class="laptop"><div><img src="/assets/gc-laptop.webp" width="1080" height="1037" alt="Iemand in een leren jas houdt een open laptop vast met daarop websiteconcepten"><div class="scherm" aria-hidden="true">${CONCEPTEN.map(n => `<img class="schets" src="/assets/gc-schets-${n}.webp" alt=""><img src="/assets/gc-concept-${n}.webp" alt="">`).join('')}</div></div></div></div></section>
     ${VRAGEN.map(vraag).join('')}
     <section data-stap="${GEGEVENS}"><h2 tabindex="-1">Laatste stukje. <b>Wie ben je?</b></h2><p class="zin"><span>Ik ben ${veld('naam', 'je naam', 'text', 'name', 'Je naam', 'required')}</span> <span>van ${veld('bedrijf', 'bedrijfsnaam', 'text', 'organization', 'Bedrijfsnaam', 'required')}</span><br><span>Bel me op ${veld('telefoon', 'telefoon', 'tel', 'tel', 'Telefoonnummer', 'required')}</span> <span>of mail naar ${veld('email', 'e-mail', 'email', 'email', 'E-mailadres', 'required')}</span><br><span>Mijn site is ${veld('website', 'website (optioneel)', 'text', 'url', 'Huidige website, optioneel', 'inputmode="url" autocapitalize="none" spellcheck="false"')}</span></p><p class="fout" id="gc-fout" role="alert"></p><button class="door">Verstuur mijn aanvraag${svg(PIJL)}</button><p class="klein">Lees in ons <a href="/privacybeleid" target="_blank" rel="noopener">privacybeleid</a> hoe we met je gegevens omgaan.</p></section>
     <section data-stap="${KLAAR}" class="klaar"><span class="groen">${svg(VINK)}</span><h2 tabindex="-1"><b>Gelukt!</b> Je aanvraag is binnen.</h2><a class="door openmail" target="_blank" rel="noopener">Open mijn mail${svg(PIJL)}</a><div class="mailkeus" hidden><a href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">Outlook</a></div><div class="samen"><img src="/assets/gc-samen.webp" srcset="/assets/gc-samen-klein.webp 1000w, /assets/gc-samen.webp 1620w" sizes="(max-width:1060px) 100vw, 1020px" width="1620" height="1080" loading="lazy" alt="Drie mensen in gesprek aan tafel, met een laptop en een schetsboek"><ol class="plan">${PLAN.map(([w, t]) => `<li><b>${w}</b><small>${t}</small></li>`).join('')}</ol></div></section>
@@ -53,7 +56,7 @@
 
   const gc = document.getElementById('gc'), $ = s => gc.querySelector(s), $$ = s => [...gc.querySelectorAll(s)], form = $('form');
   const antwoord = { budgetsoort: 'In één keer', bedragen: {} };
-  let stap = -1, bezig = 0, randWeg = 0;
+  let stap = -1, bezig = 0, randWeg = 0, vertrek = 0;
 
   /* ---- labels bovenin: wat je al koos ---- */
   const kort = (v, i) => {
@@ -63,20 +66,25 @@
   };
   const labels = vooruit => { const l = VRAGEN.map(kort).filter(Boolean); $('.gekozen').replaceChildren(...l.map((t, i) => { const s = document.createElement('span'); s.textContent = t; if (vooruit && i === l.length - 1) s.className = 'nieuw'; return s; })); };
 
+  /* ---- de laptop op de startpagina: eerst de schets, dan schuift het concept eroverheen ---- */
+  const lagen = $$('.scherm img'), rustig = matchMedia('(prefers-reduced-motion:reduce)'); let laag = 1, hoog = 1, wissel = 0;
+  lagen[1].style.zIndex = 1;
+  const speel = () => { clearTimeout(wissel); if (stap !== 0 || rustig.matches) return; wissel = setTimeout(() => { laag = (laag + 1) % lagen.length; const l = lagen[laag]; l.style.zIndex = ++hoog; l.classList.remove('in'); l.offsetWidth; l.classList.add('in'); speel(); }, laag % 2 ? 2200 : 1100); };
+
   /* ---- van scherm wisselen. -1 is de gewone linkpagina ---- */
   const toon = n => {
     const vorige = stap; stap = n; clearTimeout(bezig); bezig = 0;
     if (n >= 0 && !html.classList.contains('gc-rand')) { html.classList.add('gc-rand'); getComputedStyle(document.getElementById('ruimte')).opacity; }
     clearTimeout(randWeg); if (n < 0) randWeg = setTimeout(() => html.classList.remove('gc-rand'), 1200);
     html.classList.toggle('gc', n >= 0); main.inert = n >= 0; gc.inert = n < 0;
-    if (n < 0) { if (vorige >= 0) { window.ring?.(-innerHeight * 0.3); knop.focus({ preventScroll: true }); } return; }
+    if (n < 0) { speel(); if (vorige >= 0) { window.ring?.(-innerHeight * 0.3); knop.focus({ preventScroll: true }); } return; }
     $$('[data-stap]').forEach(s => { const aan = +s.dataset.stap === n; s.classList.remove('in-v', 'in-t'); s.classList.toggle('aan', aan); if (aan && vorige >= 0 && vorige !== n) s.classList.add(n > vorige ? 'in-v' : 'in-t'); });
     $('.bouw').classList.toggle('weg', n === 0 || n === KLAAR); $('.bij').textContent = BIJ[n] || ''; $('.bij').classList.toggle('leeg', n < 2);
     $$('.vol').forEach((g, i) => g.classList.toggle('er', i < n - 1)); labels(n > vorige);
     $('.tel').textContent = n && n <= AANTAL ? `${n} van ${AANTAL}` : n === GEGEVENS ? 'Bijna klaar' : ''; $('.terug').style.visibility = n === KLAAR ? 'hidden' : '';
     const baan = $('.baan'), af = Math.max(0, n - 1); baan.style.setProperty('--deel', af / GEGEVENS); baan.setAttribute('aria-valuenow', af);
     $('.rol').scrollTop = 0; if (vorige !== n) window.ring?.((n > vorige ? 1 : -1) * innerHeight * (vorige < 0 ? 0.3 : 0.06));   // de websites aan de zijkanten schuiven een klein stukje mee
-    $('.aan h2').focus({ preventScroll: true }); if (n === GEGEVENS) invoer.forEach(breed);
+    speel(); $('.aan h2').focus({ preventScroll: true }); if (n === GEGEVENS) invoer.forEach(breed);
   };
   /* de terugknop van de browser gaat een vraag terug. In een los voorbeeld blijft het adres een #naam */
   const los = !/^\/(bio|gratisconcept)(\.html)?\/?$/.test(location.pathname), adres = n => n < 0 ? (los ? '#links' : '/bio') : (los ? '#gratisconcept' : '/gratisconcept');
@@ -86,7 +94,10 @@
   const naarLinks = () => { zet('push', -1, 0); toon(-1); };
   addEventListener('popstate', e => { const n = e.state?.s ?? -1; if (stap === KLAAR && n >= 0) { zet('replace', -1, 0); toon(-1); } else if (n !== stap) toon(n); });   // na het versturen niet terug in het formulier
 
-  knop.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); naar(0); });
+  knop.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); if (vertrek) return;
+    vertrek = setTimeout(() => { naar(0); setTimeout(() => { window.lach?.(false); vertrek = 0; }, 600); }, (w => w === undefined ? 0 : w + (rustig.matches ? 0 : 320))(window.lach?.(true))); });   // eerst een rondje en een brede lach, dan het formulier
+  knop.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') window.lach?.(true); });
+  knop.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !vertrek) window.lach?.(false); });
   $('.thuis').addEventListener('click', e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); naarLinks(); });
 
   /* ---- antwoorden ---- */
