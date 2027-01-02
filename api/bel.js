@@ -1,6 +1,7 @@
 // "Bel mij terug": stuurt naam en nummer via Resend naar de mail van Thijs.
 // De sleutel staat in Vercel als RESEND_API_KEY en nooit in deze code.
 const { NAAR, opmaak, stuur, voornaam, contact } = require('./_mail.js');
+const { nieuweLead, moment, mailMoment, noteer, beheerKnop } = require('./_opslag.js');
 const KEUZES = ['Een nieuwe website', 'Een webshop', 'Beter gevonden worden', 'Weet ik nog niet'];
 const keer = new Map();   // een rem per bezoeker tegen misbruik
 const schoon = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -23,7 +24,9 @@ module.exports = async (req, res) => {
   if (keer.size > 2000) keer.clear(); keer.set(ip, [...eerder, nu]);
 
   if (!sleutel) { console.error('RESEND_API_KEY ontbreekt'); return res.status(503).json({ ok: false }); }
-  const goed = await stuur({ to: [NAAR], subject: `Bel mij terug: ${naam || nummer}`, ...opmaak({ kop: ['Bel', `${naam || 'deze bezoeker'} terug.`], preview: nummer, groet: false,
-    kern: [['Telefoon', nummer], ['Waarmee helpen', hulp]], knoppen: contact(naam, nummer, `Hoi${voornaam(naam) ? ' ' + voornaam(naam) : ''}, met Thijs. Je vroeg of ik je terug wil bellen.`), klein: 'Verstuurd via het belformulier op de homepage.' }) });
-  return res.status(goed ? 200 : 502).json({ ok: goed });
+  const lead = nieuweLead('bel', { naam, tel: nummer }, KEUZES.includes(hulp) ? [['Vraag', hulp]] : [], [moment('bel', 'Vroeg om terug te bellen', 'Via het belformulier', { k: 'a' })]);
+  const mail = { to: [NAAR], subject: `Bel mij terug: ${naam || nummer}`, ...opmaak({ kop: ['Bel', `${naam || 'deze bezoeker'} terug.`], preview: nummer, groet: false,
+    kern: [['Telefoon', nummer], ['Waarmee helpen', hulp]], knoppen: contact(naam, nummer, `Hoi${voornaam(naam) ? ' ' + voornaam(naam) : ''}, met Thijs. Je vroeg of ik je terug wil bellen.`).concat(beheerKnop(lead, gast)), klein: 'Verstuurd via het belformulier op de homepage.' }) }, goed = await stuur(mail);
+  if (goed) { lead.t.push(mailMoment(goed, mail)); await noteer(d => { d.leads.push(lead); }); }
+  return res.status(goed ? 200 : 502).json({ ok: !!goed });
 };

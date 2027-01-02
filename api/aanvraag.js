@@ -1,6 +1,7 @@
 // Aanvraag van /gratisconcept: mailt de antwoorden naar Thijs en stuurt de aanvrager na 60 seconden een reactie.
 // De sleutel staat in Vercel als RESEND_API_KEY en nooit in deze code. Opmaak: _mail.js, persoonlijke link: _portaal.js
 const { NAAR, opmaak, stuur, voornaam, aanvraagMail } = require('./_mail.js'), { HERKEN, DOEL, FASE, maakLink } = require('./_portaal.js');
+const { nieuweLead, moment, mailMoment, noteer, beheerKnop } = require('./_opslag.js');   // bewaren voor /beheer
 const WACHT = 60;   // seconden tot de reactie
 const BUDGET = /^(Ik wil eerst advies|€ [\d.]{2,6}\+? (in één keer|per maand))$/;
 /* Iedereen wordt goedgekeurd, behalve wie zich er heel kort van afmaakt: bij beide vinkvragen maar een antwoord en ook geen budget gekozen. Dan eerst een gesprek */
@@ -31,7 +32,9 @@ module.exports = async (req, res) => {
   if (!sleutel) { console.error('RESEND_API_KEY ontbreekt'); return res.status(503).json({ ok: false }); }
   const a = { naam, bedrijf, email, telefoon, website, herken, doel, fase, budget }, akkoord = goedgekeurd(a), voor = voornaam(naam);
   const link = akkoord ? maakLink(a, gast) : '', bel = telefoon.replace(/[^\d+]/g, '');
-  if (!await stuur(aanvraagMail(a, akkoord ? '**Automatisch goedgekeurd.** De mail met de link naar het portaal gaat over een minuut weg.' : '**Eerst een gesprek.** De antwoorden zijn heel kort. Over een minuut gaat de uitnodiging om te bellen weg.', link ? [{ tekst: 'Bekijk het portaal', url: link }] : []))) return res.status(502).json({ ok: false });
+  const lead = nieuweLead('aanvraag', { naam, bedrijf, tel: telefoon, mail: email, site: website }, [['Budget', budget], ['Hoe ver', fase], ['Herkent', herken.join(', ')], ['Moet opleveren', doel.join(', ')]].filter(r => r[1]), [moment('vorm', 'Aanvraag binnen', akkoord ? 'Automatisch goedgekeurd' : 'Korte antwoorden, dus eerst een gesprek', { k: 'a' })]);
+  const aanThijs = aanvraagMail(a, akkoord ? '**Automatisch goedgekeurd.** De mail met de link naar het portaal gaat over een minuut weg.' : '**Eerst een gesprek.** De antwoorden zijn heel kort. Over een minuut gaat de uitnodiging om te bellen weg.', [beheerKnop(lead, gast), ...(link ? [{ tekst: 'Bekijk het portaal', url: link }] : [])]), nr = await stuur(aanThijs);
+  if (!nr) return res.status(502).json({ ok: false });
 
   /* de reactie aan de aanvrager bevat geen vrije tekst, alleen de voornaam */
   const reactie = akkoord ? { subject: voor ? `${voor}, je bent goedgekeurd` : 'Je bent goedgekeurd', ...opmaak({ foto: 'feest', kop: [voor ? `Gefeliciteerd ${voor},` : 'Gefeliciteerd,', 'je bent', 'goedgekeurd'], preview: 'Nog twee dingen te doen voor je gratis websiteconcept.',
@@ -40,7 +43,9 @@ module.exports = async (req, res) => {
     : { subject: voor ? `${voor}, je aanvraag is binnen` : 'Je aanvraag is binnen', ...opmaak({ foto: 'praten', kop: voor ? [`${voor},`, 'je aanvraag is binnen.'] : ['Je aanvraag', 'is binnen.'], preview: 'Ik bespreek je antwoorden graag even met je.',
     voor: ['Ik **bespreek je antwoorden graag even** voordat wij aan de gang gaan.', 'Ik heb nog een paar vragen over je bedrijf en over wat je met je website wilt bereiken. Daarom bel ik altijd eerst even met de ondernemer.', '**Een belletje van 10 minuten is genoeg.**'],
     knoppen: [{ tekst: 'App wanneer ik kan bellen', url: 'https://wa.me/31659143931?text=Hoi%20Thijs%2C%20ik%20heb%20een%20gratis%20websiteconcept%20aangevraagd.%20Je%20kunt%20me%20bellen%20op%3A%20' }] }) };
-  const bevestigd = await stuur({ to: [email], reply_to: NAAR, scheduled_at: new Date(Date.now() + WACHT * 1000).toISOString(), ...reactie });
+  const aanKlant = { to: [email], reply_to: NAAR, scheduled_at: new Date(Date.now() + WACHT * 1000).toISOString(), ...reactie }, nr2 = await stuur(aanKlant), bevestigd = !!nr2;
+  lead.t.push(mailMoment(nr, aanThijs), nr2 ? mailMoment(nr2, aanKlant) : moment('fout', 'Mail aan de klant kon niet weg', `Aan ${email}`, { k: 'r' }));
   if (!bevestigd) await stuur({ to: [NAAR], reply_to: email, subject: `Let op: ${bedrijf} kreeg geen mail`, ...opmaak({ kop: ['Neem zelf contact op met', naam], groet: false, voor: [`De automatische mail naar ${email} kon niet weg.`, ...(link ? ['De tweede knop opent het portaal. Die link kun je zelf doorsturen.'] : [])], knoppen: [{ tekst: `Bel ${voor || 'nu'}`, url: `tel:${bel}` }, ...(link ? [{ tekst: 'Bekijk het portaal', url: link }] : [])] }) });
+  await noteer(d => { d.leads.push(lead); });
   return res.status(200).json({ ok: true, bevestigd, akkoord, wacht: WACHT, open: true });   // open is voor wie de pagina van voor deze versie nog open heeft
 };
