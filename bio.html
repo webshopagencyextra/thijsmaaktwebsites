@@ -54,7 +54,7 @@ ul{margin:0;padding:0;list-style:none}
 svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .vak svg{width:22px;height:22px}.eind{width:18px;height:18px}
 .hoofd .vak{background:#fff}
-.zwart{background:#000;color:#fff}.zwart .vak{background:#262626}
+.zwart{background:#000;color:#fff}.zwart .vak{background:#262626}.zwart b{display:block;font-size:clamp(11.6px,3.62vw,17px);font-weight:700;letter-spacing:-.035em;line-height:1.25;white-space:nowrap}.zwart small{font-size:clamp(11.5px,3.4vw,14px);letter-spacing:-.02em;white-space:nowrap}
 .hoofd{position:relative;overflow:hidden;background:var(--oranje)}.hoofd b{display:block;font-size:clamp(13px,3.9vw,19px);font-weight:800;letter-spacing:-.035em;line-height:1.2;white-space:nowrap}
 .rij:active{transform:scale(.985)}
 @media(hover:hover){.rij:hover{background:#fff}.hoofd:hover{background:#ff8f3d}.zwart:hover{background:#1c1c1c}.rij .schuin{transition:transform .3s var(--uit)}.rij:hover .schuin{transform:translate(3px,-3px)}}
@@ -69,7 +69,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 .plek{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:clamp(12.5px,3.5vw,14px);font-weight:600;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
 .plek i{width:8px;height:8px;border-radius:50%;background:#c20d0d}
 .plek b.nog{display:block;margin:-1px 0;padding:1px 6px 2px;background:#c20d0d;color:#fff;font-size:inherit;font-weight:700;letter-spacing:-.02em}.plek:has(.nog) i{display:none}
-@media(max-width:480px){.plek .nog+span{display:none}}
+@media(max-width:480px),(max-height:520px) and (orientation:landscape){.plek .nog+span{display:none}}
 
 /* uitklappen */
 .klap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--uit),visibility 0s .45s}
@@ -95,13 +95,14 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
   @keyframes glans{0%{transform:translateX(-140%) skewX(-16deg)}24%,100%{transform:translateX(400%) skewX(-16deg)}}
   @keyframes op{from{opacity:0;transform:translateY(28px)}}
 }
-@media(max-width:350px){.hoofd{grid-template-columns:44px 1fr;padding-right:6px}.hoofd .eind{display:none}}
+@media(max-width:385px){.zwart b{font-size:13.5px;line-height:1.15;white-space:normal;text-wrap:balance}.zwart small{margin-top:2px}}
+@media(max-width:350px){.zwart{grid-template-columns:44px 1fr}.zwart .eind{display:none}.hoofd{grid-template-columns:44px 1fr;padding-right:6px}.hoofd .eind{display:none}}
 /* liggende telefoon: knoppen naast het hoofd */
 @media(max-height:520px) and (orientation:landscape){
   :root{--w:min(44vw,420px)}
   main{display:grid;grid-template:auto 1fr auto/1fr 1fr;padding-inline:max(18px,env(safe-area-inset-left));column-gap:18px}
   .ruimte::after{left:calc(var(--w)*.5 + 18px)}
-  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.rij{min-height:50px}.hoofd b{font-size:clamp(12px,2.05vw,17px)}.onder{flex-direction:column;margin-top:4px}.volg{margin:0}.volg a{height:30px}.info{font-size:11.5px}.info a{padding:5px 0}main:has(.open) .onder{display:none}main:has(.open) .knoppen{grid-area:1/2/4/3}main:has(.open) .rij{min-height:44px}main:has(.open) .drie a{padding:8px 6px;gap:4px}.vak{height:38px}#hoofd{bottom:-20px!important}
+  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.rij{min-height:50px}.hoofd b{font-size:clamp(12px,2.05vw,17px)}.zwart b{font-size:clamp(11px,1.78vw,15.5px)}.zwart small{font-size:clamp(11px,1.75vw,14px)}.onder{flex-direction:column;margin-top:4px}.volg{margin:0}.volg a{height:30px}.info{font-size:11.5px}.info a{padding:5px 0}main:has(.open) .onder{display:none}main:has(.open) .knoppen{grid-area:1/2/4/3}main:has(.open) .rij{min-height:44px}main:has(.open) .drie a{padding:8px 6px;gap:4px}.vak{height:38px}#hoofd{bottom:-20px!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -142,7 +143,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
     <li style="--i:3">
       <a class="rij zwart" href="https://aiwebsitemasterclass.nl/" target="_blank" rel="noopener">
         <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.500 5l-3 14"/></svg></span>
-        <span>Webdesigner?<small>Wil je dit ook leren? Klik dan hier</small></span>
+        <span><b>Join de gratis NL webdesign community</b><small>Voor webdesigners en wie het wil leren</small></span>
         <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
       </a>
     </li>
