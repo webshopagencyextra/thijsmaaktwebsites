@@ -82,7 +82,7 @@
   /* ---- de laptop op de startpagina: de concepten schuiven over elkaar heen ---- */
   const lagen = $$('.scherm img'), rustig = matchMedia('(prefers-reduced-motion:reduce)'); let laag = 0, hoog = 1, wissel = 0;
   lagen[0].style.zIndex = 1;
-  const speel = () => { clearTimeout(wissel); if (stap !== 0 || rustig.matches) return; wissel = setTimeout(() => { laag = (laag + 1) % lagen.length; const l = lagen[laag]; l.style.zIndex = ++hoog; l.classList.remove('in'); l.offsetWidth; l.classList.add('in'); speel(); }, 2600); };
+  const speel = () => { clearTimeout(wissel); if (stap !== 0 || rustig.matches) return; wissel = setTimeout(() => { laag = (laag + 1) % lagen.length; const l = lagen[laag]; l.style.zIndex = ++hoog; l.classList.remove('in'); l.offsetWidth; l.classList.add('in'); speel(); }, 4500); };
 
   /* ---- van scherm wisselen. -1 is de gewone linkpagina ---- */
   const toon = n => {
