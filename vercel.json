@@ -16,11 +16,6 @@
   ],
   "redirects": [
     {
-      "source": "/over-mij",
-      "destination": "/#over-mij",
-      "permanent": false
-    },
-    {
       "source": "/contact",
       "destination": "/#contact",
       "permanent": false
