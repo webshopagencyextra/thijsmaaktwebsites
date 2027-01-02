@@ -46,7 +46,7 @@ h2 b,.zin b{font-weight:600}
 /* logo komt woord voor woord, pas als de film begint */
 .teken g{opacity:0;transform:translateY(16px);transition:opacity .25s,transform .3s}
 .logo .teken{visibility:visible;pointer-events:auto;transition:opacity .3s}.logo .teken g{opacity:1;transform:none;transition:opacity .6s calc(var(--i)*.24s + .1s),transform .9s var(--uit) calc(var(--i)*.24s + .1s)}
-.teken{grid-column:2}
+.teken{grid-column:2}.logo.vlot .teken g{transition:opacity .3s calc(var(--i)*.05s),transform .5s var(--uit) calc(var(--i)*.05s)}
 .menu{position:relative;grid-column:3;justify-self:end}
 .menuk{display:flex;align-items:center;gap:9px;min-height:44px;margin-right:-10px;padding:0 10px;border:0;border-radius:12px;background:none;font-size:15px}
 .menuk svg{width:20px;height:20px}.menuk path{transform-origin:12px 12px;transition:transform .4s var(--uit)}@media(hover:hover){.menuk:hover path:first-child{transform:translateY(-1px)}.menuk:hover path:last-child{transform:translateY(1px)}}
@@ -140,7 +140,7 @@ h1 .b,.groot .b{background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-backgro
 .vakken small{position:absolute;left:4px;top:calc(100% + 9px);font-size:12.5px;color:var(--zacht);opacity:0;transition:opacity .5s .8s}.vakken.aan small{opacity:1}
 @media(prefers-reduced-motion:no-preference){.vakken.aan p{animation:zweef 4.5s calc(var(--i)*-1.3s) ease-in-out infinite alternate}@keyframes zweef{from{translate:0 -4px}to{translate:0 5px}}}
 /* groot draaiend rondje, precies op de rechterrand van het beeld */
-.rondje{--d:clamp(150px,min(15.5vw,25.5svh),250px);position:absolute;z-index:5;left:calc(100% - var(--d)/2);top:calc(50% - var(--d)/2);width:var(--d);height:var(--d);color:var(--oranje);pointer-events:none;transition:opacity .4s,transform .6s var(--uit)}.rondje:not(.aan){opacity:0;transform:scale(.8)}.rondje>svg{width:100%;height:100%;overflow:visible;stroke:none;fill:currentColor}.rondje text{font:700 11.8px Inter,sans-serif}.rondje i{position:absolute;inset:0;display:grid;place-items:center}.rondje i svg{width:34%;height:34%;stroke:currentColor;stroke-width:2.2}
+.rondje{--d:clamp(150px,min(15.5vw,25.5svh),250px);position:absolute;z-index:5;left:calc(100% - var(--d)/2);top:calc(21.5% - var(--d)/2);width:var(--d);height:var(--d);color:var(--oranje);pointer-events:none;transition:opacity .4s,transform .6s var(--uit)}.rondje:not(.aan){opacity:0;transform:scale(.8)}.rondje>svg{width:100%;height:100%;overflow:visible;stroke:none;fill:currentColor}.rondje text{font:700 11.8px Inter,sans-serif}.rondje i{position:absolute;inset:0;display:grid;place-items:center}.rondje i svg{width:48%;height:48%;stroke:currentColor;stroke-width:2.2}
 @media(prefers-reduced-motion:no-preference){.rondje>svg{animation:rond 16s linear infinite}@keyframes rond{to{transform:rotate(360deg)}}}
 @media(max-width:700px){.toon{width:100%}.doekje{width:100%;height:min(66svh,145vw);aspect-ratio:auto;background:#0d0d0e}.vlak{left:57%;height:67%}
   .koppen{--f:clamp(25px,min(8vw,4.5svh),34px);left:20px;right:16px;width:auto;bottom:20px}.koppen.buiten{display:none}.waas{width:100%;height:56%;background:linear-gradient(transparent,rgba(13,13,14,.5) 26%,#0d0d0e 42%)}
@@ -157,17 +157,21 @@ h1 .b,.groot .b{background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-backgro
 @media(prefers-reduced-motion:no-preference){.slot::before{animation:glansbaan 4s .6s infinite}@keyframes glansbaan{0%{transform:translateX(-110%);animation-timing-function:cubic-bezier(.45,0,.3,1)}34%,100%{transform:translateX(270%)}}.slot button.oranje::before{animation-duration:4s;animation-delay:.3s}}
 .slot.terug button{transition:transform .5s var(--uit)}.slot button svg{width:20px;height:20px}
 
-/* grafiek */
-.graf{margin-top:clamp(36px,6vh,64px);padding:clamp(22px,3.4vw,48px)}
-.graf .boven .wiedan{display:flex;align-items:center;gap:13px;order:3;margin-left:auto;align-self:center;font-size:14.5px}.wiedan img{width:54px;height:54px;border-radius:50%;object-fit:cover}.wiedan strong{display:block;font-size:17px;font-weight:600;color:var(--ink)}@media(max-width:700px){.graf .boven .wiedan{order:-1;width:100%;margin:0}}
-.graf .boven{display:flex;flex-wrap:wrap;gap:20px clamp(30px,6vw,90px);align-items:end}
-.graf .boven p{font-size:15px;color:var(--zacht);line-height:1.3}.graf .boven b{display:block;margin-top:6px;font:250 clamp(40px,5.4vw,72px)/1 Koppen,Inter;letter-spacing:-.045em;color:var(--ink);font-variant-numeric:tabular-nums}
-@media(max-width:700px){.graf .boven{gap:18px 16px;justify-content:space-between}.graf .boven p{font-size:13px}#lijn{height:390px!important}}
-#lijn{width:100%;height:clamp(370px,58vh,560px);margin-top:26px;overflow:visible}
-#lijn text{fill:var(--zacht);stroke:none;font:400 13.5px Inter,sans-serif}
-#lijn .merk{fill:var(--ink);font-weight:600;letter-spacing:-.03em}#lijn .groter{fill:var(--ink);font-weight:600;font-size:19px;letter-spacing:-.02em}#lijn .naamp{fill:var(--ink);font:650 var(--nf,30px)/1 Koppen,Inter;letter-spacing:-.04em}#lijn .oudp .naamp{fill:#5d6066}#lijn .nieuwp{opacity:0}#lijn .emo{font-size:34px}#lijn .raket{opacity:0}#lijn.er .raket{opacity:1}
-@media(prefers-reduced-motion:no-preference){
-  #lijn.er:not(.vliegt) .emo{animation:tril .11s linear 9 alternate}#lijn.vliegt .emo{animation:tril .13s linear infinite alternate}@keyframes tril{from{transform:translate(-.7px,.7px)}to{transform:translate(.7px,-.7px)}}
+/* stippellijntje tussen film en grafiek */
+#resultaat{position:relative;padding-top:clamp(170px,28vh,290px)}.stippel{position:absolute;left:0;width:100%;overflow:visible;pointer-events:none}.stippel path{fill:none;stroke:rgba(0,0,0,.42);stroke-width:2;stroke-linecap:round;stroke-dasharray:.1 8}.stippel circle{fill:var(--oranje);stroke:none}
+/* grafiek, zoals het overzicht in Google Ads */
+.graf{margin-top:clamp(36px,6vh,64px);overflow:hidden;padding-bottom:clamp(16px,2vw,26px)}
+.graf .boven{display:flex;align-items:stretch;justify-content:space-between;gap:20px}
+.tegels{display:grid;grid-template-columns:repeat(4,1fr);flex:0 1 800px}.tegels p{padding:clamp(14px,1.6vw,22px) clamp(12px,1.6vw,24px);color:#fff;font-size:clamp(13px,1.15vw,16px);line-height:1.3;font-weight:500}
+.tegels b{display:block;margin:6px 0 5px;font:400 clamp(28px,3.1vw,44px)/1 Koppen,Inter;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.tegels small{display:block;font-size:13.5px;font-variant-numeric:tabular-nums}
+.bl{background:#1a6be0}.ro{background:#d42a24}.ge{background:#f6a327}.tegels .ge{color:#1b1200}.gr{background:#1b8039}
+.wiedan{display:flex;align-items:center;gap:13px;padding-right:clamp(18px,2.6vw,36px);font-size:14.5px;line-height:1.3;color:var(--zacht)}.wiedan img{width:54px;height:54px;border-radius:50%;object-fit:cover}.wiedan strong{display:block;font-size:17px;font-weight:600;color:var(--ink)}
+@media(max-width:860px){.graf .boven{flex-direction:column-reverse;gap:0}.wiedan{padding:14px 16px}.tegels{flex:none;grid-template-columns:1fr 1fr}.tegels p{padding:12px 16px}.tegels b{font-size:31px}}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.graf{animation:grafin linear both;animation-timeline:view();animation-range:entry 0% cover 34%}@keyframes grafin{from{scale:.9}to{scale:1}}}}
+#lijn{display:block;width:calc(100% - 2*clamp(14px,2.6vw,36px));margin:clamp(18px,2.4vw,30px) auto 0;height:clamp(390px,58vh,560px);overflow:visible}
+#lijn text{fill:var(--zacht);stroke:none;font:500 14px Inter,sans-serif}#lijn .merk{fill:var(--ink);font-weight:600;letter-spacing:-.03em}#lijn .emo{font-size:38px}
+#lijn .naamp{fill:var(--ink);font:650 var(--nf,30px)/1 Koppen,Inter;letter-spacing:-.04em}#lijn .spook .naamp{fill:#5d6066}
+@media(prefers-reduced-motion:no-preference){#lijn.vliegt .emo{animation:tril .13s linear infinite alternate}@keyframes tril{from{transform:translate(-.6px,.6px)}to{transform:translate(.6px,-.6px)}}
   .slot.aan:not(.vast) button{animation:wenk 3.2s 1s var(--uit) infinite}.slot.wenk button{animation:wenk .9s var(--uit)!important}@keyframes wenk{0%,60%,100%{transform:none}25%{transform:translateX(8px)}}.slot.wenk.aan button{animation-name:wenk2!important}@keyframes wenk2{0%,100%{transform:none}40%{transform:translateX(26px)}}}
 @media(max-width:620px){#lijn .emo{font-size:30px}}
 .duo{position:relative;color:#fff;overflow:clip}.duo img{display:block;width:100%;height:auto;max-height:100svh;object-fit:cover;object-position:50% 46%}.duo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.42) 30%,transparent 54%)}
@@ -321,6 +325,11 @@ form{max-width:640px;margin:clamp(30px,5vh,48px) auto 0}
   $('vast').querySelector('button').addEventListener('click', () => { weg = true; try { sessionStorage.setItem('knopweg', '1'); } catch (e) {} vast(); });
   const vf = $('film'), vast = () => { const na = vf ? vf.getBoundingClientRect().bottom < innerHeight * .6 : scrollY > innerHeight * .5; for (const k of ['vast', 'wa']) $(k).classList.toggle('start', !na || (k === 'vast' && weg)); };
   addEventListener('scroll', vast, { passive: true }); addEventListener('resize', vast); vast();
+  /* logo: alleen bij omhoog scrollen. Op de homepage pas vanaf het moment dat de nieuwe webshop ontgrendeld is */
+  const balk = $('boven'); let logoAan = !vf, logoY = scrollY;
+  const logo = () => { const y = scrollY, d = y - logoY; if (Math.abs(d) > 5) { logoAan = d < 0; logoY = y; } const aan = vf ? logoAan && !root.classList.contains('opslot') && vf.getBoundingClientRect().top < innerHeight * .45 : logoAan || y < 40; if (!aan && balk.classList.contains('logo')) balk.classList.add('vlot'); balk.classList.toggle('logo', aan); };
+  const logoNu = () => { logoAan = true; logoY = scrollY; logo(); };
+  addEventListener('scroll', logo, { passive: true });
   
   document.querySelectorAll('.op,h2.wd').forEach(e => zien.observe(e));
 
