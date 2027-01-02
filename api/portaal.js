@@ -1,7 +1,7 @@
 // Portaal op /portaal. POST { code } geeft naam, bedrijf en website terug. POST { code, antwoorden, bestanden } mailt alles naar Thijs.
 // De code is de aanvraag zelf, versleuteld (zie _portaal.js). Er wordt hier niets bewaard.
 const { leesCode } = require('./_portaal');
-const { NAAR, opmaak, stuur, voornaam } = require('./_mail');
+const { NAAR, opmaak, stuur, voornaam, contact } = require('./_mail');
 const schoon = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const lijst = (x, max, n) => (Array.isArray(x) ? x : []).slice(0, max).map(s => schoon(s, n)).filter(Boolean);
 /* bestandstype komt uit de inhoud, niet uit de naam */
@@ -38,13 +38,14 @@ module.exports = async (req, res) => {
 
   keer.size > 2000 && keer.clear(); keer.set(b.code, [...eerder, nu]);
   const nvt = 'Niet ingevuld', beeld = [logo && 'Logo', fotos && `${fotos} ${fotos === 1 ? 'foto' : 'foto\'s'}`, mislukt && `${mislukt} bestand${mislukt === 1 ? '' : 'en'} niet te openen, vraag ernaar`].filter(Boolean).join(', ') || 'Niets meegestuurd';
-  const rijen = [['Bellen op', telefoon], ['Branche', branche], ['Aanbod', diensten], ['Klanten', klant], ['Waar', [regio[0], plaats].filter(Boolean).join(': ')], ['Belangrijkste knop', actie], ['Waarom zij', waarom], ['Stijl', sites.length ? sites : nvt], ['Kleuren', kleuren.length ? kleuren : kleurkeus || nvt], ['Logo en foto\'s', beeld], ['Eigen verhaal', verhaal || nvt],
-    ['Naam', wie.naam], ['Nummer uit aanvraag', wie.telefoon], ['E-mail', wie.email], ['Website', wie.website || nvt], ['Herkent', wie.herken.length ? wie.herken : nvt], ['Wil bereiken', wie.doel.length ? wie.doel : nvt], ['Hoe ver', wie.fase || nvt], ['Budget', wie.budget || nvt]];
-  const bericht = { to: [NAAR], reply_to: wie.email, subject: `Bellen ${dag}: ${wie.bedrijf} heeft het portaal ingevuld`, ...opmaak({ kop: [`Bellen ${dag}:`, wie.bedrijf], voor: [`${wie.naam} heeft het portaal ingevuld en verwacht ${dag} een belletje.${bijlagen.length ? ' De bestanden zitten als bijlage bij deze mail.' : ''}`], knoppen: [{ tekst: 'Bel nu', url: `tel:${telefoon.replace(/[^\d+]/g, '')}` }], rijen, na: [`Antwoord op deze mail gaat direct naar ${wie.naam}.`], groet: false, preview: diensten.join(', ').slice(0, 90) }) };
+  const rijen = [['Aanbod', diensten], ['Klanten', klant], ['Waar', [regio[0], plaats].filter(Boolean).join(': ')], ['Belangrijkste knop', actie], ['Waarom zij', waarom], ['Stijl', sites.length ? sites : nvt], ['Kleuren', kleuren.length ? kleuren : kleurkeus || nvt], ['Logo en foto\'s', beeld], ['Eigen verhaal', verhaal || nvt],
+    ['Naam', wie.naam], ['Nummer uit aanvraag', wie.telefoon], ['E-mail', wie.email], ['Website', wie.website || nvt], ['Herkent', wie.herken.length ? wie.herken : nvt], ['Wil bereiken', wie.doel.length ? wie.doel : nvt], ['Hoe ver', wie.fase || nvt]];
+  const voor = voornaam(wie.naam);
+  const bericht = { to: [NAAR], reply_to: wie.email, subject: `Bellen ${dag}: ${wie.bedrijf} heeft het portaal ingevuld`, ...opmaak({ kop: [`Bellen ${dag}:`, wie.bedrijf], voor: [`${wie.naam} heeft het portaal ingevuld en verwacht ${dag} een belletje.${bijlagen.length ? ' De bestanden zitten als bijlage bij deze mail.' : ''}`], kern: [['Beste nummer', telefoon], ['Branche', branche], ['Budget', wie.budget || nvt]], knoppen: contact(wie.naam, telefoon, `Hoi${voor ? ' ' + voor : ''}, met Thijs. Ik heb je antwoorden voor je gratis websiteconcept binnen.`), rijen, klein: `Antwoord op deze mail gaat direct naar ${wie.naam}.`, groet: false, preview: diensten.join(', ').slice(0, 90) }) };
   if (bijlagen.length) bericht.attachments = bijlagen;
   if (!await stuur(bericht)) return res.status(502).json({ ok: false });
 
-  const voor = voornaam(wie.naam);   // de bevestiging bevat geen vrije tekst
-  await stuur({ to: [wie.email], reply_to: NAAR, subject: 'Je antwoorden zijn binnen', ...opmaak({ kop: [voor ? `Dank je, ${voor}.` : 'Dank je.', `We bellen je ${dag}.`], voor: [`Je antwoorden zijn goed binnengekomen. Waarschijnlijk bellen we je ${dag} nog even, om de laatste dingen kort te sluiten.`, 'Na dat belletje gaan we aan de slag met je drie concepten. Daarna kies jij, en je zit nergens aan vast.'], knoppen: [{ tekst: 'App Thijs', url: 'https://wa.me/31659143931' }], na: ['Nog iets vergeten? Antwoord gewoon op deze mail.'], preview: `We bellen je ${dag}, daarna gaan we aan de slag.` }) });
+  // de bevestiging bevat geen vrije tekst
+  await stuur({ to: [wie.email], reply_to: NAAR, subject: 'Je antwoorden zijn binnen', ...opmaak({ kop: [voor ? `Dank je, ${voor}.` : 'Dank je.', `We bellen je ${dag}.`], voor: [`Je antwoorden zijn goed binnengekomen. Waarschijnlijk bellen we je ${dag} nog even, om de laatste dingen kort te sluiten.`, 'Na dat belletje gaan we aan de slag met je drie concepten. Daarna kies jij, en je zit nergens aan vast.'], na: ['Nog iets vergeten? Antwoord gewoon op deze mail.'], hulp: true, preview: `We bellen je ${dag}, daarna gaan we aan de slag.` }) });
   return res.status(200).json({ ok: true });
 };
