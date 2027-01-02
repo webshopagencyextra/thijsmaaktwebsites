@@ -1,76 +1,82 @@
-/* /gratisconcept: vijf vragen op dezelfde pagina als /bio. De achtergrond blijft doorlopen, zie ook gratisconcept.css.
+/* /gratisconcept: vier vragen en je gegevens op dezelfde pagina als /bio. De achtergrond blijft doorlopen, zie ook gratisconcept.css.
    De aanvraag wordt nog NERGENS heen gestuurd: dat komt in verstuur() */
 (() => {
   const html = document.documentElement, main = document.querySelector('main'), knop = document.querySelector('.hoofd');
-  const svg = (d, k = 'ic') => `<svg class="${k}" viewBox="0 0 24 24" aria-hidden="true">${d.split('|').map(p => `<path d="${p}"/>`).join('')}</svg>`;
+  const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d.split('|').map(p => `<path d="${p}"/>`).join('')}</svg>`;
   const PIJL = 'M4 12h16|M14 6l6 6-6 6', VINK = 'M5 12.500 10 17.500 19.500 7.500', TERUG = 'M20 12H4|M10 6l-6 6 6 6';
 
+  /* antwoord, icoon, korte vorm voor het label bovenin */
   const VRAGEN = [
-    { id: 'herken', vraag: 'Wat herken je het meest?', meer: [
-      ['Te weinig aanvragen via mijn site', 'M3 13l3-8h12l3 8v6H3z|M3 13h5.500l1.500 2.500h4l1.500-2.500H21'],
-      ['Mijn site is verouderd', 'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17z|M12 7.500V12l3 2'],
-      ['Ik word slecht gevonden', 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13z|M15.300 15.300 20.500 20.500'],
-      ['Mijn site past niet meer bij mijn bedrijf', 'M4 4h9v9H4z|M15.500 10a5.300 5.300 0 1 1-5.500 5.500'],
-      ['Ik heb nog geen website', 'M3.500 5h17v14h-17z|M3.500 9h17|M12 11.500v5|M9.500 14h5'],
-      ['Aanpassen is gedoe', 'M4 20l1-4.500L16.500 4 20 7.500 8.500 19z|M14 6.500 17.500 10']] },
-    { id: 'doel', vraag: 'Wat moet je nieuwe website opleveren?', meer: [
+    { id: 'herken', vraag: 'Wat <b>herken</b> je het meest?', meer: [
+      ['Te weinig aanvragen via mijn site', 'M3 13l3-8h12l3 8v6H3z|M3 13h5.500l1.500 2.500h4l1.500-2.500H21', 'Weinig aanvragen'],
+      ['Mijn site is verouderd', 'M12 3.500a8.500 8.500 0 1 0 0 17 8.500 8.500 0 0 0 0-17z|M12 7.500V12l3 2', 'Verouderde site'],
+      ['Ik word slecht gevonden', 'M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13z|M15.300 15.300 20.500 20.500', 'Slecht gevonden'],
+      ['Mijn site past niet meer bij mijn bedrijf', 'M4 4h9v9H4z|M15.500 10a5.300 5.300 0 1 1-5.500 5.500', 'Site past niet meer'],
+      ['Ik heb nog geen website', 'M3.500 5h17v14h-17z|M3.500 9h17|M12 11.500v5|M9.500 14h5', 'Nog geen website'],
+      ['Aanpassen is gedoe', 'M4 20l1-4.500L16.500 4 20 7.500 8.500 19z|M14 6.500 17.500 10', 'Aanpassen is gedoe']] },
+    { id: 'doel', vraag: 'Wat moet je nieuwe website <b>opleveren</b>?', meer: [
       ['Meer aanvragen', 'M3.500 5.500h17v13h-17z|M4 6.500l8 6.500 8-6.500'],
       ['Meer verkopen', 'M5 8h14l1 12H4z|M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500'],
       ['Betere klanten', 'M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900-5.200-2.800-5.200 2.800 1-5.900-4.300-4.100 5.900-.8z'],
       ['Professioneler overkomen', 'M3.500 8h17v11.500h-17z|M8.500 8V4.500h7V8|M3.500 13h17'],
       ['Nieuw personeel', 'M10 4a3.700 3.700 0 1 0 0 7.400A3.700 3.700 0 0 0 10 4z|M3.500 20a6.500 6.500 0 0 1 13 0|M18.500 8v6|M15.500 11h6'],
       ['Minder losse vragen', 'M4 5h16v11.500h-8.500L7 20.500v-4H4z|M9 10.800l2 2 4-4']] },
-    { id: 'fase', vraag: 'Hoe ver ben je?', een: ['Ik oriënteer me nog', 'Ik vergelijk bureaus', 'Ik wil binnen 3 maanden online', 'Ik wil zo snel mogelijk starten'] },
-    { id: 'beslist', vraag: 'Wie beslist over de website?', een: ['Ik', 'Samen met iemand anders', 'Iemand anders'] },
-    { id: 'budget', vraag: 'Welk budget heb je in gedachten?', soorten: {
-      'In één keer': ['Onder € 1.500', '€ 1.500 tot € 3.000', '€ 3.000 tot € 5.000', 'Meer dan € 5.000', 'Ik wil eerst advies'],
-      'Per maand': ['Onder € 75', '€ 75 tot € 150', '€ 150 tot € 250', 'Meer dan € 250', 'Ik wil eerst advies'] } }
+    { id: 'fase', vraag: 'Hoe <b>ver</b> ben je?', een: [['Ik oriënteer me nog', 'Oriënteren'], ['Ik vergelijk bureaus', 'Bureaus vergelijken'], ['Ik wil binnen 3 maanden online', 'Binnen 3 maanden'], ['Ik wil zo snel mogelijk starten', 'Zo snel mogelijk']] },
+    { id: 'budget', vraag: 'Welk <b>budget</b> heb je in gedachten?', schuif: {
+      'In één keer': { van: 500, tot: 5000, stap: 250, begin: 2500, kort: 'in één keer' },
+      'Per maand': { van: 50, tot: 250, stap: 25, begin: 125, kort: 'per maand' } } }
   ];
-  const VELDEN = [
-    ['naam', 'Naam', 'text', 'name', 'Vul je naam in'], ['bedrijf', 'Bedrijfsnaam', 'text', 'organization', 'Vul je bedrijfsnaam in'],
-    ['email', 'E-mail', 'email', 'email', 'Vul een geldig e-mailadres in'], ['telefoon', 'Telefoon', 'tel', 'tel', 'Vul een geldig telefoonnummer in'],
-    ['website', 'Huidige website', 'text', 'url', '']
-  ];
-  const PLAN = [['Nu', 'Je krijgt een bevestiging in je mail.'], ['Binnen 1 werkdag', 'We bekijken je aanvraag en nemen contact op.'], ['Binnen een week', 'Je krijgt drie concepten in je mail.'], ['Daarna', 'Jij kiest. Je zit nergens aan vast.']];
+  const ADVIES = 'Ik wil eerst advies';
+  const PLAN = [['Nu', 'Je krijgt een bevestiging in je mail.'], ['Binnen 1 werkdag', 'We bekijken je aanvraag en nemen contact op.'], ['Daarna', 'Je krijgt drie concepten in je mail.'], ['Tot slot', 'Jij kiest. Je zit nergens aan vast.']];
   const MAILS = [[/@(gmail|googlemail)\./, 'https://mail.google.com/'], [/@(outlook|hotmail|live|msn)\./, 'https://outlook.live.com/mail/'], [/@(icloud|me|mac)\.com$/, 'https://www.icloud.com/mail'], [/@yahoo\./, 'https://mail.yahoo.com/'], [/@ziggo\.nl$/, 'https://webmail.ziggo.nl/'], [/@(kpnmail|planet|hetnet|kpnplanet)\.nl$/, 'https://webmail.kpnmail.nl/']];
   const AANTAL = VRAGEN.length, GEGEVENS = AANTAL + 1, KLAAR = AANTAL + 2;
+  /* de tekening: een website die per antwoord een laag verder is */
+  const LAGEN = ['M14 6.500h96.500v65H13.800z|M4 72h117', 'M14 18.500h96.500|M20 12.600h.6|M25.500 12.600h.6|M31 12.600h.6|M44 12.500h42', 'M23 30h33|M23 37.500h26|M23 46h17v8.500H23z', 'M66 28h35.500v32H66z|M66 54l11-12 9 9 6-6 9.500 10|M92.500 35a2.500 2.500 0 1 0 .1 0z'];
+  const BIJ = ['', 'Jouw website', 'Het begin staat', 'Het menu zit erin', 'De tekst staat', 'Nog één stap'];
 
-  const keuze = (v, t, i) => `<button type="button" data-een="${v.id}" value="${t}" aria-pressed="false"><span>${t}</span>${svg(PIJL, 'pijl')}</button>`;
-  const kop = tekst => `<div class="tel"><button type="button" class="terug">${svg(TERUG, '')}Terug</button><span>${tekst}</span></div>`;
-  const vraag = (v, i) => `<section data-stap="${i + 1}"><div class="in">${kop(`Vraag ${i + 1} van ${AANTAL}`)}<h2 tabindex="-1">${v.vraag}</h2>${
-    v.meer ? `<p class="uitleg">Je kunt er meer kiezen.</p><div class="keus" role="group" aria-label="${v.vraag}">${v.meer.map(([t, d]) => `<label>${svg(d)}<span>${t}</span><input type="checkbox" name="${v.id}" value="${t}"><i class="vink">${svg(VINK, '')}</i></label>`).join('')}</div><button type="button" class="door volgende" disabled>Volgende${svg(PIJL, '')}</button>`
-    : v.een ? `<div class="keus">${v.een.map(t => keuze(v, t)).join('')}</div>`
-    : `<div class="wissel">${Object.keys(v.soorten).map((s, n) => `<button type="button" data-soort="${s}" aria-pressed="${!n}">${s}</button>`).join('')}</div>${Object.entries(v.soorten).map(([s, l], n) => `<div class="keus" data-lijst="${s}"${n ? ' hidden style="display:none"' : ''}>${l.map(t => keuze(v, t)).join('')}</div>`).join('')}`
-  }</div></section>`;
+  const vraag = (v, i) => `<section data-stap="${i + 1}"><h2 tabindex="-1">${v.vraag}</h2>${
+    v.meer ? `<p class="uitleg">Je kunt er meer kiezen</p><div class="keus meer" role="group" aria-label="Antwoorden">${v.meer.map(([t, d]) => `<label><i class="ic">${svg(d)}${svg(VINK)}</i><span>${t}</span><input type="checkbox" name="${v.id}" value="${t}"></label>`).join('')}</div><button type="button" class="door volgende" disabled>Volgende${svg(PIJL)}</button>`
+    : v.een ? `<div class="keus een">${v.een.map(([t]) => `<button type="button" data-een="${v.id}" value="${t}" aria-pressed="false">${t}</button>`).join('')}</div>`
+    : `<div class="wissel">${Object.keys(v.schuif).map((s, n) => `<button type="button" data-soort="${s}" aria-pressed="${!n}">${s}</button>`).join('')}</div><p class="bedrag" aria-hidden="true"></p><div class="schuif"><input type="range" aria-label="Budget"><div aria-hidden="true"><span></span><span></span></div></div><button type="button" class="door budgetdoor">Volgende${svg(PIJL)}</button><button type="button" class="stil advies">${ADVIES}</button>`
+  }</section>`;
+  const veld = (id, plek, soort, vul, label, extra = '') => `<input id="gc-${id}" name="${id}" type="${soort}" autocomplete="${vul}" placeholder="${plek}" aria-label="${label}" aria-describedby="gc-fout" ${extra}>`;
 
   document.body.insertAdjacentHTML('beforeend', `<div id="gc" role="region" aria-label="Gratis websiteconcept aanvragen">
-  <a class="thuis" href="/bio" aria-label="Thijs maakt websites, terug naar alle links"></a>
-  <div class="veld"><form class="vlak" novalidate><div class="baan" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="${GEGEVENS}"><i></i></div>
-    <section data-stap="0" class="start"><img class="foto" src="/assets/gc-tafel.webp" width="1400" height="788" alt="Thijs en zijn collega aan het werk aan tafel"><div class="in"><h2 tabindex="-1">Kom je in aanmerking voor een gratis websiteconcept?</h2><p class="uitleg">Vijf korte vragen.</p><button type="button" class="door volgende">Ja, ik wil een gratis websiteconcept${svg(PIJL, '')}</button></div></section>
+  <div class="balk"><button type="button" class="terug">${svg(TERUG)}Terug</button><a class="thuis" href="/bio" aria-label="Thijs maakt websites, terug naar alle links"></a><span class="tel"></span><div class="baan" role="progressbar" aria-label="Voortgang" aria-valuemin="0" aria-valuemax="${GEGEVENS}"><i></i></div></div>
+  <div class="rol"><form novalidate>
+    <div class="bouw"><svg viewBox="0 0 124 78" aria-hidden="true"><g class="stip">${LAGEN.map(l => l.split('|').map(p => `<path d="${p}"/>`).join('')).join('')}</g>${LAGEN.map(l => `<g class="vol">${l.split('|').map(p => `<path pathLength="1" d="${p}"/>`).join('')}</g>`).join('')}</svg><p class="bij"></p><div class="gekozen"></div></div>
+    <section data-stap="0" class="start"><h2 tabindex="-1">Kom je in aanmerking voor een <b>gratis websiteconcept</b>?</h2><p class="uitleg">Vier korte vragen.</p><button type="button" class="door volgende">Ja, ik wil een gratis websiteconcept${svg(PIJL)}</button></section>
     ${VRAGEN.map(vraag).join('')}
-    <section data-stap="${GEGEVENS}"><div class="in">${kop('Laatste stap')}<h2 tabindex="-1">Waar mogen we je concept naartoe sturen?</h2><div class="invoer">${VELDEN.map(([id, t, soort, vul, fout]) => `<div${id === 'website' ? ' class="heel"' : ''}><label for="gc-${id}">${t}${fout ? '' : ' <em>(optioneel)</em>'}</label><input id="gc-${id}" name="${id}" type="${soort}" autocomplete="${vul}"${id === 'website' ? ' inputmode="url" autocapitalize="none" placeholder="jouwbedrijf.nl"' : ''}${fout ? ` required aria-describedby="gc-${id}-f"` : ''}>${fout ? `<div class="fout" id="gc-${id}-f">${fout}</div>` : ''}</div>`).join('')}</div><button class="door">Verstuur mijn aanvraag${svg(PIJL, '')}</button><p class="klein">Lees in ons <a href="/privacybeleid" target="_blank" rel="noopener">privacybeleid</a> hoe we met je gegevens omgaan.</p></div></section>
-    <section data-stap="${KLAAR}" class="klaar"><div class="in"><span class="groen">${svg(VINK, '')}</span><h2 tabindex="-1">Gelukt! Je aanvraag is binnen.</h2><a class="door openmail" target="_blank" rel="noopener">Open mijn mail${svg(PIJL, '')}</a><div class="mailkeus" hidden><a href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">Outlook</a></div><ol class="plan">${PLAN.map(([w, t]) => `<li><b>${w}</b><small>${t}</small></li>`).join('')}</ol></div><img class="foto" src="/assets/gc-tafel.webp" width="1400" height="788" loading="lazy" alt="Thijs en zijn collega aan het werk aan tafel"></section>
-  </form>
-  <aside class="mail" aria-label="Voorbeeld van de mail die je krijgt"><header><img src="/assets/bio-thijs.webp" alt=""><div><b>Thijs</b><small>aan <span class="aan-wie">jou</span></small></div><i>Voorbeeld</i></header><div class="tekst"><h3>Je drie concepten staan klaar</h3><p>Hoi<span class="aanhef"></span>, kijk rustig welke het best bij je past.</p><div class="drieluik">
-    <figure><div class="schets"><img src="/assets/bl-nieuw-klein.webp" alt=""></div><figcaption><b>Concept 1</b>Kleurrijk</figcaption></figure>
-    <figure><div class="schets donker"><img src="/assets/gc-pui.webp" alt=""><span>Bloemist op de hoek</span></div><figcaption><b>Concept 2</b>Sfeervol</figcaption></figure>
-    <figure><div class="schets half"><img src="/assets/gc-bloemist.webp" alt=""><span>Vers<br>geplukt</span></div><figcaption><b>Concept 3</b>Persoonlijk</figcaption></figure>
-  </div><p>Groet, Thijs</p></div></aside></div></div>`);
+    <section data-stap="${GEGEVENS}"><h2 tabindex="-1">Laatste stukje. <b>Wie ben je?</b></h2><p class="zin"><span>Ik ben ${veld('naam', 'je naam', 'text', 'name', 'Je naam', 'required')}</span> <span>van ${veld('bedrijf', 'bedrijfsnaam', 'text', 'organization', 'Bedrijfsnaam', 'required')}</span><br><span>Bel me op ${veld('telefoon', 'telefoon', 'tel', 'tel', 'Telefoonnummer', 'required')}</span> <span>of mail naar ${veld('email', 'e-mail', 'email', 'email', 'E-mailadres', 'required')}</span><br><span>Mijn site is ${veld('website', 'website (optioneel)', 'text', 'url', 'Huidige website, optioneel', 'inputmode="url" autocapitalize="none" spellcheck="false"')}</span></p><p class="fout" id="gc-fout" role="alert"></p><button class="door">Verstuur mijn aanvraag${svg(PIJL)}</button><p class="klein">Lees in ons <a href="/privacybeleid" target="_blank" rel="noopener">privacybeleid</a> hoe we met je gegevens omgaan.</p></section>
+    <section data-stap="${KLAAR}" class="klaar"><span class="groen">${svg(VINK)}</span><h2 tabindex="-1"><b>Gelukt!</b> Je aanvraag is binnen.</h2><a class="door openmail" target="_blank" rel="noopener">Open mijn mail${svg(PIJL)}</a><div class="mailkeus" hidden><a href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">Outlook</a></div><ol class="plan">${PLAN.map(([w, t]) => `<li><b>${w}</b><small>${t}</small></li>`).join('')}</ol></section>
+  </form></div></div>`);
 
-  const gc = document.getElementById('gc'), $ = s => gc.querySelector(s), $$ = s => [...gc.querySelectorAll(s)], veld = $('.veld'), form = $('form');
-  const antwoord = { budgetsoort: 'In één keer' };
-  let stap = -1, bezig = 0;
+  const gc = document.getElementById('gc'), $ = s => gc.querySelector(s), $$ = s => [...gc.querySelectorAll(s)], form = $('form');
+  const antwoord = { budgetsoort: 'In één keer', bedragen: {} };
+  let stap = -1, bezig = 0, randWeg = 0;
+
+  /* ---- labels bovenin: wat je al koos ---- */
+  const kort = (v, i) => {
+    const a = antwoord[v.id]; if (!a || !a.length || i + 1 >= stap) return '';
+    if (v.meer) { const k = v.meer.find(x => x[0] === a[0]); return (k[2] || k[0]) + (a.length > 1 ? ` +${a.length - 1}` : ''); }
+    return v.een ? v.een.find(x => x[0] === a)[1] : a === ADVIES ? 'Eerst advies' : a;
+  };
+  const labels = vooruit => { const l = VRAGEN.map(kort).filter(Boolean); $('.gekozen').replaceChildren(...l.map((t, i) => { const s = document.createElement('span'); s.textContent = t; if (vooruit && i === l.length - 1) s.className = 'nieuw'; return s; })); };
 
   /* ---- van scherm wisselen. -1 is de gewone linkpagina ---- */
   const toon = n => {
     const vorige = stap; stap = n; clearTimeout(bezig); bezig = 0;
+    if (n >= 0 && !html.classList.contains('gc-rand')) { html.classList.add('gc-rand'); getComputedStyle(document.getElementById('ruimte')).opacity; }
+    clearTimeout(randWeg); if (n < 0) randWeg = setTimeout(() => html.classList.remove('gc-rand'), 1200);
     html.classList.toggle('gc', n >= 0); main.inert = n >= 0; gc.inert = n < 0;
     if (n < 0) { if (vorige >= 0) { window.ring?.(-innerHeight * 0.3); knop.focus({ preventScroll: true }); } return; }
-    $$('[data-stap]').forEach(s => { s.classList.remove('in-v', 'in-t'); s.classList.toggle('aan', +s.dataset.stap === n); if (+s.dataset.stap === n && vorige >= 0) s.classList.add(n > vorige ? 'in-v' : 'in-t'); });
-    veld.classList.toggle('breed', n === 0); veld.classList.toggle('midden', n === KLAAR);
-    const baan = $('.baan'); baan.style.opacity = n ? 1 : 0; baan.style.setProperty('--deel', Math.min(n, GEGEVENS) / GEGEVENS); baan.setAttribute('aria-valuenow', Math.min(n, GEGEVENS));
-    gc.scrollTop = 0; if (vorige !== n) window.ring?.((n > vorige ? 1 : -1) * innerHeight * (vorige < 0 ? 0.3 : 0.1));   // de websites op de achtergrond schuiven een stukje mee
-    $('.aan h2').focus({ preventScroll: true });
+    $$('[data-stap]').forEach(s => { const aan = +s.dataset.stap === n; s.classList.remove('in-v', 'in-t'); s.classList.toggle('aan', aan); if (aan && vorige >= 0 && vorige !== n) s.classList.add(n > vorige ? 'in-v' : 'in-t'); });
+    $('.bouw').classList.toggle('weg', n === 0 || n === KLAAR); $('.bij').textContent = BIJ[n] || ''; $('.bij').classList.toggle('leeg', n < 2);
+    $$('.vol').forEach((g, i) => g.classList.toggle('er', i < n - 1)); labels(n > vorige);
+    $('.tel').textContent = n && n <= AANTAL ? `${n} van ${AANTAL}` : n === GEGEVENS ? 'Bijna klaar' : ''; $('.terug').style.visibility = n === KLAAR ? 'hidden' : '';
+    const baan = $('.baan'), af = Math.max(0, n - 1); baan.style.setProperty('--deel', af / GEGEVENS); baan.setAttribute('aria-valuenow', af);
+    $('.rol').scrollTop = 0; if (vorige !== n) window.ring?.((n > vorige ? 1 : -1) * innerHeight * (vorige < 0 ? 0.3 : 0.06));   // de websites aan de zijkanten schuiven een klein stukje mee
+    $('.aan h2').focus({ preventScroll: true }); if (n === GEGEVENS) invoer.forEach(breed);
   };
   /* de terugknop van de browser gaat een vraag terug. In een los voorbeeld blijft het adres een #naam */
   const los = !/^\/(bio|gratisconcept)(\.html)?\/?$/.test(location.pathname), adres = n => n < 0 ? (los ? '#links' : '/bio') : (los ? '#gratisconcept' : '/gratisconcept');
@@ -82,31 +88,38 @@
 
   knop.addEventListener('click', e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); naar(0); });
   $('.thuis').addEventListener('click', e => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); naarLinks(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && stap === 0) terug(); });
 
   /* ---- antwoorden ---- */
+  const budget = VRAGEN.find(v => v.schuif), schuif = $('.schuif input'), euro = n => '€ ' + n.toLocaleString('nl-NL');
+  const toonBedrag = () => { const b = budget.schuif[antwoord.budgetsoort], n = +schuif.value, t = euro(n) + (n >= b.tot ? '+' : ''); antwoord.bedragen[antwoord.budgetsoort] = n; $('.bedrag').textContent = t; schuif.style.setProperty('--v', `calc(15px + (100% - 30px)*${(n - b.van) / (b.tot - b.van)})`); schuif.setAttribute('aria-valuetext', `${t} ${b.kort}`); return `${t} ${b.kort}`; };
+  const zetSoort = s => { const b = budget.schuif[s]; antwoord.budgetsoort = s; $$('[data-soort]').forEach(k => k.setAttribute('aria-pressed', k.dataset.soort === s)); schuif.min = b.van; schuif.max = b.tot; schuif.step = b.stap; schuif.value = antwoord.bedragen[s] ?? b.begin; const [l, r] = $$('.schuif div span'); l.textContent = euro(b.van); r.textContent = euro(b.tot) + '+'; toonBedrag(); };
+  schuif.addEventListener('input', toonBedrag); zetSoort(antwoord.budgetsoort);
   gc.addEventListener('click', e => {
     const k = e.target.closest('button'); if (!k) return;
     if (k.matches('.terug')) terug();
     else if (k.matches('.volgende')) naar(stap + 1);
-    else if (k.dataset.soort) { antwoord.budgetsoort = k.dataset.soort; $$('[data-soort]').forEach(b => b.setAttribute('aria-pressed', b === k)); $$('[data-lijst]').forEach(l => { const aan = l.dataset.lijst === k.dataset.soort; l.hidden = !aan; l.style.display = aan ? '' : 'none'; }); }
+    else if (k.matches('.budgetdoor')) { antwoord.budget = toonBedrag(); naar(stap + 1); }
+    else if (k.matches('.advies')) { antwoord.budget = ADVIES; naar(stap + 1); }
+    else if (k.dataset.soort) zetSoort(k.dataset.soort);
     else if (k.dataset.een && !bezig) { antwoord[k.dataset.een] = k.value; $$(`[data-een="${k.dataset.een}"]`).forEach(b => b.setAttribute('aria-pressed', b === k)); bezig = setTimeout(() => naar(stap + 1), 280); }   // even laten zien wat je koos
   });
   gc.addEventListener('change', e => { if (e.target.type !== 'checkbox') return; const n = e.target.name; antwoord[n] = $$(`[name=${n}]:checked`).map(x => x.value); $('.aan .volgende').disabled = !antwoord[n].length; });
 
-  /* ---- gegevens ---- */
-  const goed = i => { const w = i.value.trim(); return i.name === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(w) : i.name === 'telefoon' ? /^[\d+() .-]+$/.test(w) && w.replace(/\D/g, '').length >= 9 && w.replace(/\D/g, '').length <= 15 : !i.required || w.length > 1; };
-  const keur = i => { const ok = goed(i); i.parentElement.classList.toggle('mis', !ok); i.setAttribute('aria-invalid', !ok); return ok; };
-  const invoer = $$('.invoer input');
-  invoer.forEach(i => { i.addEventListener('blur', () => i.value && keur(i)); i.addEventListener('input', () => {
-    if (i.parentElement.classList.contains('mis')) keur(i);
-    if (i.name === 'naam') { const v = i.value.trim().split(' ')[0]; $('.aanhef').textContent = v ? ' ' + v : ''; $('.aan-wie').textContent = v || 'jou'; } }); });
+  /* ---- gegevens: de invulplekken groeien mee met de tekst ---- */
+  const invoer = $$('.zin input'), meter = document.createElement('canvas').getContext('2d');
+  const breed = i => { const s = getComputedStyle(i); meter.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const t = i.value || i.placeholder; i.style.width = Math.ceil(meter.measureText(t).width * 1.0 + parseFloat(s.fontSize) * 0.55) + 'px'; };
+  document.fonts.load('400 30px Koppen').then(() => invoer.forEach(breed)).catch(() => {}); addEventListener('resize', () => invoer.forEach(breed));
+  const goed = i => { const w = i.value.trim(), c = w.replace(/\D/g, '').length; return i.name === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(w) : i.name === 'telefoon' ? /^[\d+() .-]+$/.test(w) && c >= 9 && c <= 15 : !i.required || w.length > 1; };
+  const FOUT = { naam: 'je naam', bedrijf: 'je bedrijfsnaam', telefoon: 'een geldig telefoonnummer', email: 'een geldig e-mailadres' };
+  const meld = () => { const m = invoer.filter(i => i.getAttribute('aria-invalid') === 'true').map(i => FOUT[i.name]); $('.fout').textContent = m.length ? 'Vul nog ' + (m.length > 1 ? m.slice(0, -1).join(', ') + ' en ' : '') + m.at(-1) + ' in.' : ''; };
+  const keur = i => { const ok = goed(i); i.setAttribute('aria-invalid', !ok); return ok; };
+  invoer.forEach(i => { i.addEventListener('blur', () => { if (i.value) { keur(i); meld(); } }); i.addEventListener('input', () => { breed(i); if (i.getAttribute('aria-invalid') === 'true') { keur(i); meld(); } }); });
   const verstuur = async gegevens => { /* hier komt straks het versturen, bijvoorbeeld fetch('/api/aanvraag') naar de mail van Thijs */ };
   form.addEventListener('submit', async e => {
     e.preventDefault(); if (stap !== GEGEVENS) return;
-    const mis = invoer.filter(i => !keur(i)); if (mis.length) return mis[0].focus();
+    const mis = invoer.filter(i => !keur(i)); meld(); if (mis.length) return mis[0].focus();
     invoer.forEach(i => { antwoord[i.name] = i.value.trim(); }); await verstuur(antwoord);
-    const adresMail = antwoord.email.toLowerCase(), post = MAILS.find(([r]) => r.test(adresMail)), o = $('.openmail');
+    const post = MAILS.find(([r]) => r.test(antwoord.email.toLowerCase())), o = $('.openmail');
     if (post) o.href = post[1]; else { o.href = '#'; o.setAttribute('role', 'button'); }
     naar(KLAAR);
   });
