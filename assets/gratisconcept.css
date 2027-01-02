@@ -1,5 +1,6 @@
 /* /gratisconcept: de vragen over de achtergrond van /bio. Alles hangt aan html.gc */
-@font-face{font-family:Garet;src:url(/assets/garet-book.woff2) format("woff2");font-weight:400;font-display:swap}
+/* koppen in Inter Tight, keuze van Thijs */
+@font-face{font-family:Koppen;src:url(/assets/gc-koppen.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Inter;src:url(/assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--gc-s:.38;--gc-top:calc(max(18px,env(safe-area-inset-top)) + var(--w)*.32*var(--gc-s) + 24px)}
 @media(max-width:620px){:root{--gc-s:.46;--gc-top:calc(max(18px,env(safe-area-inset-top)) + var(--w)*.32*var(--gc-s) + 18px)}}
@@ -33,7 +34,7 @@ h1{transform-origin:50% 0;transition:transform .95s var(--uit)}
 #gc button{font:inherit;letter-spacing:inherit;color:inherit}
 #gc .terug{display:flex;align-items:center;gap:7px;margin:-10px -10px -10px -8px;padding:10px 10px 10px 8px;border:0;background:none;cursor:pointer}
 #gc .terug svg{width:16px;height:16px}
-#gc h2{margin:0;font:400 clamp(24px,6.4vw,31px)/1.2 Garet,Inter,sans-serif;letter-spacing:-.035em;text-wrap:balance;outline:0}
+#gc h2{margin:0;font:500 clamp(24px,6.6vw,32px)/1.16 Koppen,Inter,sans-serif;letter-spacing:-.03em;text-wrap:balance;outline:0}
 #gc .uitleg{margin:8px 0 0;color:#5b626d}
 #gc svg{stroke-width:1.5}
 
@@ -114,13 +115,13 @@ h1{transform-origin:50% 0;transition:transform .95s var(--uit)}
 #gc .mail header img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 18%;background:#20242b}
 #gc .mail header b{display:block;font-weight:500}#gc .mail header small{display:block;font-size:13px;color:#5b626d}
 #gc .mail header i{margin-left:auto;align-self:flex-start;font-style:normal;font-size:13px;color:#5b626d}
-#gc .mail div.tekst{padding:18px 20px 20px}#gc .mail h3{margin:0 0 10px;font:400 19px/1.25 Garet,Inter,sans-serif;letter-spacing:-.03em}
+#gc .mail div.tekst{padding:18px 20px 20px}#gc .mail h3{margin:0 0 10px;font:500 20px/1.25 Koppen,Inter,sans-serif;letter-spacing:-.025em}
 #gc .mail p{margin:0 0 14px;color:#3d4552}#gc .mail p:last-child{margin:14px 0 0}
 #gc .drieluik{display:grid;gap:8px}
 #gc .drieluik figure{display:grid;grid-template-columns:132px 1fr;align-items:center;gap:14px;margin:0;padding:6px;border-radius:6px;background:#f3f4f6}
 #gc .schets{position:relative;overflow:hidden;aspect-ratio:16/10;border-radius:3px;background:#ddd;color:#fff}
 #gc .schets img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#gc .schets span{position:absolute;left:8px;bottom:8px;right:8px;font:400 12px/1.1 Garet,sans-serif;letter-spacing:-.03em}
+#gc .schets span{position:absolute;left:8px;bottom:8px;right:8px;font:500 12px/1.1 Koppen,sans-serif;letter-spacing:-.03em}
 #gc .schets.donker::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 10%,rgba(8,26,18,.85))}#gc .schets.donker span{z-index:1}
 #gc .schets.half{background:#f4e9df;color:#3a2117}#gc .schets.half img{left:50%;width:50%;object-position:50% 50%}#gc .schets.half span{right:54%;bottom:auto;top:50%;transform:translateY(-50%);font-size:10.5px}
 #gc figcaption b{display:block;font-weight:500}#gc figcaption{font-size:13px;color:#5b626d}
