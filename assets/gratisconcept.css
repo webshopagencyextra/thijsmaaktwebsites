@@ -80,8 +80,11 @@ h1{transform-origin:50% 0;transition:transform .95s var(--uit)}
 #gc .stil{min-height:44px;margin-top:8px;padding:0 14px;border:0;background:none;color:#3f4145;text-decoration:underline;text-decoration-color:rgba(0,0,0,.3);text-underline-offset:.3em;cursor:pointer}
 
 /* start */
-#gc .start{flex:1;justify-content:center;padding:0 0 14vh}
-#gc .start .door{width:auto;margin-top:34px}
+#gc .start{flex:1;padding:clamp(16px,5vh,60px) 0 0}
+#gc .start .door{flex:none;width:auto;margin-top:28px}
+/* laptopfoto rijst op uit de onderkant van het scherm */
+#gc .laptop{display:block;flex:1 0 260px;width:100%;height:0;max-height:600px;margin:0 0 calc(-1*max(28px,env(safe-area-inset-bottom)));margin-top:clamp(28px,5vh,52px);border-radius:20px 20px 0 0;object-fit:cover;object-position:50% 72%;box-shadow:0 -6px 50px -18px rgba(0,0,0,.4)}
+@media(min-height:1000px){#gc .laptop{margin-top:auto}}
 
 /* budget */
 #gc .wissel{display:flex;align-items:center;gap:14px;margin-top:18px;color:#3f4145}
@@ -112,19 +115,30 @@ h1{transform-origin:50% 0;transition:transform .95s var(--uit)}
 #gc .klein{max-width:420px;margin:16px 0 0;font-size:13.5px;color:#3f4145;text-align:center}#gc .klein a{text-decoration:underline;text-underline-offset:.2em}
 
 /* bedankt */
-#gc .klaar{flex:1;justify-content:center;padding:12px 0 6vh}
-#gc .groen{display:grid;place-items:center;width:64px;height:64px;margin-bottom:24px;border-radius:50%;background:#1a8a4a;color:#fff}
-#gc .groen svg{width:32px;height:32px;stroke-width:2;stroke-dasharray:24}
+#gc .klaar{flex:1;justify-content:center;padding:12px 0 16px}
+#gc .groen{display:grid;place-items:center;width:56px;height:56px;margin-bottom:20px;border-radius:50%;background:#1a8a4a;color:#fff}
+#gc .groen svg{width:28px;height:28px;stroke-width:2;stroke-dasharray:24}
 #gc .klaar .door{width:auto;min-width:240px}
+@media(min-width:900px){#gc .klaar h2{width:max-content}}
 #gc .mailkeus{display:flex;gap:8px;margin-top:10px}#gc .mailkeus[hidden]{display:none}
 #gc .mailkeus a{padding:11px 22px;border-radius:14px;background:#fff}
-#gc .plan{display:grid;width:100%;max-width:340px;margin:clamp(36px,6vh,60px) 0 0;padding:0;list-style:none}
-#gc .plan li{position:relative;padding:0 0 20px 28px}
-#gc .plan li::before{content:'';position:absolute;left:0;top:6px;width:10px;height:10px;border:1.5px solid rgba(0,0,0,.4);border-radius:50%}
-#gc .plan li:first-child::before{border-color:#1a8a4a;background:#1a8a4a}
-#gc .plan li:not(:last-child)::after{content:'';position:absolute;left:5px;top:21px;bottom:-2px;width:1px;background:rgba(0,0,0,.18)}
-#gc .plan b{display:block;font-weight:500}#gc .plan small{display:block;font-size:14px;line-height:1.45;color:#3f4145}
-@media(min-width:621px){#gc .plan{max-width:none;grid-template-columns:repeat(4,1fr)}#gc .plan li{padding:26px 14px 0 0}#gc .plan li:not(:last-child)::after{left:19px;right:8px;top:11px;bottom:auto;width:auto;height:1px}}
+/* foto met een zwarte fade van onderen, de stappen staan eroverheen */
+#gc .samen{position:relative;overflow:hidden;width:min(1020px,100vw - 36px);margin-top:clamp(28px,4.5vh,44px);border-radius:20px;background:#000;color:#fff;box-shadow:0 30px 60px -28px rgba(0,0,0,.5)}
+#gc .samen img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 12%}
+#gc .samen::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 42%,rgba(0,0,0,.72) 74%,#000)}
+#gc .plan{position:absolute;z-index:1;inset:auto 0 0;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0 18px 30px 36px;list-style:none}
+#gc .plan li{position:relative;padding:26px 18px 0 0}
+#gc .plan li::before{content:'';position:absolute;left:0;top:6px;width:10px;height:10px;border:1.5px solid rgba(255,255,255,.7);border-radius:50%}
+#gc .plan li:first-child::before{border-color:#35c274;background:#35c274}
+#gc .plan li:not(:last-child)::after{content:'';position:absolute;left:19px;right:9px;top:11px;height:1px;background:rgba(255,255,255,.3)}
+#gc .plan b{display:block;font-size:17px;font-weight:500}#gc .plan small{display:block;margin-top:2px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.82);text-wrap:balance}
+/* telefoon: foto bovenaan, loopt over in zwart, stappen onder elkaar */
+@media(max-width:720px){
+  #gc .samen{width:100%}#gc .samen img{aspect-ratio:4/3;object-position:50% 20%}
+  #gc .samen::after{inset:0 0 auto;height:0;padding-top:calc(75% + 1px);background:linear-gradient(transparent 48%,#000)}
+  #gc .plan{position:relative;grid-template-columns:1fr;margin-top:-34px;padding:0 20px 8px}
+  #gc .plan li{padding:0 0 18px 28px}#gc .plan li:not(:last-child)::after{left:5px;right:auto;top:21px;bottom:-2px;width:1px;height:auto}
+}
 
 @media(prefers-reduced-motion:no-preference){
   #gc [data-stap].in-v>*{animation:gcv .7s var(--uit) backwards}#gc [data-stap].in-t>*{animation:gct .5s var(--uit)}
