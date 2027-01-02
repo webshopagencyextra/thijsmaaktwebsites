@@ -33,7 +33,7 @@ module.exports = async (req, res) => {
   const a = { naam, bedrijf, email, telefoon, website, herken, doel, fase, budget }, akkoord = goedgekeurd(a), voor = voornaam(naam);
   const link = akkoord ? maakLink(a, gast) : '', bel = telefoon.replace(/[^\d+]/g, '');
   const lead = nieuweLead('aanvraag', { naam, bedrijf, tel: telefoon, mail: email, site: website }, [['Budget', budget], ['Hoe ver', fase], ['Herkent', herken.join(', ')], ['Moet opleveren', doel.join(', ')]].filter(r => r[1]), [moment('vorm', 'Aanvraag binnen', akkoord ? 'Automatisch goedgekeurd' : 'Korte antwoorden, dus eerst een gesprek', { k: 'a' })]);
-  const aanThijs = aanvraagMail(a, akkoord ? '**Automatisch goedgekeurd.** De mail met de link naar het portaal gaat over een minuut weg.' : '**Eerst een gesprek.** De antwoorden zijn heel kort. Over een minuut gaat de uitnodiging om te bellen weg.', [beheerKnop(lead, gast), ...(link ? [{ tekst: 'Bekijk het portaal', url: link }] : [])]), nr = await stuur(aanThijs);
+  const aanThijs = aanvraagMail(a, akkoord ? '**Automatisch goedgekeurd.** De mail met de link naar het portaal gaat over een minuut weg.' : '**Eerst een gesprek.** De antwoorden zijn heel kort. Over een minuut gaat de uitnodiging om te bellen weg.', [beheerKnop(lead, gast), ...(link ? [{ tekst: 'Bekijk het portaal', url: link.replace('#', '?kijk#') }] : [])]), nr = await stuur(aanThijs);
   if (!nr) return res.status(502).json({ ok: false });
 
   /* de reactie aan de aanvrager bevat geen vrije tekst, alleen de voornaam */
