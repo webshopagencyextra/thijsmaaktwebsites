@@ -103,19 +103,28 @@
   const doorTekst = v => !v.moet && !heeft(v) ? 'Overslaan' : stap === VRAGEN.length - 1 ? 'Naar het overzicht' : 'Volgende';
   const ververs = () => { const v = VRAGEN[stap], d = $('.voet .door'); if (!v) return; d.disabled = !mag(v); d.firstChild.data = doorTekst(v); bewaar(); };
 
-  /* ---- de drie stappen op het laatste scherm, getekend ---- */
-  const site = (x, y, extra = '') => `<g transform="translate(${x} ${y})"><rect class="wit" width="74" height="96" rx="8"/><path class="balkje" d="M0 14h74"/><rect class="vlak" x="8" y="22" width="58" height="26" rx="4"/><path class="tekst" d="M8 58h44M8 66h30"/><rect class="oranje" x="8" y="76" width="26" height="11" rx="4"/>${extra}</g>`;
-  const TEKENING = [
-    `<g class="golf"><path d="M76 52a34 34 0 0 0 0 46"/><path d="M62 40a52 52 0 0 0 0 70"/><path d="M164 52a34 34 0 0 1 0 46"/><path d="M178 40a52 52 0 0 1 0 70"/></g><rect class="zwart" x="88" y="12" width="64" height="126" rx="14"/><circle class="grijs" cx="120" cy="52" r="14"/><path class="licht" d="M106 78h28M112 87h16"/><circle class="groen" cx="120" cy="114" r="12"/><path class="haak" d="m114.500 114.500 4 4 7-8"/>`,
-    `<g class="waaier a">${site(20, 34)}</g><g class="waaier b">${site(146, 34)}</g><g class="waaier c">${site(83, 24)}</g>`,
-    `<g opacity=".5">${site(6, 34)}${site(160, 34)}</g>${site(83, 24, '<rect class="rand" x="-5" y="-5" width="84" height="106" rx="12"/><circle class="groen" cx="74" cy="0" r="14"/><path class="haak" d="m67.500 .500 4.500 4.500 8-9"/>')}<path class="muis" d="m138 106 7 25 6-9 11-2z"/>`].map((t, i) => `<svg class="tekening" viewBox="${i ? '0 0 240 150' : '40 0 160 150'}" aria-hidden="true">${t}</svg>`);
+  /* ---- laatste scherm: wat er nu gebeurt. Op de computer klapt bij het scrollen steeds een stap open ---- */
   const klaar = r => {
-    stap = -2; zetKader(false, false, true); const dag = belDag(verstuurd), wanneer = dag === 'binnenkort' ? 'We bellen je' : `We bellen je <b>${dag}</b>`;
-    const stap3 = [[`${dag === 'binnenkort' ? 'We bellen je' : 'We bellen je ' + dag}`, `Waarschijnlijk al de eerstvolgende werkdag, op <b>${veilig(A.telefoon)}</b>. Zo sluiten we de laatste dingen kort.`], ['Wij maken drie concepten', 'Na dat belletje gaan we aan de slag, met jouw teksten, kleuren en beeld.'], ['Jij kiest', 'Je bekijkt ze rustig en zit nergens aan vast.']];
-    vul(`<h1 tabindex="-1">Gelukt, ${veilig(voornaam())}. ${wanneer}.</h1><p class="uitleg">${VB ? 'Dit is een voorbeeld, er is niets verstuurd.' : 'Je antwoorden zijn binnen. We bellen eerst even, voordat we tijd in je concepten steken.'}</p>
-      <ol class="stappen">${stap3.map(([k, t], i) => `<li>${TEKENING[i]}<div><i>${i + 1}</i><h2>${k}</h2><p>${t}</p></div></li>`).join('')}</ol>
+    stap = -2; zetKader(false, false, true); const dag = belDag(verstuurd), bel = dag === 'binnenkort' ? 'We bellen je' : 'We bellen je ' + dag;
+    const ok = `<i class="ok">${VINK}</i>`, stijl = A.sites.map(s => SITES.find(x => x[0] === s)?.[1]).filter(Boolean), fotos = beelden.filter(b => b.soort === 'foto').length, logo = beelden.length > fotos;
+    const beeld = [logo && 'Je logo', fotos && `${fotos} ${fotos === 1 ? 'foto' : 'foto\'s'}`].filter(Boolean).join(' en ');
+    const STAPPEN = [
+      ['bellen', bel, 'Waarschijnlijk al de eerstvolgende werkdag. We sluiten de laatste dingen kort en je kunt al je vragen stellen. Pas daarna steken we tijd in je concepten.', 'Ons belletje', [['Wanneer', dag[0].toUpperCase() + dag.slice(1)], ['Nummer', veilig(A.telefoon)], ['Waarover', 'Je antwoorden en wensen']], 'Thijs lacht aan zijn bureau'],
+      ['maken', 'Wij maken drie concepten', 'Na dat belletje gaan we aan de slag. Je krijgt drie verschillende ontwerpen, gemaakt met alles wat je ons hebt verteld.', 'Dit nemen we mee', [['Stijl', veilig(stijl.length > 1 ? `${stijl[0]} en meer` : stijl[0] || 'Kiezen wij')], ['Kleuren', A.kleuren.length ? `<span class="tint">${A.kleuren.map(k => `<i style="background:${veilig(k)}"></i>`).join('')}</span>` : 'Kiezen wij'], ['Knop', veilig(A.actie)], ['Beeld', beeld || 'Zoeken wij erbij']], 'Twee ontwerpers werken samen op een laptop'],
+      ['kiezen', 'Jij kiest', 'Je bekijkt de drie concepten rustig. Spreekt er een je aan, dan bespreken we hoe we verdergaan. Zo niet, dan stopt het daar.', 'Zo zit het', [['Het concept is gratis', ok], ['Je kiest in je eigen tempo', ok], ['Je zit nergens aan vast', ok]], 'Drie websiteconcepten naast elkaar op een groot scherm']];
+    vul(`<h1 tabindex="-1">Gelukt, ${veilig(voornaam())}. ${dag === 'binnenkort' ? bel : `We bellen je <b>${dag}</b>`}.</h1><p class="uitleg">${VB ? 'Dit is een voorbeeld, er is niets verstuurd.' : 'Je antwoorden zijn binnen. Dit gebeurt er nu.'}</p>
+      <div class="loop"><ol class="stappen">${STAPPEN.map(([id, kop, tekst, rijkop, rijen, alt], i) => `<li class="${i ? '' : 'open'}"><div class="tekst"><div class="kop"><small>0${i + 1}</small><h2>${kop}</h2></div><div class="weg"><p>${tekst}</p><dl><dt>${rijkop}</dt>${rijen.map(([a, b]) => `<dd><span>${a}</span><span>${b}</span></dd>`).join('')}</dl><div class="balkje"><i></i></div></div></div><figure class="weg"><img src="/assets/portaal/stap-${id}.webp" width="1200" height="900" alt="${alt}"></figure></li>`).join('')}</ol></div>
       <div class="voet"><a class="door" href="${APP}" target="_blank" rel="noopener">App Thijs${PIJL}</a><button type="button" class="stil" data-doe="aanpassen">Antwoorden aanpassen</button></div>`, r);
+    const kijk = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); kijk.unobserve(e.target); } }), { threshold: .1 });
+    document.querySelectorAll('.stappen li').forEach(l => kijk.observe(l)); loop();
   };
+  const LOOPT = matchMedia('(min-width:992px) and (min-height:600px)');
+  const loop = () => {
+    const l = $('.loop'); if (!l || !LOOPT.matches) return; const ruimte = l.offsetHeight - innerHeight; if (ruimte <= 0) return;
+    const li = [...l.querySelectorAll('li')], n = li.length, p = Math.min(1, Math.max(0, -l.getBoundingClientRect().top / ruimte)) * n, nu = Math.min(n - 1, Math.floor(p));
+    li.forEach((x, i) => { x.classList.toggle('open', i === nu); x.style.setProperty('--vol', i < nu ? 1 : i === nu ? Math.min(1, p - nu) : 0); });
+  };
+  addEventListener('scroll', loop, { passive: true }); addEventListener('resize', loop);
   const stuk = (kop, tekst, opnieuw) => { zetKader(false, true); vul(`<h1 tabindex="-1">${kop}</h1><p class="uitleg">${tekst}</p><div class="voet">${opnieuw ? `<button type="button" class="door" data-doe="opnieuw">Probeer opnieuw${PIJL}</button>` : `<a class="door" href="${APP}" target="_blank" rel="noopener">App Thijs${PIJL}</a>`}</div><p class="klein">Of mail naar <a href="mailto:thijs@webpakket.io">thijs@webpakket.io</a>.</p>`); };
 
   /* ---- terugknop van de browser gaat een vraag terug. De code blijft in het adres staan ---- */
@@ -162,6 +171,7 @@
 
   document.addEventListener('click', e => {
     if (!e.target.closest('.hulp')) hulp(false);
+    const s = e.target.closest('.stappen li:not(.open)'); if (s && LOOPT.matches) { const l = $('.loop'), i = [...s.parentNode.children].indexOf(s); scrollTo({ top: l.getBoundingClientRect().top + scrollY + (l.offsetHeight - innerHeight) * (i + .05) / 3, behavior: 'smooth' }); return; }
     const k = e.target.closest('button'); if (!k) return; const d = k.dataset;
     if (k.matches('.menuk')) menu(!html.classList.contains('menuopen'));
     else if (d.menu) { menu(false); if (d.menu === 'contact') hulp(true); else if (wie.bedrijf && stap !== -1 && !verstuurd) ga(-1); }
