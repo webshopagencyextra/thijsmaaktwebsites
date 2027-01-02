@@ -114,7 +114,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:
 <!-- laadscherm: handtekening schrijft zichzelf, daarna komt de pagina. Los blok, werkt op elke pagina. Alles in css, script is alleen voor overslaan -->
 <style>
 .intro{position:fixed;z-index:2147483000;inset:0 0 auto;height:100vh;height:100lvh;--il:10vw;display:grid;place-items:center;background:repeating-linear-gradient(90deg,rgba(0,0,0,.1) 0 1px,transparent 1px var(--il)),#cdcdcd url(/assets/lucht.webp) 50% 0/cover;animation:intro-weg .5s ease 2400ms forwards;cursor:pointer;touch-action:none}
-.intro>svg{display:block;width:min(86vw,660px,120svh);height:auto;margin-top:calc(100svh - 100lvh);overflow:visible;fill:#000;stroke:none;animation:intro-op .5s cubic-bezier(.5,0,.8,.4) 2400ms forwards}
+.intro>svg{display:block;width:min(66vw,480px,92svh);height:auto;margin-top:calc(100svh - 100lvh);overflow:visible;fill:#000;stroke:none;animation:intro-op .5s cubic-bezier(.5,0,.8,.4) 2400ms forwards}
 .intro mask path{fill:none;stroke:#fff;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 2;animation:intro-pen var(--d) linear var(--t) backwards}
 .intro.snel,.intro.snel>svg{animation-duration:.25s;animation-delay:0s}
 @keyframes intro-pen{0%{stroke-dashoffset:1;stroke-opacity:0}1%{stroke-opacity:1}100%{stroke-dashoffset:0}}
