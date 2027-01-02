@@ -14,7 +14,8 @@ const maakCode = a => {
   const data = Buffer.concat([c.update(plat, 'utf8'), c.final()]);
   return Buffer.concat([iv, c.getAuthTag(), data]).toString('base64url');
 };
-const maakLink = a => `${SITE}/portaal#${maakCode(a)}`;
+/* op een testversie van Vercel blijft de link binnen die testversie */
+const maakLink = (a, gast = '') => `${/^[\w-]+\.vercel\.app$/.test(gast) ? 'https://' + gast : SITE}/portaal#${maakCode(a)}`;
 /* geeft { naam, bedrijf, email, telefoon, website, herken, doel, fase, budget, datum }, of null als de code niet klopt */
 const leesCode = code => {
   try {
