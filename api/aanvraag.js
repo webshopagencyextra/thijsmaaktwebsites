@@ -1,14 +1,10 @@
-// Aanvraag van /gratisconcept: mailt de antwoorden via Resend naar Thijs en stuurt de aanvrager een bevestiging.
-// De sleutel staat in Vercel als RESEND_API_KEY en nooit in deze code.
-const NAAR = 'thijs@webpakket.io', VAN = 'Thijs maakt websites <website@thijsmaaktwebsites.nl>';
-/* zelfde antwoorden als VRAGEN in assets/gratisconcept.js. Iets anders komt er niet door */
-const HERKEN = ['Te weinig aanvragen via mijn site', 'Mijn site is verouderd', 'Ik word slecht gevonden', 'Mijn site past niet meer bij mijn bedrijf', 'Ik heb nog geen website', 'Aanpassen is gedoe'];
-const DOEL = ['Meer aanvragen', 'Meer verkopen', 'Betere klanten', 'Professioneler overkomen', 'Nieuw personeel', 'Minder losse vragen'];
-const FASE = ['Ik oriënteer me nog', 'Ik vergelijk bureaus', 'Ik wil binnen 3 maanden online', 'Ik wil zo snel mogelijk starten'];
+// Aanvraag van /gratisconcept: mailt de antwoorden naar Thijs en stuurt de aanvrager na 60 seconden een reactie.
+// De sleutel staat in Vercel als RESEND_API_KEY en nooit in deze code. Opmaak: _mail.js, persoonlijke link: _portaal.js
+const { NAAR, opmaak, stuur, voornaam } = require('./_mail.js'), { HERKEN, DOEL, FASE, maakLink } = require('./_portaal.js');
+const WACHT = 60;   // seconden tot de reactie
 const BUDGET = /^(Ik wil eerst advies|€ [\d.]{2,6}\+? (in één keer|per maand))$/;
-/* tussen deze uren kijkt er iemand direct mee en beloven we reactie binnen een paar minuten. Daarbuiten zeggen we eerlijk wanneer wel */
-const VAN_UUR = 9, TOT_UUR = 21;
-const meekijken = () => { const u = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Amsterdam', hour: '2-digit', hourCycle: 'h23' }).format(new Date())); return { open: u >= VAN_UUR && u < TOT_UUR, straks: `${u < VAN_UUR ? 'vanochtend' : 'morgenochtend'} vanaf ${VAN_UUR} uur` }; };
+/* Iedereen wordt goedgekeurd, behalve wie zich er heel kort van afmaakt: bij beide vinkvragen maar een antwoord en ook geen budget gekozen. Dan eerst een gesprek */
+const goedgekeurd = a => !(a.herken.length < 2 && a.doel.length < 2 && !a.budget.startsWith('€'));
 const keer = new Map();   // een rem per bezoeker tegen misbruik
 const schoon = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const kies = (x, lijst) => lijst.filter(l => Array.isArray(x) && x.includes(l));
@@ -22,7 +18,7 @@ module.exports = async (req, res) => {
   if (gast !== req.headers.host) return res.status(403).json({ ok: false });
 
   let b = {}; try { b = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) || {}; } catch (e) { return res.status(400).json({ ok: false }); }
-  if (b.val) return res.status(200).json({ ok: true, bevestigd: true, ...meekijken() });   // een robot vulde het verborgen veld in
+  if (b.val) return res.status(200).json({ ok: true, bevestigd: true, akkoord: true, wacht: WACHT });   // een robot vulde het verborgen veld in
   const naam = schoon(b.naam, 60), bedrijf = schoon(b.bedrijf, 80), email = schoon(b.email, 120), website = schoon(b.website, 160);
   const telefoon = schoon(b.telefoon, 24).replace(/[^\d+() .-]/g, ''), cijfers = telefoon.replace(/\D/g, '').length;
   const herken = kies(b.herken, HERKEN), doel = kies(b.doel, DOEL), fase = FASE.includes(b.fase) ? b.fase : '', budget = BUDGET.test(b.budget) ? b.budget : '';
@@ -33,41 +29,23 @@ module.exports = async (req, res) => {
   if (keer.size > 2000) keer.clear(); keer.set(ip, [...eerder, nu]);
 
   if (!sleutel) { console.error('RESEND_API_KEY ontbreekt'); return res.status(503).json({ ok: false }); }
-  const mail = async bericht => {
-    try {
-      const r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(8000), headers: { Authorization: `Bearer ${sleutel}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: VAN, ...bericht }) });
-      if (!r.ok) { const f = await r.json().catch(() => ({})); console.error('Resend', r.status, f.name || ''); }
-      return r.ok;
-    } catch (e) { console.error('Resend onbereikbaar', e.name); return false; }
-  };
-  const { open, straks } = meekijken();
-  const rij = l => l.length ? l.map(x => `- ${x}`).join('\n') : '- Niet ingevuld';
-  if (!await mail({ to: [NAAR], reply_to: email, subject: `Gratis concept: ${bedrijf}`, text:
-`Nieuwe aanvraag voor een gratis websiteconcept.
-Beloofd aan ${naam}: reactie ${open ? 'binnen een paar minuten' : straks}.
+  const a = { naam, bedrijf, email, telefoon, website, herken, doel, fase, budget }, akkoord = goedgekeurd(a), voor = voornaam(naam), leeg = x => x && x.length ? x : 'Niet ingevuld';
+  const link = akkoord ? maakLink(a) : '', bel = telefoon.replace(/[^\d+]/g, '');
+  if (!await stuur({ to: [NAAR], reply_to: email, subject: `Gratis concept: ${bedrijf}`, ...opmaak({
+    kop: ['Nieuwe aanvraag van', bedrijf], preview: `${naam}, ${budget || 'geen budget'}`, groet: false,
+    voor: [akkoord ? `Automatisch goedgekeurd. ${naam} krijgt over een minuut de link naar het portaal.` : `Niet direct goedgekeurd, want de antwoorden zijn heel kort. ${naam} krijgt over een minuut een mail om eerst met jou te praten.`],
+    rijen: [['Naam', naam], ['Telefoon', telefoon], ['E-mail', email], ['Website', leeg(website)], ['Budget', leeg(budget)], ['Hoe ver', leeg(fase)], ['Herkent', leeg(herken)], ['Moet opleveren', leeg(doel)]],
+    knoppen: [{ tekst: `Bel ${voor || 'nu'}`, url: `tel:${bel}` }, ...(link ? [{ tekst: 'Bekijk het portaal', url: link }] : [])], klein: `Antwoord op deze mail gaat direct naar ${naam}.` }) })) return res.status(502).json({ ok: false });
 
-Naam: ${naam}
-Bedrijf: ${bedrijf}
-Telefoon: ${telefoon}
-E-mail: ${email}
-Website: ${website || 'Niet ingevuld'}
-
-Budget: ${budget || 'Niet ingevuld'}
-Hoe ver: ${fase || 'Niet ingevuld'}
-
-Herkent:
-${rij(herken)}
-
-Nieuwe site moet opleveren:
-${rij(doel)}
-
-Antwoord op deze mail gaat direct naar ${naam}.
-Verstuurd via thijsmaaktwebsites.nl/gratisconcept` })) return res.status(502).json({ ok: false });
-
-  /* de bevestiging bevat geen vrije tekst, alleen een voornaam van letters: zo kan niemand er reclame mee rondsturen */
-  const voor = (/^[\p{L}'-]{2,20}(?= |$)/u.exec(naam) || [''])[0], hoi = voor ? `Hoi ${voor},` : 'Hoi,';
-  const delen = ['Je aanvraag voor een gratis websiteconcept is binnen. Leuk!', `${open ? 'We kijken er nu direct naar. Binnen een paar minuten krijg je een reactie in je mail.' : `We kijken er ${straks} als eerste naar en mailen je dan een reactie.`} Daarna maken we drie concepten voor je. Jij kiest, en je zit nergens aan vast.`, 'Wil je nog iets kwijt? Antwoord gewoon op deze mail, of app me op 06 59 14 39 31.'];
-  const bevestigd = await mail({ to: [email], reply_to: NAAR, subject: 'Je aanvraag is binnen', text: `${hoi}\n\n${delen.join('\n\n')}\n\nGroet,\nThijs\nthijsmaaktwebsites.nl`,
-    html: `<div style="max-width:520px;margin:0 auto;padding:32px 20px;font:16px/1.6 Inter,Helvetica,Arial,sans-serif;color:#0b0b0c"><p style="margin:0 0 18px">${hoi}</p>${delen.map(d => `<p style="margin:0 0 18px">${d}</p>`).join('')}<p style="margin:0">Groet,<br><b>Thijs</b><br><a href="https://thijsmaaktwebsites.nl" style="color:#0b0b0c">thijsmaaktwebsites.nl</a></p></div>` });
-  return res.status(200).json({ ok: true, bevestigd, open, straks });
+  /* de reactie aan de aanvrager bevat geen vrije tekst, alleen de voornaam */
+  const hoi = voor ? `Hoi ${voor},` : 'Hoi,', vraag = 'Vragen? Antwoord gewoon op deze mail, of app me op 06\u00a059\u00a014\u00a039\u00a031.';
+  const reactie = akkoord ? { subject: 'Gefeliciteerd, je bent goedgekeurd', ...opmaak({ foto: true, kop: ['Gefeliciteerd,', 'je bent goedgekeurd.'], preview: 'Maak je aanvraag af in je persoonlijke portaal.',
+    voor: [hoi, 'We hebben je aanvraag ontvangen en je komt in aanmerking voor een gratis websiteconcept.', 'In je persoonlijke portaal maak je je aanvraag af. Vul je gegevens aan en beantwoord een paar vragen, dan gaan wij voor je aan de slag.'],
+    knoppen: [{ tekst: 'Open mijn portaal', url: link }], na: ['Hoe beter je de vragen beantwoordt, hoe beter je concept bij je bedrijf past.', vraag], klein: 'Deze link is persoonlijk. Stuur deze mail dus niet door.' }) }
+    : { subject: 'Je aanvraag is binnen, zullen we even praten?', ...opmaak({ foto: true, kop: ['Je aanvraag is binnen.', 'Zullen we even praten?'], preview: 'Ik wil je bedrijf eerst wat beter leren kennen.',
+    voor: [hoi, 'Leuk dat je een gratis websiteconcept wilt. Ik weet alleen nog te weinig over je bedrijf om er een goed concept voor te maken.', 'Daarom spreek ik je graag eerst even. Een kort gesprek is genoeg, daarna weten we allebei of het past.'],
+    knoppen: [{ tekst: 'App Thijs', url: 'https://wa.me/31659143931?text=Hoi%20Thijs%2C%20ik%20heb%20een%20gratis%20websiteconcept%20aangevraagd.' }, { tekst: 'Bel Thijs', url: 'tel:+31629156442' }], na: ['Liever mailen? Antwoord dan gewoon op deze mail, met wanneer ik je kan bellen.'] }) };
+  const bevestigd = await stuur({ to: [email], reply_to: NAAR, scheduled_at: new Date(Date.now() + WACHT * 1000).toISOString(), ...reactie });
+  if (!bevestigd) await stuur({ to: [NAAR], reply_to: email, subject: `Let op: ${bedrijf} kreeg geen mail`, ...opmaak({ kop: ['Neem zelf contact op met', naam], groet: false, voor: [`De automatische mail naar ${email} kon niet weg.`, ...(link ? ['De tweede knop opent het portaal. Die link kun je zelf doorsturen.'] : [])], knoppen: [{ tekst: `Bel ${voor || 'nu'}`, url: `tel:${bel}` }, ...(link ? [{ tekst: 'Bekijk het portaal', url: link }] : [])] }) });
+  return res.status(200).json({ ok: true, bevestigd, akkoord, wacht: WACHT, open: true });   // open is voor wie de pagina van voor deze versie nog open heeft
 };

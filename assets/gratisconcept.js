@@ -39,7 +39,8 @@
     ['AI', 'Een chatbot of hulpje dat werk overneemt.', 'ai', 'M12 4l1.800 6.200L20 12l-6.200 1.800L12 20l-1.800-6.200L4 12l6.200-1.800z']];
   const CONTACT = [['Appen', '06 59 14 39 31', 'https://wa.me/31659143931?text=Hoi%20Thijs%2C%20'], ['Bellen', '06 29 15 64 42', 'tel:+31629156442'], ['Mailen', 'thijs@webpakket.io', 'mailto:thijs@webpakket.io']];
   const extern = 'target="_blank" rel="noopener"';
-  const PLAN = [['Nu', 'We kijken direct naar je aanvraag.'], ['Binnen een paar minuten', 'Je krijgt een reactie in je mail.'], ['Daarna', 'We maken drie concepten voor je.'], ['Tot slot', 'Jij kiest. Je zit nergens aan vast.']];
+  const PLAN = [['Over een minuut', 'Je krijgt een mail met je portaal.'], ['Daarna', 'Je beantwoordt daar een paar vragen.'], ['Dan', 'We maken drie concepten voor je.'], ['Tot slot', 'Jij kiest. Je zit nergens aan vast.']];
+  const PRAAT = ['Je krijgt een mail van Thijs.', 'We spreken elkaar even.', 'Past het? Dan maken we je concepten.'];   // eerst een gesprek, zie goedgekeurd() in api/aanvraag.js
   const MAILS = [[/@(gmail|googlemail)\./, 'https://mail.google.com/'], [/@(outlook|hotmail|live|msn)\./, 'https://outlook.live.com/mail/'], [/@(icloud|me|mac)\.com$/, 'https://www.icloud.com/mail'], [/@yahoo\./, 'https://mail.yahoo.com/'], [/@ziggo\.nl$/, 'https://webmail.ziggo.nl/'], [/@(kpnmail|planet|hetnet|kpnplanet)\.nl$/, 'https://webmail.kpnmail.nl/']];
   const AANTAL = VRAGEN.length, GEGEVENS = AANTAL + 1, KLAAR = AANTAL + 2;
   /* de tekening: een website die per antwoord een laag verder is */
@@ -141,21 +142,22 @@
   invoer.forEach(i => { i.addEventListener('blur', () => { if (i.value) { keur(i); meld(); } }); i.addEventListener('input', () => { breed(i); if (i.getAttribute('aria-invalid') === 'true') { keur(i); meld(); } }); });
   /* naar api/aanvraag.js, die mailt Thijs en de aanvrager. Een los voorbeeld verstuurt niets */
   const verstuur = async () => {
-    if (los) return { ok: true, bevestigd: true, open: true };
+    if (los) return { ok: true, bevestigd: true, akkoord: true };
     const { herken, doel, fase, budget, naam, bedrijf, telefoon, email, website } = antwoord;
     try { const r = await fetch('/api/aanvraag', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout?.(20000), body: JSON.stringify({ herken, doel, fase, budget, naam, bedrijf, telefoon, email, website, val: $('.val').value }) }); return r.ok ? await r.json() : { ok: false }; } catch (e) { return { ok: false }; }
   };
-  /* de aanvraag komt als melding binnen op de foto. Alleen wat echt zo is: hij is verstuurd, en binnen de uren uit api/aanvraag.js kijkt er iemand mee */
+  /* de aanvraag komt als melding binnen op de foto en krijgt daar de uitslag van api/aanvraag.js. De mail volgt na een minuut */
   let klokken = [];
-  const binnen = ({ bevestigd, open, straks }) => {
-    const m = $('.melding'), stand = (soort, tekst) => { m.dataset.stand = soort; $('.melding p span').textContent = tekst; }, [nu, later] = $$('.plan li');
+  const binnen = ({ bevestigd, akkoord }) => {
+    const m = $('.melding'), stand = (soort, tekst) => { m.dataset.stand = soort; $('.melding p span').textContent = tekst; }, stappen = $$('.plan li');
     $('.wie').textContent = antwoord.bedrijf; $('.openmail').hidden = !bevestigd;
-    $('.belofte').textContent = open ? 'We kijken er direct naar. Binnen een paar minuten heb je reactie in je mail.' : `We kijken er ${straks} als eerste naar. Je reactie komt in je mail.`;
-    nu.lastChild.textContent = open ? 'We kijken direct naar je aanvraag.' : 'Je aanvraag staat bij ons klaar.'; later.firstChild.textContent = open ? 'Binnen een paar minuten' : straks[0].toUpperCase() + straks.slice(1);
-    const eind = () => open ? stand('kijkt', 'We bekijken hem nu') : stand('klaar', 'Aan de beurt vanaf 9 uur');
+    $('.belofte').textContent = !bevestigd ? 'We nemen zo snel mogelijk contact met je op.' : akkoord ? 'Over ongeveer een minuut krijg je een mail met de link naar je persoonlijke portaal.' : 'Over ongeveer een minuut krijg je een mail van Thijs.';
+    stappen.forEach((li, i) => { li.lastChild.textContent = !akkoord && PRAAT[i] || PLAN[i][1]; });
+    stappen[0].firstChild.textContent = bevestigd ? PLAN[0][0] : 'Zo snel mogelijk'; if (!bevestigd) stappen[0].lastChild.textContent = 'We nemen contact met je op.';
+    const eind = () => stand('klaar', akkoord ? 'Goedgekeurd' : 'Binnen bij Thijs');
     klokken.forEach(clearTimeout); m.classList.remove('er');
     if (rustig.matches) { m.classList.add('er'); return eind(); }
-    stand('komt', 'Komt binnen'); klokken = [[900, () => m.classList.add('er')], [2700, () => stand('klaar', 'Binnen bij ons')], [4500, eind]].map(([t, f]) => setTimeout(f, t));
+    stand('komt', 'Komt binnen'); klokken = [[900, () => m.classList.add('er')], [2700, () => stand('kijkt', 'We beoordelen je aanvraag')], [5200, eind]].map(([t, f]) => setTimeout(f, t));
   };
   let verzendt = false;
   form.addEventListener('submit', async e => {
