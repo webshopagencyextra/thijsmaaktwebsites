@@ -37,7 +37,7 @@
   const vraag = (v, i) => `<section data-stap="${i + 1}"><h2 tabindex="-1">${v.vraag}</h2>${
     v.meer ? `<p class="uitleg">Je kunt er meer kiezen</p><div class="keus meer" role="group" aria-label="Antwoorden">${v.meer.map(([t, d]) => `<label><i class="ic">${svg(d)}${svg(VINK)}</i><span>${t}</span><input type="checkbox" name="${v.id}" value="${t}"></label>`).join('')}</div><button type="button" class="door volgende" disabled>Volgende${svg(PIJL)}</button>`
     : v.een ? `<div class="keus een">${v.een.map(([t]) => `<button type="button" data-een="${v.id}" value="${t}" aria-pressed="false">${t}</button>`).join('')}</div>`
-    : `<div class="wissel">${Object.keys(v.schuif).map((s, n) => `<button type="button" data-soort="${s}" aria-pressed="${!n}">${s}</button>`).join('')}</div><p class="bedrag" aria-hidden="true"></p><div class="schuif"><input type="range" aria-label="Budget"><div aria-hidden="true"><span></span><span></span></div></div><button type="button" class="door budgetdoor">Volgende${svg(PIJL)}</button><button type="button" class="stil advies">${ADVIES}</button>`
+    : `<p class="uitleg">Kies één van de twee</p><div class="wissel" role="radiogroup" aria-label="Hoe wil je betalen?">${Object.keys(v.schuif).map((s, n) => `<button type="button" role="radio" data-soort="${s}" aria-checked="${!n}"><i></i>${s}</button>`).join('<span>of</span>')}</div><p class="bedrag" aria-hidden="true"></p><div class="schuif"><input type="range" aria-label="Budget"><div aria-hidden="true"><span></span><span></span></div></div><button type="button" class="door budgetdoor">Volgende${svg(PIJL)}</button><button type="button" class="stil advies">${ADVIES}</button>`
   }</section>`;
   const veld = (id, plek, soort, vul, label, extra = '') => `<input id="gc-${id}" name="${id}" type="${soort}" autocomplete="${vul}" placeholder="${plek}" aria-label="${label}" aria-describedby="gc-fout" ${extra}>`;
 
@@ -91,8 +91,8 @@
 
   /* ---- antwoorden ---- */
   const budget = VRAGEN.find(v => v.schuif), schuif = $('.schuif input'), euro = n => '€ ' + n.toLocaleString('nl-NL');
-  const toonBedrag = () => { const b = budget.schuif[antwoord.budgetsoort], n = +schuif.value, t = euro(n) + (n >= b.tot ? '+' : ''); antwoord.bedragen[antwoord.budgetsoort] = n; $('.bedrag').textContent = t; schuif.style.setProperty('--v', `calc(15px + (100% - 30px)*${(n - b.van) / (b.tot - b.van)})`); schuif.setAttribute('aria-valuetext', `${t} ${b.kort}`); return `${t} ${b.kort}`; };
-  const zetSoort = s => { const b = budget.schuif[s]; antwoord.budgetsoort = s; $$('[data-soort]').forEach(k => k.setAttribute('aria-pressed', k.dataset.soort === s)); schuif.min = b.van; schuif.max = b.tot; schuif.step = b.stap; schuif.value = antwoord.bedragen[s] ?? b.begin; const [l, r] = $$('.schuif div span'); l.textContent = euro(b.van); r.textContent = euro(b.tot) + '+'; toonBedrag(); };
+  const toonBedrag = () => { const b = budget.schuif[antwoord.budgetsoort], n = +schuif.value, t = euro(n) + (n >= b.tot ? '+' : ''); antwoord.bedragen[antwoord.budgetsoort] = n; const klein = document.createElement('small'); klein.textContent = b.kort; $('.bedrag').replaceChildren(t, klein); schuif.style.setProperty('--v', `calc(15px + (100% - 30px)*${(n - b.van) / (b.tot - b.van)})`); schuif.setAttribute('aria-valuetext', `${t} ${b.kort}`); return `${t} ${b.kort}`; };
+  const zetSoort = s => { const b = budget.schuif[s]; antwoord.budgetsoort = s; $$('[data-soort]').forEach(k => k.setAttribute('aria-checked', k.dataset.soort === s)); schuif.min = b.van; schuif.max = b.tot; schuif.step = b.stap; schuif.value = antwoord.bedragen[s] ?? b.begin; const [l, r] = $$('.schuif div span'); l.textContent = euro(b.van); r.textContent = euro(b.tot) + '+'; toonBedrag(); };
   schuif.addEventListener('input', toonBedrag); zetSoort(antwoord.budgetsoort);
   gc.addEventListener('click', e => {
     const k = e.target.closest('button'); if (!k) return;
