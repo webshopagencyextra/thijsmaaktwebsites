@@ -64,7 +64,7 @@
   const licht = k => { const [r, g, b] = [1, 3, 5].map(i => parseInt(k.slice(i, i + 2), 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b > .18 ? '#0b0b0c' : '#fff'; };
 
   /* ---- schermen ---- */
-  const hulp = open => { $('.hulp').classList.toggle('open', open); $('.hulpkaart').inert = !open; $('.hulpknop').setAttribute('aria-expanded', open); $('.hulpknop').setAttribute('aria-label', open ? 'Sluiten' : 'Kom je er niet uit?'); $('.hulpknop span').textContent = open ? 'Sluiten' : 'Kom je er niet uit?'; };
+  const hulp = open => { $('.hulp').classList.toggle('open', open); if (open) $('.hulp').classList.remove('uit'); $('.hulpkaart').inert = !open; $('.hulpknop').setAttribute('aria-expanded', open); $('.hulpknop').setAttribute('aria-label', open ? 'Sluiten' : 'Kom je er niet uit?'); $('.hulpknop span').textContent = open ? 'Sluiten' : 'Kom je er niet uit?'; };
   const menu = open => { html.classList.toggle('menuopen', open); $('.menu').inert = !open; ['main', '.hulp', '.terug'].forEach(q => $(q).inert = open); $('.menuk').setAttribute('aria-expanded', open); $('.menuk span').textContent = open ? 'Sluiten' : 'Menu'; if (open) hulp(false); };
   const zetKader = (vraagt, enkel, gelukt) => { html.classList.toggle('vraagt', vraagt); html.classList.toggle('gelukt', !!gelukt); html.classList.toggle('enkel', !!enkel); $('.terug').hidden = !vraagt; hulp(false); menu(false); $('.tel').textContent = vraagt ? `${stap + 1} van ${VRAGEN.length}` : ''; $('.baan').style.setProperty('--deel', vraagt ? (stap + 1) / VRAGEN.length : 0); };
   const vul = (h, richting = 1) => { links.className = 'links'; links.innerHTML = h; links.offsetWidth; links.classList.add(richting < 0 ? 'achteruit' : 'vooruit'); scrollTo(0, 0); links.querySelector('h1,h2')?.focus({ preventScroll: true }); };
@@ -213,6 +213,7 @@
     if (!uit.ok) return uit.status === 400 || uit.status === 404 ? stuk('Deze link <b>werkt niet</b>.', 'Misschien is hij niet helemaal meegekomen. Open hem opnieuw vanuit je mail, of app ons even.') : stuk('Even geen <b>verbinding</b>.', 'We konden je gegevens niet ophalen. Controleer je internet en probeer het nog eens.', true);
     wie = uit; haal(); A.telefoon ||= wie.telefoon || ''; plek('replace', verstuurd ? -2 : -1); toon(verstuurd ? -2 : -1);
   };
+  setTimeout(() => $('.hulp').classList.remove('uit'), 5000);   // de hulpknop klapt na even vanzelf in
   window.portaalStand = () => ({ A, beelden, stap });
   start();
 })();

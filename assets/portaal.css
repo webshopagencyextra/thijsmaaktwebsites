@@ -97,7 +97,9 @@ textarea{height:clamp(112px,20vh,168px);resize:none}
 .overleg{display:block;width:100%;height:auto;border-radius:24px;box-shadow:0 40px 70px -36px rgba(0,0,0,.5)}
 /* hulp rechtsonder */
 .hulp{position:fixed;z-index:6;right:max(24px,env(safe-area-inset-right));bottom:max(22px,env(safe-area-inset-bottom));display:grid;justify-items:end;gap:10px}
-.hulpknop{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 20px 0 16px;border:0;border-radius:99px;background:#0b0b0c;color:#fff;font-size:15.5px;font-weight:500;box-shadow:0 14px 28px -12px rgba(0,0,0,.5)}.hulpknop svg{width:25px;height:25px}.hulpknop .sluit,.open .hulpknop .praat{display:none}.open .hulpknop .sluit{display:block}.hulp:not(.open){pointer-events:none}.hulpknop{pointer-events:auto}
+.hulpknop{display:flex;align-items:center;height:46px;padding:0 12px;border:0;border-radius:99px;background:#0b0b0c;color:#fff;font-size:14.5px;font-weight:500;white-space:nowrap;box-shadow:0 12px 24px -12px rgba(0,0,0,.5);transition:background .2s}
+/* ingeklapt is het een rondje. Bij de start, bij aanwijzen en als de kaart open is, klapt de tekst uit */
+.hulpknop span{max-width:0;padding-left:0;overflow:hidden;opacity:0;transition:max-width .5s var(--uit),padding .5s var(--uit),opacity .25s}:is(.uit,.open) .hulpknop span,.hulpknop:focus-visible span{max-width:170px;padding:0 6px 0 9px;opacity:1}@media(hover:hover){.hulpknop:hover span{max-width:170px;padding:0 6px 0 9px;opacity:1}}.hulpknop svg{flex:none;width:22px;height:22px}.hulpknop .sluit,.open .hulpknop .praat{display:none}.open .hulpknop .sluit{display:block}.hulp:not(.open){pointer-events:none}.hulpknop{pointer-events:auto}
 .open .hulpkaart{visibility:visible;opacity:1;transform:none;transition-delay:0s}
 .hulpkaart{visibility:hidden;opacity:0;transform:translateY(14px) scale(.96);transform-origin:100% 100%;transition:opacity .22s,transform .35s var(--uit),visibility 0s .25s;width:min(330px,100vw - 36px);padding:22px;border-radius:22px;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
 .hulpkaart b{font:600 22px/1.15 Koppen,Inter,sans-serif;letter-spacing:-.03em}.hulpkaart p{margin:6px 0 12px;color:var(--zacht);font-size:15px}
@@ -105,7 +107,7 @@ textarea{height:clamp(112px,20vh,168px);resize:none}
 @media(hover:hover){.hulpknop:hover{background:#2a2b2e}.hulpkaart a:hover{text-decoration:underline;text-underline-offset:.25em}}
 
 /* laatste scherm: wat er nu gebeurt. Scrollblok, op de computer klapt steeds een stap open */
-.gelukt main{display:block;width:min(1240px,100% - 72px);min-height:0;padding-top:calc(var(--top) + clamp(14px,4vh,48px))}.gelukt .overleg,.gelukt .hulp:not(.open) .hulpknop span{display:none}.gelukt .hulp:not(.open) .hulpknop{justify-content:center;width:58px;height:58px;padding:0}.gelukt .links>*{max-width:none}
+.gelukt main{display:block;width:min(1240px,100% - 72px);min-height:0;padding-top:calc(var(--top) + clamp(14px,4vh,48px))}.gelukt .overleg{display:none}.gelukt .links>*{max-width:none}
 .loop{margin-top:clamp(20px,3.5vh,36px)}.stappen{display:flex;flex-direction:column;gap:12px;width:100%;margin:0;padding:0;list-style:none}
 .stappen li{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4.5vw,64px);padding:22px;border-radius:24px;background:#fff;box-shadow:0 18px 34px -22px rgba(0,0,0,.28);overflow:hidden;opacity:0;transform:translateY(32px);transition:opacity .7s ease-out,transform .7s ease-out}
 .stappen li.in{opacity:1;transform:none}.stappen li:nth-child(2){transition-delay:.12s}.stappen li:nth-child(3){transition-delay:.24s}
@@ -144,8 +146,8 @@ textarea{height:clamp(112px,20vh,168px);resize:none}
   .links{width:100%}.links>*{max-width:none}
   .vraagt main{justify-content:center;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
   main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-  .hulp{right:18px;bottom:calc(14px + env(safe-area-inset-bottom))}.hulpknop{justify-content:center;width:58px;height:58px;padding:0}.hulpknop span{display:none}
-  .links>.voet{animation:none}.voet .door{position:fixed;z-index:4;left:18px;right:86px;bottom:calc(14px + env(safe-area-inset-bottom))}.voet:not(:has(.stil)){margin:0}body::after{content:'';position:fixed;z-index:3;inset:auto 0 0;height:calc(100px + env(safe-area-inset-bottom));background:linear-gradient(rgba(205,205,205,0),#cdcdcd 42%);pointer-events:none;transition:opacity .4s}.menuopen body::after{opacity:0}
+  .hulp{right:18px;bottom:calc(19px + env(safe-area-inset-bottom))}.hulpknop{justify-content:center;width:48px;height:48px;padding:0}.hulpknop span{display:none}
+  .links>.voet{animation:none}.voet .door{position:fixed;z-index:4;left:18px;right:76px;bottom:calc(14px + env(safe-area-inset-bottom))}.voet:not(:has(.stil)){margin:0}body::after{content:'';position:fixed;z-index:3;inset:auto 0 0;height:calc(100px + env(safe-area-inset-bottom));background:linear-gradient(rgba(205,205,205,0),#cdcdcd 42%);pointer-events:none;transition:opacity .4s}.menuopen body::after{opacity:0}
   .voet{flex-wrap:wrap}.voet .door{flex:1 1 100%}.voet .stil{margin:0 auto}
 }
 @media(max-width:767px){.stappen li{grid-template-columns:1fr;gap:20px;padding:20px 16px 16px;border-radius:22px}.stappen .weg{padding-left:0!important}.stappen p,.stappen dl{max-width:none}.stappen h2{font-size:27px}.stappen .kop{gap:12px}}
