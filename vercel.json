@@ -8,6 +8,12 @@
   "regions": [
     "fra1"
   ],
+  "rewrites": [
+    {
+      "source": "/gratisconcept",
+      "destination": "/bio"
+    }
+  ],
   "redirects": [
     {
       "source": "/over-mij",

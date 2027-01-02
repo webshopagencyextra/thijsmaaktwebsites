@@ -105,6 +105,8 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link rel="stylesheet" href="/assets/gratisconcept.css">
+<script>if (/^\/gratisconcept\/?$/.test(location.pathname)) document.documentElement.classList.add('gc')</script>
 </head>
 <body>
 <div class="ruimte" aria-hidden="true"><canvas id="ruimte"></canvas></div>
@@ -114,7 +116,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 
   <ul class="knoppen">
     <li style="--i:0">
-      <a class="rij hoofd" href="https://www.webpakket.nl/gratis-websiteconcept?lp=%2F" target="_blank" rel="noopener">
+      <a class="rij hoofd" href="/gratisconcept">
         <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15"/><path d="M3 9h18M6 6.800h.01M8.600 6.800h.01"/></svg></span>
         <span><b>Gratis website concept aanvragen</b><span class="plek"><i></i><span>Kijk of je in aanmerking komt</span></span></span>
         <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
@@ -301,14 +303,16 @@ document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListen
     /* stil: sites vaag en grijs op de achtergrond. Tijdens het scrollen komen ze even naar voren */
     const wil = klem(Math.abs(basis + scrollY - s2) / h * 5, 0, 1); gloed += (wil - gloed) * (1 - Math.exp(-dt * (wil > gloed ? 5 : 1.6)));
     tekenSites(hoek, op, dH * rem, dO * rem, gloed);
-    tekenHoofd(draai - 0.35 * Math.sin(draai) + x2 * 0.2, Math.abs(dH) / Math.max(dt, 0.004));
+    if (!document.documentElement.classList.contains('gc')) tekenHoofd(draai - 0.35 * Math.sin(draai) + x2 * 0.2, Math.abs(dH) / Math.max(dt, 0.004));
     requestAnimationFrame(beeld);
   };
+  window.ring = px => { basis += px; };                                        // gratisconcept.js laat de websites per vraag een stukje doorschuiven
   addEventListener('resize', meet); meet();
   try { bouwSites(); } catch (e) {}
   bouwHoofd().catch(terugval);
   requestAnimationFrame(t => { vorig = t; beeld(t); });
 })();
 </script>
+<script src="/assets/gratisconcept.js"></script>
 </body>
 </html>
