@@ -66,7 +66,9 @@
   /* ---- schermen ---- */
   const hulp = open => { $('.hulp').classList.toggle('open', open); if (open) $('.hulp').classList.remove('uit'); $('.hulpkaart').inert = !open; $('.hulpknop').setAttribute('aria-expanded', open); $('.hulpknop').setAttribute('aria-label', open ? 'Sluiten' : 'Kom je er niet uit?'); $('.hulpknop span').textContent = open ? 'Sluiten' : 'Kom je er niet uit?'; };
   const menu = open => { html.classList.toggle('menuopen', open); $('.menu').inert = !open; ['main', '.hulp', '.terug'].forEach(q => $(q).inert = open); $('.menuk').setAttribute('aria-expanded', open); $('.menuk span').textContent = open ? 'Sluiten' : 'Menu'; if (open) hulp(false); };
-  const zetKader = (vraagt, enkel, gelukt) => { html.classList.toggle('vraagt', vraagt); html.classList.toggle('gelukt', !!gelukt); html.classList.toggle('enkel', !!enkel); $('.terug').hidden = !vraagt; hulp(false); menu(false); $('.tel').innerHTML = ''; if (vraagt) { const nog = Math.round(95 - stap * 100 / VRAGEN.length); $('.baan').style.setProperty('--deel', (100 - nog) / 100); $('.tel').innerHTML = `Nog <b>${nog}%</b> tot je gratis <span class="lang">website</span>concept`; } };
+  /* waar het pijltje heen gaat: een vraag terug, vanaf het overzicht naar de laatste vraag die je zag, vanaf het eind naar het overzicht */
+  const vorige = () => stap === -2 ? -1 : stap >= 0 ? stap - 1 : VRAGEN.reduce((u, v, i) => A.gezien.includes(v.id) ? i : u, null);
+  const zetKader = (vraagt, enkel, gelukt) => { html.classList.toggle('vraagt', vraagt); html.classList.toggle('gelukt', !!gelukt); html.classList.toggle('enkel', !!enkel); $('.terug').hidden = vorige() === null; hulp(false); menu(false); $('.tel').innerHTML = ''; if (vraagt) { const nog = Math.round(95 - stap * 100 / VRAGEN.length); $('.baan').style.setProperty('--deel', (100 - nog) / 100); $('.tel').innerHTML = `Nog <b>${nog}%</b> tot je gratis <span class="lang">website</span>concept`; } };
   const vul = (h, richting = 1) => { links.className = 'links'; links.innerHTML = h; links.offsetWidth; links.classList.add(richting < 0 ? 'achteruit' : 'vooruit'); scrollTo(0, 0); links.querySelector('h1,h2')?.focus({ preventScroll: true }); };
   const voornaam = () => (wie.naam || '').trim().split(/\s+/)[0];
 
@@ -103,18 +105,15 @@
   const doorTekst = v => !v.moet && !heeft(v) ? 'Overslaan' : stap === VRAGEN.length - 1 ? 'Naar het overzicht' : 'Volgende';
   const ververs = () => { const v = VRAGEN[stap], d = $('.voet .door'); if (!v) return; d.disabled = !mag(v); d.firstChild.data = doorTekst(v); bewaar(); };
 
-  /* ---- de drie stappen op het laatste scherm, getekend ---- */
-  const site = (x, y, extra = '') => `<g transform="translate(${x} ${y})"><rect class="wit" width="74" height="96" rx="8"/><path class="balkje" d="M0 14h74"/><rect class="vlak" x="8" y="22" width="58" height="26" rx="4"/><path class="tekst" d="M8 58h44M8 66h30"/><rect class="oranje" x="8" y="76" width="26" height="11" rx="4"/>${extra}</g>`;
-  const TEKENING = [
-    `<g class="golf"><path d="M76 52a34 34 0 0 0 0 46"/><path d="M62 40a52 52 0 0 0 0 70"/><path d="M164 52a34 34 0 0 1 0 46"/><path d="M178 40a52 52 0 0 1 0 70"/></g><rect class="zwart" x="88" y="12" width="64" height="126" rx="14"/><circle class="grijs" cx="120" cy="52" r="14"/><path class="licht" d="M106 78h28M112 87h16"/><circle class="groen" cx="120" cy="114" r="12"/><path class="haak" d="m114.500 114.500 4 4 7-8"/>`,
-    `<g class="waaier a">${site(20, 34)}</g><g class="waaier b">${site(146, 34)}</g><g class="waaier c">${site(83, 24)}</g>`,
-    `<g opacity=".5">${site(6, 34)}${site(160, 34)}</g>${site(83, 24, '<rect class="rand" x="-5" y="-5" width="84" height="106" rx="12"/><circle class="groen" cx="74" cy="0" r="14"/><path class="haak" d="m67.500 .500 4.500 4.500 8-9"/>')}<path class="muis" d="m138 106 7 25 6-9 11-2z"/>`].map((t, i) => `<svg class="tekening" viewBox="${i ? '0 0 240 150' : '40 0 160 150'}" aria-hidden="true">${t}</svg>`);
+  /* ---- laatste scherm: foto over het hele scherm, de drie stappen staan achter ons ---- */
   const klaar = r => {
-    stap = -2; zetKader(false, false, true); const dag = belDag(verstuurd), wanneer = dag === 'binnenkort' ? 'We bellen je' : `We bellen je <b>${dag}</b>`;
-    const stap3 = [[`${dag === 'binnenkort' ? 'We bellen je' : 'We bellen je ' + dag}`, `Waarschijnlijk, op <b>${veilig(A.telefoon)}</b>. Zo sluiten we de laatste dingen kort.`], ['Wij maken drie concepten', 'Na dat belletje gaan we voor je aan de slag.'], ['Jij kiest', 'Je bekijkt ze rustig en zit nergens aan vast.']];
-    vul(`<h1 tabindex="-1">Gelukt, ${veilig(voornaam())}. ${wanneer}.</h1><p class="uitleg">${VB ? 'Dit is een voorbeeld, er is niets verstuurd.' : 'Je antwoorden zijn binnen. We bellen eerst even, voordat we tijd in je concepten steken.'}</p>
-      <ol class="stappen">${stap3.map(([k, t], i) => `<li>${TEKENING[i]}<div><i>${i + 1}</i><h2>${k}</h2><p>${t}</p></div></li>`).join('')}</ol>
-      <div class="voet"><a class="door" href="${APP}" target="_blank" rel="noopener">App Thijs${PIJL}</a><button type="button" class="stil" data-doe="aanpassen">Antwoorden aanpassen</button></div>`, r);
+    stap = -2; zetKader(false, false, true); const dag = belDag(verstuurd);
+    const stappen = [[dag === 'binnenkort' ? 'We bellen je' : `We bellen je ${dag}`, `Waarschijnlijk<span>, op ${veilig(A.telefoon)}</span>`], ['Wij maken drie concepten', ''], ['Jij kiest', 'Je zit nergens aan vast']];
+    vul(`<div class="podium"><img class="achter" src="/assets/portaal-gelukt-achter.webp" alt=""><h1 tabindex="-1">Gelukt, <b>${veilig(voornaam())}</b>.</h1>
+      <svg class="boog" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 100C0 30 22 0 50 0S100 30 100 100"/></svg>
+      <ol class="stappen">${stappen.map(([k, t], i) => `<li><i>${i + 1}</i><h2>${k}</h2>${t ? `<p>${t}</p>` : ''}</li>`).join('')}</ol>
+      <img class="wij" src="/assets/portaal-gelukt-wij.webp" width="952" height="954" alt="Twee mannen van ons team geven elkaar lachend een hand"></div>
+      <div class="voet"><a class="door" href="${APP}" target="_blank" rel="noopener">App Thijs${PIJL}</a></div>`, r);
   };
   const stuk = (kop, tekst, opnieuw) => { zetKader(false, true); vul(`<h1 tabindex="-1">${kop}</h1><p class="uitleg">${tekst}</p><div class="voet">${opnieuw ? `<button type="button" class="door" data-doe="opnieuw">Probeer opnieuw${PIJL}</button>` : `<a class="door" href="${APP}" target="_blank" rel="noopener">App Thijs${PIJL}</a>`}</div><p class="klein">Of mail naar <a href="mailto:thijs@webpakket.io">thijs@webpakket.io</a>.</p>`); };
 
@@ -166,12 +165,11 @@
     if (k.matches('.menuk')) menu(!html.classList.contains('menuopen'));
     else if (d.menu) { menu(false); if (d.menu === 'contact') hulp(true); else if (wie.bedrijf && stap !== -1 && !verstuurd) ga(-1); }
     else if (k.matches('.hulpknop')) hulp(!$('.hulp').classList.contains('open'));
-    else if (k.matches('.terug')) { if (VB) { const n = stap - 1; toon(n, -1); } else if (stap > 0) { plek('replace', stap - 1); toon(stap - 1, -1); } else { plek('replace', -1); toon(-1, -1); } }
+    else if (k.matches('.terug')) { const n = vorige(); if (!VB) plek('replace', n); toon(n, -1); }
     else if (d.deel) { const q = VRAGEN.filter(v => v.deel === +d.deel); ga(VRAGEN.indexOf(q.find(v => !af(v)) || q[0])); }
     else if (d.doe === 'verder') ga(VRAGEN.findIndex(v => !af(v)));
     else if (d.doe === 'volgende') { const v = VRAGEN[stap]; if (!A.gezien.includes(v.id)) A.gezien.push(v.id); bewaar(); ga(stap + 1 < VRAGEN.length ? stap + 1 : -1); }
     else if (d.doe === 'verstuur') verstuur(k);
-    else if (d.doe === 'aanpassen') ga(-1);
     else if (d.doe === 'opnieuw') start();
     else if (d.doe === 'voorbeeld') { Object.assign(A, VB.antwoorden); A.gezien = VRAGEN.map(v => v.id); toon(-1); }
     else if (d.een) { if (d.een === 'branche' && A.branche !== k.value) A.diensten = []; A[d.een] = k.value; document.querySelectorAll('[data-een]').forEach(b => b.setAttribute('aria-pressed', b === k)); ververs(); clearTimeout(door); door = setTimeout(() => ga(stap + 1), 380); }   // even laten zien wat je koos
