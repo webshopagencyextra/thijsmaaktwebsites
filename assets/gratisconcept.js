@@ -29,6 +29,16 @@
   ];
   const ADVIES = 'Ik wil eerst advies';
   const CONCEPTEN = ['dreameezy', 'keper', 'awelia'];
+  const SITE = 'https://www.webpakket.nl/';
+  const DOEN = [   // wat we naast websites doen: naam, uitleg, pagina op webpakket.nl, lijntekening
+    ['Webshops', 'Verkopen via je eigen shop, ook als jij slaapt.', 'webdesign', 'M6 8h12l1 12H5z|M9 10V7a3 3 0 0 1 6 0v3'],
+    ['Google', 'Gevonden worden als iemand jouw vak zoekt.', 'seo', 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z|M16 16l4.500 4.500'],
+    ['Advertenties', 'Nieuwe klanten via Google, Instagram en Facebook.', 'marketing', 'M4 10v4h3l9 4V6l-9 4z|M19 10v4'],
+    ['Huisstijl', 'Een logo en stijl die bij je zaak passen.', 'branding', 'M4 20l1-4L16 5l3 3L8 19z|M14 7l3 3'],
+    ['Automatisering', 'Mails en opvolging die vanzelf lopen.', 'automatisering', 'M13 3 5 14h6l-1 7 8-11h-6z'],
+    ['AI', 'Een chatbot of hulpje dat werk overneemt.', 'ai', 'M12 4l1.800 6.200L20 12l-6.200 1.800L12 20l-1.800-6.200L4 12l6.200-1.800z']];
+  const CONTACT = [['Appen', '06 59 14 39 31', 'https://wa.me/31659143931?text=Hoi%20Thijs%2C%20'], ['Bellen', '06 29 15 64 42', 'tel:+31629156442'], ['Mailen', 'thijs@webpakket.io', 'mailto:thijs@webpakket.io']];
+  const extern = 'target="_blank" rel="noopener"';
   const PLAN = [['Nu', 'Je krijgt een bevestiging in je mail.'], ['Binnen 1 werkdag', 'We bekijken je aanvraag en nemen contact op.'], ['Daarna', 'Je krijgt drie concepten in je mail.'], ['Tot slot', 'Jij kiest. Je zit nergens aan vast.']];
   const MAILS = [[/@(gmail|googlemail)\./, 'https://mail.google.com/'], [/@(outlook|hotmail|live|msn)\./, 'https://outlook.live.com/mail/'], [/@(icloud|me|mac)\.com$/, 'https://www.icloud.com/mail'], [/@yahoo\./, 'https://mail.yahoo.com/'], [/@ziggo\.nl$/, 'https://webmail.ziggo.nl/'], [/@(kpnmail|planet|hetnet|kpnplanet)\.nl$/, 'https://webmail.kpnmail.nl/']];
   const AANTAL = VRAGEN.length, GEGEVENS = AANTAL + 1, KLAAR = AANTAL + 2;
@@ -48,10 +58,13 @@
   <div class="rol"><form novalidate>
     <div class="bouw"><svg viewBox="0 0 124 78" aria-hidden="true"><g class="stip">${LAGEN.map(l => l.split('|').map(p => `<path d="${p}"/>`).join('')).join('')}</g>${LAGEN.map(l => `<g class="vol">${l.split('|').map(p => `<path pathLength="1" d="${p}"/>`).join('')}</g>`).join('')}</svg><p class="bij"></p><div class="gekozen"></div></div>
     <section data-stap="0" class="start"><h2 tabindex="-1">Kom je in aanmerking voor een <b>gratis websiteconcept</b> voor jouw bedrijf?</h2><p class="uitleg">Vier korte vragen.</p><button type="button" class="door volgende">Ja, ik wil een gratis websiteconcept${svg(PIJL)}</button>${REVIEWS}
-      <div class="foto"><div class="vellen"><div>${CONCEPTEN.map(n => `<img class="vel" src="/assets/gc-schets-${n}.webp" width="900" height="600" alt="">`).join('')}</div></div><div class="laptop"><div><img src="/assets/gc-laptop.webp" width="1080" height="1037" alt="Iemand in een leren jas houdt een open laptop vast met daarop websiteconcepten"><div class="scherm" aria-hidden="true">${CONCEPTEN.map(n => `<img class="schets" src="/assets/gc-schets-${n}.webp" alt=""><img src="/assets/gc-concept-${n}.webp" alt="">`).join('')}</div></div></div></div></section>
+      <div class="foto"><div class="laptop"><div><img src="/assets/gc-laptop.webp" width="1080" height="1080" alt="Iemand in een leren jas houdt een open laptop vast met websiteconcepten op het scherm en twee handgetekende schetsen erachter"><div class="scherm" aria-hidden="true">${CONCEPTEN.map(n => `<img src="/assets/gc-concept-${n}.webp" alt="">`).join('')}</div></div></div></div></section>
     ${VRAGEN.map(vraag).join('')}
     <section data-stap="${GEGEVENS}"><h2 tabindex="-1">Laatste stukje. <b>Wie ben je?</b></h2><p class="zin"><span>Ik ben ${veld('naam', 'je naam', 'text', 'name', 'Je naam', 'required')}</span> <span>van ${veld('bedrijf', 'bedrijfsnaam', 'text', 'organization', 'Bedrijfsnaam', 'required')}</span><br><span>Bel me op ${veld('telefoon', 'telefoon', 'tel', 'tel', 'Telefoonnummer', 'required')}</span> <span>of mail naar ${veld('email', 'e-mail', 'email', 'email', 'E-mailadres', 'required')}</span><br><span>Mijn site is ${veld('website', 'website (optioneel)', 'text', 'url', 'Huidige website, optioneel', 'inputmode="url" autocapitalize="none" spellcheck="false"')}</span></p><p class="fout" id="gc-fout" role="alert"></p><button class="door">Verstuur mijn aanvraag${svg(PIJL)}</button><p class="klein">Lees in ons <a href="/privacybeleid" target="_blank" rel="noopener">privacybeleid</a> hoe we met je gegevens omgaan.</p></section>
-    <section data-stap="${KLAAR}" class="klaar"><span class="groen">${svg(VINK)}</span><h2 tabindex="-1"><b>Gelukt!</b> Je aanvraag is binnen.</h2><a class="door openmail" target="_blank" rel="noopener">Open mijn mail${svg(PIJL)}</a><div class="mailkeus" hidden><a href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">Outlook</a></div><div class="samen"><img src="/assets/gc-samen.webp" srcset="/assets/gc-samen-klein.webp 1000w, /assets/gc-samen.webp 1620w" sizes="(max-width:1060px) 100vw, 1020px" width="1620" height="1080" loading="lazy" alt="Drie mensen in gesprek aan tafel, met een laptop en een schetsboek"><ol class="plan">${PLAN.map(([w, t]) => `<li><b>${w}</b><small>${t}</small></li>`).join('')}</ol></div></section>
+    <section data-stap="${KLAAR}" class="klaar"><span class="groen">${svg(VINK)}</span><h2 tabindex="-1"><b>Gelukt!</b> Je aanvraag is binnen.</h2><a class="door openmail" target="_blank" rel="noopener">Open mijn mail${svg(PIJL)}</a><div class="mailkeus" hidden><a href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">Outlook</a></div><div class="samen"><img src="/assets/gc-samen.webp" srcset="/assets/gc-samen-klein.webp 1000w, /assets/gc-samen.webp 1620w" sizes="(max-width:1060px) 100vw, 1020px" width="1620" height="1080" loading="lazy" alt="Drie mensen in gesprek aan tafel, met een laptop en een schetsboek"><ol class="plan">${PLAN.map(([w, t]) => `<li><b>${w}</b><small>${t}</small></li>`).join('')}</ol></div>
+      <div class="kijk"><a href="${SITE}portfolio" ${extern}><b>Portfolio</b>${svg(PIJL)}</a><a href="${SITE}prijzen" ${extern}><b>Prijzen</b>${svg(PIJL)}</a></div>
+      <div class="doen"><h3>Wij doen meer dan <b>websites</b></h3><div>${DOEN.map(([n, u, l, d]) => `<a href="${SITE}${l}" ${extern}><i class="ic">${svg(d)}</i><b>${n}</b><small>${u}</small></a>`).join('')}</div></div>
+      <div class="bereik"><h3>Liever <b>meteen iemand spreken?</b></h3><div>${CONTACT.map(([n, w, l]) => `<a href="${l}"${l.startsWith('http') ? ' ' + extern : ''}><small>${n}</small><b>${w}</b></a>`).join('')}</div><p>Arnhemseweg 261, Apeldoorn. Alleen op afspraak.</p></div></section>
   </form></div></div>`);
 
   const gc = document.getElementById('gc'), $ = s => gc.querySelector(s), $$ = s => [...gc.querySelectorAll(s)], form = $('form');
@@ -66,10 +79,10 @@
   };
   const labels = vooruit => { const l = VRAGEN.map(kort).filter(Boolean); $('.gekozen').replaceChildren(...l.map((t, i) => { const s = document.createElement('span'); s.textContent = t; if (vooruit && i === l.length - 1) s.className = 'nieuw'; return s; })); };
 
-  /* ---- de laptop op de startpagina: eerst de schets, dan schuift het concept eroverheen ---- */
-  const lagen = $$('.scherm img'), rustig = matchMedia('(prefers-reduced-motion:reduce)'); let laag = 1, hoog = 1, wissel = 0;
-  lagen[1].style.zIndex = 1;
-  const speel = () => { clearTimeout(wissel); if (stap !== 0 || rustig.matches) return; wissel = setTimeout(() => { laag = (laag + 1) % lagen.length; const l = lagen[laag]; l.style.zIndex = ++hoog; l.classList.remove('in'); l.offsetWidth; l.classList.add('in'); speel(); }, laag % 2 ? 2200 : 1100); };
+  /* ---- de laptop op de startpagina: de concepten schuiven over elkaar heen ---- */
+  const lagen = $$('.scherm img'), rustig = matchMedia('(prefers-reduced-motion:reduce)'); let laag = 0, hoog = 1, wissel = 0;
+  lagen[0].style.zIndex = 1;
+  const speel = () => { clearTimeout(wissel); if (stap !== 0 || rustig.matches) return; wissel = setTimeout(() => { laag = (laag + 1) % lagen.length; const l = lagen[laag]; l.style.zIndex = ++hoog; l.classList.remove('in'); l.offsetWidth; l.classList.add('in'); speel(); }, 2600); };
 
   /* ---- van scherm wisselen. -1 is de gewone linkpagina ---- */
   const toon = n => {
