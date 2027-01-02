@@ -88,7 +88,9 @@ h2 b,.zin b{font-weight:600}
 .naam{position:relative;width:var(--w);height:calc(var(--w)*.345)}
 h1,.voet .groot{font-family:Titel,Inter,sans-serif;font-weight:800;line-height:.9;text-transform:uppercase;white-space:nowrap}
 h1 span,.groot span{display:block;letter-spacing:-.05em}h1 .tw{display:inline-block}
-h1 .a{font-size:calc(var(--w)/6.2)}h1 .b{font-size:calc(var(--w)/4.66)}
+/* naam in Gnomon (vetter gemaakt), breder dan de rest van het toneel */
+#naam{--n:min(100vw - 28px,calc(var(--w)*1.2));position:absolute;left:50%;top:calc(var(--w)*-.035);width:var(--n);margin-left:calc(var(--n)/-2);font-family:Naam,Titel,Inter,sans-serif;font-weight:900;line-height:.76;text-align:center}
+#naam span{letter-spacing:0;font-kerning:normal}#naam .a{font-size:calc(var(--n)/5.2);word-spacing:-.14em}#naam .b{font-size:calc(var(--n)/3.86)}
 h1 .b,.groot .b{background:linear-gradient(#000 45%,#6a6a6a 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .zin{position:absolute;left:50%;bottom:calc(var(--w)*.115);width:min(100vw - 36px,calc(var(--w)*1.16));transform:translateX(-50%);font:250 clamp(25px,calc(var(--w)/14.2),46px)/1.12 Koppen,Inter,sans-serif;letter-spacing:-.038em;text-align:center;text-wrap:balance}
 @media(max-width:620px){.zin{bottom:calc(var(--w)*.155)}}.zin .regel{display:block;white-space:nowrap;opacity:0}.zin:not(.meet){text-wrap:initial}
