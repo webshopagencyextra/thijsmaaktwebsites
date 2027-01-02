@@ -1,5 +1,4 @@
 /* /portaal: aanvrager vult zijn aanvraag aan. Zelfde stijl als /bio en /gratisconcept */
-@font-face{font-family:Titel;src:url(/assets/inter-tight-800.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:Koppen;src:url(/assets/gc-koppen.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:Inter;src:url(/assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light;--oranje:#FF7A1A;--inkt:#0b0b0c;--zacht:#3f4145;--uit:cubic-bezier(.22,1,.36,1);--top:calc(max(0px,env(safe-area-inset-top)) + 64px);--lijn:10vw}
@@ -14,11 +13,23 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:
 h1:focus,h2:focus{outline:0}
 
 .balk{position:fixed;z-index:5;inset:0 0 auto;height:var(--top);padding:env(safe-area-inset-top) clamp(14px,2.5vw,36px) 0;display:flex;align-items:center;justify-content:space-between;color:var(--zacht);font-size:14px;background:linear-gradient(#cdcdcd 62%,rgba(205,205,205,0))}
-.logo{position:absolute;left:50%;transform:translateX(-50%);padding:12px;font:800 15px/1 Titel,Inter,sans-serif;letter-spacing:-.045em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#000}
-.terug{display:flex;align-items:center;gap:7px;min-height:44px;margin-left:-8px;padding:0 8px;border:0;background:none}.terug svg{width:16px;height:16px}
+.terug{display:flex;align-items:center;gap:7px;min-height:44px;margin-left:10px;padding:0 8px;border:0;background:none}.terug svg{width:16px;height:16px}
 .tel{margin-left:auto}
-.baan{position:absolute;inset:auto 0 0;height:2px;background:rgba(0,0,0,.1);opacity:0;transition:opacity .4s}.vraagt .baan{opacity:1}.vraagt .logo{display:none}
+.baan{position:absolute;inset:auto 0 0;height:2px;background:rgba(0,0,0,.1);opacity:0;transition:opacity .4s}.vraagt .baan{opacity:1}
 .baan i{display:block;height:100%;background:var(--oranje);transform-origin:0 50%;transform:scaleX(var(--deel,0));transition:transform .8s var(--uit)}
+
+/* menu: alles vervaagt, alleen de grijze achtergrond met lijnen blijft over */
+.menuk{display:flex;align-items:center;gap:9px;min-height:44px;margin-left:-10px;padding:0 10px;border:0;border-radius:12px;background:none;color:var(--inkt);font-size:15px;font-weight:500}
+.menuk svg{width:22px;height:22px}.menuk path{transform-origin:12px 12px;transition:transform .5s var(--uit)}
+.menuopen .menuk path:first-child{transform:translateY(3px) rotate(45deg)}.menuopen .menuk path:last-child{transform:translateY(-3px) rotate(-45deg)}
+.menu{position:fixed;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,1.2vh,14px);padding:var(--top) 20px;visibility:hidden;transition:visibility 0s .3s}
+.menu :is(a,button){padding:.06em .3em .1em;border:0;background:none;font:250 clamp(38px,min(6.2vw,10.5vh),88px)/1.12 Koppen,Inter,sans-serif;letter-spacing:-.045em;text-decoration:none;transition:opacity .3s}
+.menu span{display:block;opacity:0;filter:blur(12px);transform:translateY(.35em);transition:opacity .2s,filter .25s,transform .25s}
+.menuopen .menu{visibility:visible;transition-delay:0s}.menuopen .menu span{opacity:1;filter:none;transform:none;transition:opacity .55s,filter .6s,transform .8s var(--uit);transition-delay:calc(.14s + var(--i)*.05s)}
+.menu :nth-child(1){--i:0}.menu :nth-child(2){--i:1}.menu :nth-child(3){--i:2}.menu :nth-child(4){--i:3}.menu :nth-child(5){--i:4}
+@media(hover:hover){.menu:has(:is(a,button):hover) :is(a,button):not(:hover){opacity:.28}}
+.links>:not(.voet),.voet>*,.overleg,.hulp,.tel,.terug{transition:opacity .5s .08s,filter .5s .08s}.voet>.door{transition:opacity .5s .08s,filter .5s .08s,background .25s,transform .25s var(--uit)}
+.menuopen :is(.links>:not(.voet),.voet>*,.overleg,.hulp,.tel,.terug){opacity:0;filter:blur(16px);transition-delay:0s;transition-duration:.38s}.menuopen .baan{opacity:0!important}.menuopen{overflow:hidden}
 
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);gap:clamp(36px,5vw,88px);align-items:center;width:min(1240px,100% - 72px);min-height:100svh;margin:0 auto;padding:calc(var(--top) + 12px) 0 28px}
 .links>*{width:100%;max-width:540px}.links>.stil{width:auto}
@@ -120,7 +131,7 @@ textarea{height:clamp(112px,20vh,168px);resize:none}
   .vraagt main{justify-content:center;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
   main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .hulp{right:18px;bottom:calc(14px + env(safe-area-inset-bottom))}.hulpknop{justify-content:center;width:58px;height:58px;padding:0}.hulpknop span{display:none}
-  .links>.voet{animation:none}.voet .door{position:fixed;z-index:4;left:18px;right:86px;bottom:calc(14px + env(safe-area-inset-bottom))}.voet:not(:has(.stil)){margin:0}body::after{content:'';position:fixed;z-index:3;inset:auto 0 0;height:calc(100px + env(safe-area-inset-bottom));background:linear-gradient(rgba(205,205,205,0),#cdcdcd 42%);pointer-events:none}
+  .links>.voet{animation:none}.voet .door{position:fixed;z-index:4;left:18px;right:86px;bottom:calc(14px + env(safe-area-inset-bottom))}.voet:not(:has(.stil)){margin:0}body::after{content:'';position:fixed;z-index:3;inset:auto 0 0;height:calc(100px + env(safe-area-inset-bottom));background:linear-gradient(rgba(205,205,205,0),#cdcdcd 42%);pointer-events:none;transition:opacity .4s}.menuopen body::after{opacity:0}
   .voet{flex-wrap:wrap}.voet .door{flex:1 1 100%}.voet .stil{margin:0 auto}
 }
 @media(max-width:820px){

@@ -65,7 +65,8 @@
 
   /* ---- schermen ---- */
   const hulp = open => { $('.hulp').classList.toggle('open', open); $('.hulpkaart').inert = !open; $('.hulpknop').setAttribute('aria-expanded', open); $('.hulpknop').setAttribute('aria-label', open ? 'Sluiten' : 'Kom je er niet uit?'); $('.hulpknop span').textContent = open ? 'Sluiten' : 'Kom je er niet uit?'; };
-  const zetKader = (vraagt, enkel, gelukt) => { html.classList.toggle('vraagt', vraagt); html.classList.toggle('gelukt', !!gelukt); html.classList.toggle('enkel', !!enkel); $('.terug').hidden = !vraagt; hulp(false); $('.tel').textContent = vraagt ? `${stap + 1} van ${VRAGEN.length}` : ''; $('.baan').style.setProperty('--deel', vraagt ? (stap + 1) / VRAGEN.length : 0); };
+  const menu = open => { html.classList.toggle('menuopen', open); $('.menu').inert = !open; ['main', '.hulp', '.terug'].forEach(q => $(q).inert = open); $('.menuk').setAttribute('aria-expanded', open); $('.menuk span').textContent = open ? 'Sluiten' : 'Menu'; if (open) hulp(false); };
+  const zetKader = (vraagt, enkel, gelukt) => { html.classList.toggle('vraagt', vraagt); html.classList.toggle('gelukt', !!gelukt); html.classList.toggle('enkel', !!enkel); $('.terug').hidden = !vraagt; hulp(false); menu(false); $('.tel').textContent = vraagt ? `${stap + 1} van ${VRAGEN.length}` : ''; $('.baan').style.setProperty('--deel', vraagt ? (stap + 1) / VRAGEN.length : 0); };
   const vul = (h, richting = 1) => { links.className = 'links'; links.innerHTML = h; links.offsetWidth; links.classList.add(richting < 0 ? 'achteruit' : 'vooruit'); scrollTo(0, 0); links.querySelector('h1,h2')?.focus({ preventScroll: true }); };
   const voornaam = () => (wie.naam || '').trim().split(/\s+/)[0];
 
@@ -162,7 +163,9 @@
   document.addEventListener('click', e => {
     if (!e.target.closest('.hulp')) hulp(false);
     const k = e.target.closest('button'); if (!k) return; const d = k.dataset;
-    if (k.matches('.hulpknop')) hulp(!$('.hulp').classList.contains('open'));
+    if (k.matches('.menuk')) menu(!html.classList.contains('menuopen'));
+    else if (d.menu) { menu(false); if (d.menu === 'contact') hulp(true); else if (wie.bedrijf && stap !== -1 && !verstuurd) ga(-1); }
+    else if (k.matches('.hulpknop')) hulp(!$('.hulp').classList.contains('open'));
     else if (k.matches('.terug')) { if (VB) { const n = stap - 1; toon(n, -1); } else if (stap > 0) { plek('replace', stap - 1); toon(stap - 1, -1); } else { plek('replace', -1); toon(-1, -1); } }
     else if (d.deel) { const q = VRAGEN.filter(v => v.deel === +d.deel); ga(VRAGEN.indexOf(q.find(v => !af(v)) || q[0])); }
     else if (d.doe === 'verder') ga(VRAGEN.findIndex(v => !af(v)));
@@ -178,7 +181,7 @@
     else if (d.kleurkeus) { A.kleurkeus = A.kleurkeus === d.kleurkeus ? '' : d.kleurkeus; if (A.kleurkeus) A.kleuren = []; kleurStand(); }
     else if (d.weg) { beelden.splice(+d.weg, 1); bewaarBeeld(); $('.mini').innerHTML = miniaturen(); $('.links .fout').textContent = ''; ververs(); }
   });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && $('.hulp').classList.contains('open')) { hulp(false); $('.hulpknop').focus(); } });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && html.classList.contains('menuopen')) { menu(false); $('.menuk').focus(); } else if (e.key === 'Escape' && $('.hulp').classList.contains('open')) { hulp(false); $('.hulpknop').focus(); } });
   const kleurStand = () => { document.querySelectorAll('[data-kleur]').forEach(b => b.setAttribute('aria-pressed', A.kleuren.includes(b.dataset.kleur))); document.querySelectorAll('[data-kleurkeus]').forEach(b => b.setAttribute('aria-pressed', A.kleurkeus === b.dataset.kleurkeus)); ververs(); };
   links.addEventListener('input', e => {
     const t = e.target; if (t.type === 'file' || t.type === 'color') return;
