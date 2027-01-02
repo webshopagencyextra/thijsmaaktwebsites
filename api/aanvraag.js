@@ -39,10 +39,10 @@ module.exports = async (req, res) => {
 
   /* de reactie aan de aanvrager bevat geen vrije tekst, alleen de voornaam */
   const hoi = voor ? `Hoi ${voor},` : 'Hoi,', vraag = 'Vragen? Antwoord gewoon op deze mail, of app me op 06\u00a059\u00a014\u00a039\u00a031.';
-  const reactie = akkoord ? { subject: 'Gefeliciteerd, je bent goedgekeurd', ...opmaak({ foto: true, kop: ['Gefeliciteerd,', 'je bent goedgekeurd.'], preview: 'Maak je aanvraag af in je persoonlijke portaal.',
+  const reactie = akkoord ? { subject: 'Gefeliciteerd, je bent goedgekeurd', ...opmaak({ foto: 'feest', kop: ['Gefeliciteerd,', 'je bent', 'goedgekeurd'], preview: 'Maak je aanvraag af in je persoonlijke portaal.',
     voor: [hoi, 'We hebben je aanvraag ontvangen en je komt in aanmerking voor een gratis websiteconcept.', 'In je persoonlijke portaal maak je je aanvraag af. Vul je gegevens aan en beantwoord een paar vragen, dan gaan wij voor je aan de slag.'],
     knoppen: [{ tekst: 'Open mijn portaal', url: link }], na: ['Hoe beter je de vragen beantwoordt, hoe beter je concept bij je bedrijf past.', vraag], klein: 'Deze link is persoonlijk. Stuur deze mail dus niet door.' }) }
-    : { subject: 'Je aanvraag is binnen, zullen we even praten?', ...opmaak({ foto: true, kop: ['Je aanvraag is binnen.', 'Zullen we even praten?'], preview: 'Ik wil je bedrijf eerst wat beter leren kennen.',
+    : { subject: 'Je aanvraag is binnen, zullen we even praten?', ...opmaak({ foto: 'praten', kop: ['Je aanvraag is binnen.', 'Zullen we even praten?'], preview: 'Ik wil je bedrijf eerst wat beter leren kennen.',
     voor: [hoi, 'Leuk dat je een gratis websiteconcept wilt. Ik weet alleen nog te weinig over je bedrijf om er een goed concept voor te maken.', 'Daarom spreek ik je graag eerst even. Een kort gesprek is genoeg, daarna weten we allebei of het past.'],
     knoppen: [{ tekst: 'App Thijs', url: 'https://wa.me/31659143931?text=Hoi%20Thijs%2C%20ik%20heb%20een%20gratis%20websiteconcept%20aangevraagd.' }, { tekst: 'Bel Thijs', url: 'tel:+31629156442' }], na: ['Liever mailen? Antwoord dan gewoon op deze mail, met wanneer ik je kan bellen.'] }) };
   const bevestigd = await stuur({ to: [email], reply_to: NAAR, scheduled_at: new Date(Date.now() + WACHT * 1000).toISOString(), ...reactie });
