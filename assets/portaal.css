@@ -137,7 +137,7 @@ textarea{height:clamp(112px,20vh,168px);resize:none}
 @media(max-width:920px){
   :root{--lijn:calc(100vw/6)}
   main{display:flex;flex-direction:column;justify-content:flex-start;gap:30px;width:min(560px,100% - 36px);padding-top:calc(var(--top) + 8px)}
-  .links{width:100%}.links>*{max-width:none}
+  .overleg{margin-bottom:34px}.links{width:100%}.links>*{max-width:none}
   .vraagt main{justify-content:center;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
   main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .hulp{right:18px;bottom:calc(19px + env(safe-area-inset-bottom))}.hulpknop{justify-content:center;width:48px;height:48px;padding:0}.hulpknop span{display:none}
