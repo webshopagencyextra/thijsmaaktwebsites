@@ -24,6 +24,7 @@ h1:focus,h2:focus{outline:0}
 .menuopen .menuk path:first-child{transform:translateY(3px) rotate(45deg)}.menuopen .menuk path:last-child{transform:translateY(-3px) rotate(-45deg)}
 .menu{position:fixed;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2px,1.2vh,14px);padding:var(--top) 20px;visibility:hidden;transition:visibility 0s .3s}
 .menu :is(a,button){padding:.06em .3em .1em;border:0;background:none;font:250 clamp(38px,min(6.2vw,10.5vh),88px)/1.12 Koppen,Inter,sans-serif;letter-spacing:-.045em;text-decoration:none;transition:opacity .3s}
+.menu [aria-current]{font-weight:600}
 .menu span{display:block;opacity:0;filter:blur(12px);transform:translateY(.35em);transition:opacity .2s,filter .25s,transform .25s}
 .menuopen .menu{visibility:visible;transition-delay:0s}.menuopen .menu span{opacity:1;filter:none;transform:none;transition:opacity .55s,filter .6s,transform .8s var(--uit);transition-delay:calc(.14s + var(--i)*.05s)}
 .menu :nth-child(1){--i:0}.menu :nth-child(2){--i:1}.menu :nth-child(3){--i:2}.menu :nth-child(4){--i:3}.menu :nth-child(5){--i:4}
