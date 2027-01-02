@@ -309,5 +309,35 @@ document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListen
   requestAnimationFrame(t => { vorig = t; beeld(t); });
 })();
 </script>
+<script>
+/* Meten zonder cookies: bezoek, kliks per knop, tijd in beeld en scrollen. Zolang METER leeg is gebeurt er niets */
+(() => {
+  const METER = '', SCRIPT = 'https://cloud.umami.is/script.js';   // website-ID uit Umami
+  if (!METER || !/^(www\.)?thijsmaaktwebsites\.nl$/.test(location.hostname)) return;
+  let wacht = []; const gehad = new Set();
+  const meld = naam => { if (wacht) wacht.push(naam); else try { umami.track(naam); } catch (e) {} };
+  const eenmaal = naam => { if (!gehad.has(naam)) { gehad.add(naam); meld(naam); } };
+  const s = document.createElement('script'); s.src = SCRIPT; s.dataset.websiteId = METER;
+  s.onload = () => { const w = wacht; wacht = null; w.forEach(meld); }; s.onerror = () => { wacht = { push() {} }; };
+  document.head.append(s);
+
+  const KNOPPEN = [['.rij.hoofd', 'Knop: gratis concept'], ['a[href*="portfolio"]', 'Knop: portfolio'], ['a[href*="wa.me"]', 'Contact: WhatsApp'], ['a[href^="tel:"]', 'Contact: bellen'], ['a[href^="mailto:"]', 'Contact: mailen'],
+    ['a[href*="aiwebsitemasterclass"]', 'Knop: webdesigner'], ['a[href*="tiktok"]', 'Social: TikTok'], ['a[href*="instagram"]', 'Social: Instagram'], ['a[href*="linkedin"]', 'Social: LinkedIn'], ['a.site', 'Link: homepage']];
+  const klik = e => {
+    const k = e.target.closest && e.target.closest('a,button'); if (!k || (e.type === 'auxclick' && e.button !== 1)) return;
+    if (k.matches('button[aria-controls="contact"]')) { if (k.getAttribute('aria-expanded') === 'true') meld('Knop: contact opengeklapt'); return; }
+    const n = KNOPPEN.find(([kies]) => k.matches(kies)); if (n) meld(n[1]);
+  };
+  addEventListener('click', klik); addEventListener('auxclick', klik);
+
+  /* alleen de tijd dat de pagina echt in beeld is telt mee */
+  let tel = 0; const TIJD = { 5: 'Bleef 5 seconden', 15: 'Bleef 15 seconden', 30: 'Bleef 30 seconden', 60: 'Bleef 1 minuut', 180: 'Bleef 3 minuten' };
+  const klok = setInterval(() => { if (document.hidden) return; if (TIJD[++tel]) eenmaal(TIJD[tel]); if (tel >= 180) clearInterval(klok); }, 1000);
+
+  /* de pagina is eindeloos, dus tel de afgelegde weg en sla de sprong van onder naar boven over */
+  let y = scrollY, weg = 0;
+  addEventListener('scroll', () => { const d = Math.abs(scrollY - y), h = innerHeight; y = scrollY; if (d > h * 3) return; weg += d; if (weg > h) eenmaal('Gescrold: websites bekeken'); if (weg > h * 6) eenmaal('Gescrold: hele ronde'); }, { passive: true });
+})();
+</script>
 </body>
 </html>
