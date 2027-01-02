@@ -60,7 +60,7 @@
     <section data-stap="0" class="start"><h2 tabindex="-1">Kom je in aanmerking voor een <b>gratis websiteconcept</b> voor jouw bedrijf?</h2><p class="uitleg">Vier korte vragen.</p><button type="button" class="door volgende">Ja, ik wil een gratis websiteconcept${svg(PIJL)}</button>${REVIEWS}
       <div class="foto"><div class="laptop"><div><img src="/assets/gc-laptop.webp" width="1080" height="1080" alt="Iemand in een leren jas houdt een open laptop vast met websiteconcepten op het scherm en twee handgetekende schetsen erachter"><div class="scherm" aria-hidden="true">${CONCEPTEN.map(n => `<img src="/assets/gc-concept-${n}.webp" alt="">`).join('')}</div></div></div></div></section>
     ${VRAGEN.map(vraag).join('')}
-    <section data-stap="${GEGEVENS}"><h2 tabindex="-1">Laatste stukje. <b>Wie ben je?</b></h2><p class="zin"><span>Ik ben ${veld('naam', 'je naam', 'text', 'name', 'Je naam', 'required')}</span> <span>van ${veld('bedrijf', 'bedrijfsnaam', 'text', 'organization', 'Bedrijfsnaam', 'required')}</span><br><span>Bel me op ${veld('telefoon', 'telefoon', 'tel', 'tel', 'Telefoonnummer', 'required')}</span> <span>of mail naar ${veld('email', 'e-mail', 'email', 'email', 'E-mailadres', 'required')}</span><br><span>Mijn site is ${veld('website', 'website (optioneel)', 'text', 'url', 'Huidige website, optioneel', 'inputmode="url" autocapitalize="none" spellcheck="false"')}</span></p><p class="fout" id="gc-fout" role="alert"></p><button class="door">Verstuur mijn aanvraag${svg(PIJL)}</button><p class="klein">Lees in ons <a href="/privacybeleid" target="_blank" rel="noopener">privacybeleid</a> hoe we met je gegevens omgaan.</p></section>
+    <section data-stap="${GEGEVENS}"><h2 tabindex="-1">Laatste stukje. <b>Wie ben je?</b></h2><p class="zin"><span>Ik ben ${veld('naam', 'je naam', 'text', 'name', 'Je naam', 'required')}</span> <span>van ${veld('bedrijf', 'bedrijfsnaam', 'text', 'organization', 'Bedrijfsnaam', 'required')}</span><br><span>Bel me op ${veld('telefoon', 'telefoon', 'tel', 'tel', 'Telefoonnummer', 'required')}</span> <span>of mail naar ${veld('email', 'e-mail', 'email', 'email', 'E-mailadres', 'required')}</span><br><span>Mijn site is ${veld('website', 'website (optioneel)', 'text', 'url', 'Huidige website, optioneel', 'inputmode="url" autocapitalize="none" spellcheck="false"')}</span></p><p class="fout" id="gc-fout" role="alert"></p><input class="val" name="val" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="door stuur">Verstuur mijn aanvraag${svg(PIJL)}</button><p class="klein">Lees in ons <a href="/privacybeleid" target="_blank" rel="noopener">privacybeleid</a> hoe we met je gegevens omgaan.</p></section>
     <section data-stap="${KLAAR}" class="klaar"><span class="groen">${svg(VINK)}</span><h2 tabindex="-1"><b>Gelukt!</b> Je aanvraag is binnen.</h2><a class="door openmail" target="_blank" rel="noopener">Open mijn mail${svg(PIJL)}</a><div class="mailkeus" hidden><a href="https://mail.google.com/" target="_blank" rel="noopener">Gmail</a><a href="https://outlook.office.com/mail/" target="_blank" rel="noopener">Outlook</a></div><div class="samen"><img src="/assets/gc-samen.webp" srcset="/assets/gc-samen-klein.webp 1000w, /assets/gc-samen.webp 1620w" sizes="(max-width:1060px) 100vw, 1020px" width="1620" height="1080" loading="lazy" alt="Drie mensen in gesprek aan tafel, met een laptop en een schetsboek"><ol class="plan">${PLAN.map(([w, t]) => `<li><b>${w}</b><small>${t}</small></li>`).join('')}</ol></div>
       <div class="kijk"><a href="${SITE}portfolio" ${extern}><b>Portfolio</b>${svg(PIJL)}</a><a href="${SITE}prijzen" ${extern}><b>Prijzen</b>${svg(PIJL)}</a></div>
       <div class="doen"><h3>Wij doen meer dan <b>websites</b></h3><div>${DOEN.map(([n, u, l, d]) => `<a href="${SITE}${l}" ${extern}><i class="ic">${svg(d)}</i><b>${n}</b><small>${u}</small></a>`).join('')}</div></div>
@@ -139,11 +139,21 @@
   const meld = () => { const m = invoer.filter(i => i.getAttribute('aria-invalid') === 'true').map(i => FOUT[i.name]); $('.fout').textContent = m.length ? 'Vul nog ' + (m.length > 1 ? m.slice(0, -1).join(', ') + ' en ' : '') + m.at(-1) + ' in.' : ''; };
   const keur = i => { const ok = goed(i); i.setAttribute('aria-invalid', !ok); return ok; };
   invoer.forEach(i => { i.addEventListener('blur', () => { if (i.value) { keur(i); meld(); } }); i.addEventListener('input', () => { breed(i); if (i.getAttribute('aria-invalid') === 'true') { keur(i); meld(); } }); });
-  const verstuur = async gegevens => { /* hier komt straks het versturen, bijvoorbeeld fetch('/api/aanvraag') naar de mail van Thijs */ };
+  /* naar api/aanvraag.js, die mailt Thijs en de aanvrager. Een los voorbeeld verstuurt niets */
+  const verstuur = async () => {
+    if (los) return { ok: true, bevestigd: true };
+    const { herken, doel, fase, budget, naam, bedrijf, telefoon, email, website } = antwoord;
+    try { const r = await fetch('/api/aanvraag', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: AbortSignal.timeout?.(20000), body: JSON.stringify({ herken, doel, fase, budget, naam, bedrijf, telefoon, email, website, val: $('.val').value }) }); return r.ok ? await r.json() : { ok: false }; } catch (e) { return { ok: false }; }
+  };
+  let verzendt = false;
   form.addEventListener('submit', async e => {
-    e.preventDefault(); if (stap !== GEGEVENS) return;
+    e.preventDefault(); if (stap !== GEGEVENS || verzendt) return;
     const mis = invoer.filter(i => !keur(i)); meld(); if (mis.length) return mis[0].focus();
-    invoer.forEach(i => { antwoord[i.name] = i.value.trim(); }); await verstuur(antwoord);
+    invoer.forEach(i => { antwoord[i.name] = i.value.trim(); }); 
+    const knopje = $('.stuur'); verzendt = knopje.disabled = true; knopje.firstChild.data = 'Even versturen';
+    const uit = await verstuur(); verzendt = knopje.disabled = false; knopje.firstChild.data = 'Verstuur mijn aanvraag';
+    if (!uit.ok) { $('.fout').innerHTML = 'Versturen lukte niet. Probeer het nog eens of <a href="https://wa.me/31659143931?text=Hoi%20Thijs%2C%20ik%20wil%20graag%20een%20gratis%20websiteconcept." target="_blank" rel="noopener">app Thijs</a>.'; return; }
+    $('.openmail').hidden = !uit.bevestigd; if (!uit.bevestigd) $('.plan small').textContent = 'Je aanvraag staat bij ons.';
     const post = MAILS.find(([r]) => r.test(antwoord.email.toLowerCase())), o = $('.openmail');
     if (post) o.href = post[1]; else { o.href = '#'; o.setAttribute('role', 'button'); }
     naar(KLAAR);
