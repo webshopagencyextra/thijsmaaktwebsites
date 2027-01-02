@@ -1,6 +1,7 @@
 // Aanvraag van /gratisconcept: mailt de antwoorden via Resend naar Thijs en stuurt de aanvrager een bevestiging.
 // De sleutel staat in Vercel als RESEND_API_KEY en nooit in deze code.
 const { NAAR, stuur, aanvraagMail } = require('./_mail.js');   // opmaak van de mail aan Thijs
+const { nieuweLead, moment, mailMoment, noteer, beheerKnop } = require('./_opslag.js');   // bewaren voor /beheer
 /* zelfde antwoorden als VRAGEN in assets/gratisconcept.js. Iets anders komt er niet door */
 const HERKEN = ['Te weinig aanvragen via mijn site', 'Mijn site is verouderd', 'Ik word slecht gevonden', 'Mijn site past niet meer bij mijn bedrijf', 'Ik heb nog geen website', 'Aanpassen is gedoe'];
 const DOEL = ['Meer aanvragen', 'Meer verkopen', 'Betere klanten', 'Professioneler overkomen', 'Nieuw personeel', 'Minder losse vragen'];
@@ -33,13 +34,17 @@ module.exports = async (req, res) => {
   if (keer.size > 2000) keer.clear(); keer.set(ip, [...eerder, nu]);
 
   if (!sleutel) { console.error('RESEND_API_KEY ontbreekt'); return res.status(503).json({ ok: false }); }
-  const { open, straks } = meekijken();
-  if (!await stuur(aanvraagMail({ naam, bedrijf, email, telefoon, website, herken, doel, fase, budget }, `Beloofd: **reactie ${open ? 'binnen een paar minuten' : straks}**.`))) return res.status(502).json({ ok: false });
+  const { open, straks } = meekijken(), info = [['Budget', budget], ['Hoe ver', fase], ['Herkent', herken.join(', ')], ['Moet opleveren', doel.join(', ')]].filter(r => r[1]);
+  const lead = nieuweLead('aanvraag', { naam, bedrijf, tel: telefoon, mail: email, site: website }, info, [moment('vorm', 'Aanvraag binnen', 'Via /gratisconcept', { k: 'a' })]);
+  const aanThijs = aanvraagMail({ naam, bedrijf, email, telefoon, website, herken, doel, fase, budget }, `Beloofd: **reactie ${open ? 'binnen een paar minuten' : straks}**.`, [beheerKnop(lead, gast)]), nr = await stuur(aanThijs);
+  if (!nr) return res.status(502).json({ ok: false });
 
   /* de bevestiging bevat geen vrije tekst, alleen een voornaam van letters: zo kan niemand er reclame mee rondsturen */
   const voor = (/^[\p{L}'-]{2,20}(?= |$)/u.exec(naam) || [''])[0], hoi = voor ? `Hoi ${voor},` : 'Hoi,';
   const delen = ['Je aanvraag voor een gratis websiteconcept is binnen. Leuk!', `${open ? 'We kijken er nu direct naar. Binnen een paar minuten krijg je een reactie in je mail.' : `We kijken er ${straks} als eerste naar en mailen je dan een reactie.`} Daarna maken we drie concepten voor je. Jij kiest, en je zit nergens aan vast.`, 'Wil je nog iets kwijt? Antwoord gewoon op deze mail, of app me op 06 59 14 39 31.'];
-  const bevestigd = await stuur({ to: [email], reply_to: NAAR, subject: 'Je aanvraag is binnen', text: `${hoi}\n\n${delen.join('\n\n')}\n\nGroet,\nThijs\nthijsmaaktwebsites.nl`,
-    html: `<div style="max-width:520px;margin:0 auto;padding:32px 20px;font:16px/1.6 Inter,Helvetica,Arial,sans-serif;color:#0b0b0c"><p style="margin:0 0 18px">${hoi}</p>${delen.map(d => `<p style="margin:0 0 18px">${d}</p>`).join('')}<p style="margin:0">Groet,<br><b>Thijs</b><br><a href="https://thijsmaaktwebsites.nl" style="color:#0b0b0c">thijsmaaktwebsites.nl</a></p></div>` });
+  const reactie = { to: [email], reply_to: NAAR, subject: 'Je aanvraag is binnen', text: `${hoi}\n\n${delen.join('\n\n')}\n\nGroet,\nThijs\nthijsmaaktwebsites.nl`,
+    html: `<div style="max-width:520px;margin:0 auto;padding:32px 20px;font:16px/1.6 Inter,Helvetica,Arial,sans-serif;color:#0b0b0c"><p style="margin:0 0 18px">${hoi}</p>${delen.map(d => `<p style="margin:0 0 18px">${d}</p>`).join('')}<p style="margin:0">Groet,<br><b>Thijs</b><br><a href="https://thijsmaaktwebsites.nl" style="color:#0b0b0c">thijsmaaktwebsites.nl</a></p></div>` }, nr2 = await stuur(reactie), bevestigd = !!nr2;
+  lead.t.push(mailMoment(nr, aanThijs), nr2 ? mailMoment(nr2, reactie) : moment('fout', 'Bevestiging kon niet weg', `Mail aan ${email}`, { k: 'r' }));
+  await noteer(d => { d.leads.push(lead); });
   return res.status(200).json({ ok: true, bevestigd, open, straks });
 };

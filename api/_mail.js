@@ -32,12 +32,12 @@ ${groet ? `<p style="${F}margin:22px 0 0;font-size:16.5px;line-height:1.5;color:
   return { html, text };
 };
 
-/* geeft true als Resend de mail heeft aangenomen. Met scheduled_at gaat hij later weg, attachments is [{ filename, content }] in base64 */
+/* geeft het nummer van de mail als Resend hem heeft aangenomen, anders false. Met scheduled_at gaat hij later weg, attachments is [{ filename, content }] in base64 */
 const stuur = async bericht => {
   try {
     const r = await fetch('https://api.resend.com/emails', { method: 'POST', signal: AbortSignal.timeout(bericht.attachments ? 25000 : 8000), headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ from: VAN, ...bericht }) });
-    if (!r.ok) { const f = await r.json().catch(() => ({})); console.error('Resend', r.status, f.name || ''); }
-    return r.ok;
+    const f = await r.json().catch(() => ({})); if (!r.ok) { console.error('Resend', r.status, f.name || ''); return false; }
+    return f.id || true;
   } catch (e) { console.error('Resend onbereikbaar', e.name); return false; }
 };
 /* alleen een voornaam van letters, zodat niemand via het formulier reclame kan rondsturen */
