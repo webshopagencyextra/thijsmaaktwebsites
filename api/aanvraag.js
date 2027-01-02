@@ -30,7 +30,7 @@ module.exports = async (req, res) => {
 
   if (!sleutel) { console.error('RESEND_API_KEY ontbreekt'); return res.status(503).json({ ok: false }); }
   const a = { naam, bedrijf, email, telefoon, website, herken, doel, fase, budget }, akkoord = goedgekeurd(a), voor = voornaam(naam);
-  const link = akkoord ? maakLink(a) : '', bel = telefoon.replace(/[^\d+]/g, '');
+  const link = akkoord ? maakLink(a, gast) : '', bel = telefoon.replace(/[^\d+]/g, '');
   if (!await stuur(aanvraagMail(a, akkoord ? '**Automatisch goedgekeurd.** De mail met de link naar het portaal gaat over een minuut weg.' : '**Eerst een gesprek.** De antwoorden zijn heel kort. Over een minuut gaat de uitnodiging om te bellen weg.', link ? [{ tekst: 'Bekijk het portaal', url: link }] : []))) return res.status(502).json({ ok: false });
 
   /* de reactie aan de aanvrager bevat geen vrije tekst, alleen de voornaam */
