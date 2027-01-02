@@ -272,7 +272,7 @@ document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListen
     };
     doek.addEventListener('webglcontextlost', e => { e.preventDefault(); tekenHoofd = () => {}; terugval(); });
     /* hoofd.bin: telkens [hoek in tiende graden u16, 0 u16, lengte u32, webp]. Grof naar fijn, dus hij draait al tijdens het laden */
-    const r = await fetch('/assets/hoofd.bin'); if (!r.ok) throw 0;
+    const r = await fetch('/assets/hoofd.bin?v=2'); if (!r.ok) throw 0;
     const lezer = r.body.getReader(); let rest = new Uint8Array(0);
     for (;;) {
       const { done, value } = await lezer.read();
