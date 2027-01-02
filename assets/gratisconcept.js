@@ -39,7 +39,7 @@
     ['AI', 'Een chatbot of hulpje dat werk overneemt.', 'ai', 'M12 4l1.800 6.200L20 12l-6.200 1.800L12 20l-1.800-6.200L4 12l6.200-1.800z']];
   const CONTACT = [['Appen', '06 59 14 39 31', 'https://wa.me/31659143931?text=Hoi%20Thijs%2C%20'], ['Bellen', '06 29 15 64 42', 'tel:+31629156442'], ['Mailen', 'thijs@webpakket.io', 'mailto:thijs@webpakket.io']];
   const extern = 'target="_blank" rel="noopener"';
-  const PLAN = [['Over een minuut', 'Je krijgt een mail met je portaal.'], ['Daarna', 'Je beantwoordt daar een paar vragen.'], ['Dan', 'We maken drie concepten voor je.'], ['Tot slot', 'Jij kiest. Je zit nergens aan vast.']];
+  const PLAN = [['Over een minuut', 'Je krijgt een mail met je portaal.'], ['Daarna', 'Je beantwoordt daar een paar vragen.'], ['Dan', 'We bellen even en maken drie concepten.'], ['Tot slot', 'Jij kiest. Je zit nergens aan vast.']];
   const PRAAT = ['Je krijgt een mail van Thijs.', 'We spreken elkaar even.', 'Past het? Dan maken we je concepten.'];   // eerst een gesprek, zie goedgekeurd() in api/aanvraag.js
   const MAILS = [[/@(gmail|googlemail)\./, 'https://mail.google.com/'], [/@(outlook|hotmail|live|msn)\./, 'https://outlook.live.com/mail/'], [/@(icloud|me|mac)\.com$/, 'https://www.icloud.com/mail'], [/@yahoo\./, 'https://mail.yahoo.com/'], [/@ziggo\.nl$/, 'https://webmail.ziggo.nl/'], [/@(kpnmail|planet|hetnet|kpnplanet)\.nl$/, 'https://webmail.kpnmail.nl/']];
   const AANTAL = VRAGEN.length, GEGEVENS = AANTAL + 1, KLAAR = AANTAL + 2;
