@@ -157,7 +157,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 </main>
 <script>
 /* Plekken voor een gratis concept deze week. Vul hier het echte aantal in, bijvoorbeeld 2. Bij 0 staat er geen aantal in de knop */
-const PLEKKEN = 0;
+const PLEKKEN = 2;
 if (PLEKKEN > 0) document.querySelector('.plek span').insertAdjacentHTML('beforebegin', `<b class="nog">Deze week nog ${PLEKKEN} ${PLEKKEN === 1 ? 'plek' : 'plekken'}</b>`);
 
 document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListener('click', () => {
