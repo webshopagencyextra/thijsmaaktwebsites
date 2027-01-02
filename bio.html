@@ -67,9 +67,14 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 
 /* tweede regel in de oranje knop: plekken deze week */
 .plek{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:clamp(12.5px,3.5vw,14px);font-weight:600;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
-.plek i{width:8px;height:8px;border-radius:50%;background:#c20d0d}
-.plek b.nog{display:block;margin:-1px 0;padding:1px 6px 2px;background:#c20d0d;color:#fff;font-size:inherit;font-weight:700;letter-spacing:-.02em}.plek:has(.nog) i{display:none}
-@media(max-width:480px),(max-height:520px) and (orientation:landscape){.plek .nog+span{display:none}}
+.plek i{width:8px;height:8px;border-radius:50%;background:#c20d0d}.plek:has(i[hidden]) i{display:none}
+
+/* ronde sticker met stekeltjes, half over de rand van de oranje knop */
+.sticker{position:absolute;z-index:3;right:-13px;top:-56px;display:grid;place-items:center;width:78px;height:78px;transform:rotate(9deg);color:#fff;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:-.025em;line-height:1.05;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.sticker svg,.sticker>span{grid-area:1/1}.sticker svg{width:100%;height:100%;fill:#d4140f;stroke:#d4140f;stroke-width:2}.sticker span{position:relative}
+.sticker b{display:block;margin:1px 0 2px;font-size:19px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.knoppen:has(.sticker) .hoofd .eind{align-self:end;margin-bottom:2px}
+@media(max-width:350px){main:has(.open) .sticker{display:none}.sticker{width:66px;height:66px;right:-11px;top:-56px;font-size:9px}.sticker b{font-size:16px}main:has(.sticker) .keur{left:41%}}
 
 /* uitklappen */
 .klap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--uit),visibility 0s .45s}
@@ -92,6 +97,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 @media(prefers-reduced-motion:no-preference){
   .knoppen>li{animation:op .7s var(--uit) backwards;animation-delay:calc(.12s + var(--i)*.07s)}
   .hoofd>*{position:relative;z-index:1}.hoofd::after{content:'';position:absolute;inset:0 auto 0 0;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:translateX(-140%) skewX(-16deg);animation:glans 5s 1.6s ease-in-out infinite;pointer-events:none}
+  .sticker{animation:plak .55s .9s cubic-bezier(.3,1.5,.5,1) backwards}@keyframes plak{from{opacity:0;transform:rotate(-24deg) scale(1.6)}}
   @keyframes glans{0%{transform:translateX(-140%) skewX(-16deg)}24%,100%{transform:translateX(400%) skewX(-16deg)}}
   @keyframes op{from{opacity:0;transform:translateY(28px)}}
 }
@@ -102,7 +108,7 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
   :root{--w:min(44vw,420px)}
   main{display:grid;grid-template:auto 1fr auto/1fr 1fr;padding-inline:max(18px,env(safe-area-inset-left));column-gap:18px}
   .ruimte::after{left:calc(var(--w)*.5 + 18px)}
-  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.rij{min-height:50px}.hoofd b{font-size:clamp(12px,2.05vw,17px)}.zwart b{font-size:clamp(11px,1.78vw,15.5px)}.zwart small{font-size:clamp(11px,1.75vw,14px)}.onder{flex-direction:column;margin-top:4px}.volg{margin:0}.volg a{height:30px}.info{font-size:11.5px}.info a{padding:5px 0}main:has(.open) .onder{display:none}main:has(.open) .knoppen{grid-area:1/2/4/3}main:has(.open) .rij{min-height:44px}main:has(.open) .drie a{padding:8px 6px;gap:4px}.vak{height:38px}#hoofd{bottom:-20px!important}
+  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.rij{min-height:50px}.hoofd b{font-size:clamp(12px,2.05vw,17px)}.zwart b{font-size:clamp(11px,1.78vw,15.5px)}.zwart small{font-size:clamp(11px,1.75vw,14px)}.onder{flex-direction:column;margin-top:4px}.volg{margin:0}.volg a{height:30px}.info{font-size:11.5px}.info a{padding:5px 0}main:has(.open) .onder{display:none}main:has(.open) .knoppen{grid-area:1/2/4/3}main:has(.open) .rij{min-height:44px}main:has(.open) .drie a{padding:8px 6px;gap:4px}.vak{height:38px}#hoofd{bottom:-20px!important}.sticker{width:66px;height:66px;top:-50px;font-size:9px}.sticker b{font-size:16px}main:has(.open) .sticker{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -159,7 +165,10 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 <script>
 /* Plekken voor een gratis concept deze week. Vul hier het echte aantal in, bijvoorbeeld 2. Bij 0 staat er geen aantal in de knop */
 const PLEKKEN = 2;
-if (PLEKKEN > 0) document.querySelector('.plek span').insertAdjacentHTML('beforebegin', `<b class="nog">Deze week nog ${PLEKKEN} ${PLEKKEN === 1 ? 'plek' : 'plekken'}</b>`);
+if (PLEKKEN > 0) {
+  document.querySelector('.plek i').hidden = true;
+  document.querySelector('.hoofd').insertAdjacentHTML('afterend', `<div class="sticker"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50.0 1.0L56.2 6.9L63.8 3.0L68.1 10.4L76.5 8.8L78.5 17.1L87.0 17.9L86.6 26.5L94.6 29.6L91.7 37.7L98.5 43.0L93.5 50.0L98.5 57.0L91.7 62.3L94.6 70.4L86.6 73.5L87.0 82.1L78.5 82.9L76.5 91.2L68.1 89.6L63.8 97.0L56.2 93.1L50.0 99.0L43.8 93.1L36.2 97.0L31.9 89.6L23.5 91.2L21.5 82.9L13.0 82.1L13.4 73.5L5.4 70.4L8.3 62.3L1.5 57.0L6.5 50.0L1.5 43.0L8.3 37.7L5.4 29.6L13.4 26.5L13.0 17.9L21.5 17.1L23.5 8.8L31.9 10.4L36.2 3.0L43.8 6.9z"/></svg><span>Deze week <b>nog ${PLEKKEN}</b> ${PLEKKEN === 1 ? 'plek' : 'plekken'}</span></div>`);
+}
 
 document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListener('click', () => {
   const open = k.getAttribute('aria-expanded') !== 'true';
@@ -277,7 +286,7 @@ document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListen
       if (done) break;
     }
   };
-  const terugval = () => { const i = new Image(); i.src = '/assets/bio-thijs.webp'; i.alt = doek.getAttribute('aria-label'); i.id = 'hoofd'; i.style.objectFit = 'contain'; doek.replaceWith(i); };
+  const terugval = () => { const i = new Image(); i.src = '/assets/bio-hoofd.webp'; i.alt = doek.getAttribute('aria-label'); i.id = 'hoofd'; i.style.objectFit = 'contain'; doek.replaceWith(i); };
 
   /* ---- beweging: scroll en muis lopen dubbel gedempt na, dus nooit een schok ---- */
   history.scrollRestoration = 'manual';
