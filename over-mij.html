@@ -61,7 +61,7 @@ h2 b,.zin b{font-weight:600}
 @media(hover:hover){.laag:has(>a:hover)>a:not(:hover){opacity:.28}}
 @media(max-width:620px){.laag{gap:1.6vh}.laag>a{font-size:min(11.5vw,7vh)}}
 .laag .mk{margin-top:clamp(14px,4vh,44px)}.laag .oranje{min-height:52px;padding:0 24px;font-size:16px}
-body>:is(section,footer){transition:opacity .32s}.menuopen body>:is(section,footer,.wa,.conceptknop),.menuopen .teken{opacity:0!important;pointer-events:none}.menuopen .top::before{opacity:0}
+.laag::before{content:'';position:fixed;z-index:-1;inset:0 0 auto;height:100lvh;background:repeating-linear-gradient(90deg,rgba(0,0,0,.085) 0 1px,transparent 1px var(--lijn)),var(--grijs) url(/assets/lucht.webp) 50% 0/cover;opacity:0;transition:opacity .3s}.menuopen .laag::before{opacity:1}
 @media(max-width:860px){.top{height:66px}.teken{width:min(37vw,170px)}}
 
 .wa{position:fixed;z-index:35;left:var(--rand);bottom:max(22px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;height:48px;padding:0 18px 0 14px;border-radius:99px;background:var(--oranje);color:#000;font-size:15.5px;font-weight:500;box-shadow:0 12px 26px -12px rgba(0,0,0,.45);transition:transform .35s var(--uit),opacity .3s,background .2s,visibility 0s}
