@@ -145,11 +145,23 @@ h1{transform-origin:50% 0;transition:transform .95s var(--uit),opacity .35s}
 #gc .plan li:first-child::before{border-color:#35c274;background:#35c274}
 #gc .plan li:not(:last-child)::after{content:'';position:absolute;left:19px;right:9px;top:11px;height:1px;background:rgba(255,255,255,.3)}
 #gc .plan b{display:block;font-size:17px;font-weight:500}#gc .plan small{display:block;margin-top:2px;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.82);text-wrap:balance}
+/* melding op de foto: je aanvraag komt binnen */
+#gc .melding{position:absolute;z-index:2;left:28px;top:28px;display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;width:316px;padding:14px 16px 0 14px;border-radius:18px;background:#fff;color:#0b0b0c;box-shadow:0 18px 40px -14px rgba(0,0,0,.6);opacity:0;transform:translateY(-26px) scale(.94);transform-origin:50% 0}
+#gc .melding.er{opacity:1;transform:none;transition:transform .8s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+#gc .melding .post{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--oranje)}#gc .melding .post svg{width:22px;height:22px}
+#gc .melding div{line-height:1.3;align-self:center}#gc .melding b{display:block;font-size:15.5px;font-weight:600}#gc .melding .wie{display:block;overflow:hidden;color:#3f4145;font-size:14.5px;text-overflow:ellipsis;white-space:nowrap}
+#gc .melding small{font-size:13px;color:#55585d}
+#gc .melding p{grid-column:1/-1;position:relative;display:flex;align-items:center;gap:9px;margin-top:12px;padding:10px 2px 11px;border-top:1px solid rgba(0,0,0,.1);font-size:14.5px;font-weight:500}
+#gc .melding p i{position:relative;width:9px;height:9px;border-radius:50%;background:#1a8a4a}#gc .melding p i::after{content:'';position:absolute;inset:0;border-radius:50%;background:#1a8a4a;opacity:0}
+#gc .melding p::before{content:'';position:absolute;left:0;right:0;top:-1px;height:2px;border-radius:2px;background:#1a8a4a;transform:scaleX(0);transform-origin:0 50%}
+#gc .melding.er p::before{transform:none;transition:transform 1.7s .1s cubic-bezier(.4,0,.2,1)}
+#gc .melding[data-stand=komt] p i{background:#b9bcc0}
 /* telefoon: stappen onder elkaar over het zwarte deel */
 @media(max-width:720px){
-  #gc .samen{height:clamp(350px,100svh - 430px,520px);margin-top:16px}#gc .samen img{height:calc(100% - 130px);object-position:50% 20%}
+  #gc .samen{height:clamp(465px,100svh - 370px,500px);margin-top:16px}#gc .samen img{height:calc(100% - 165px);object-position:50% 20%}
   #gc .samen::after{background:linear-gradient(transparent calc(100% - 290px),#000 calc(100% - 180px))}
   #gc .plan{grid-template-columns:1fr;padding:0 18px 6px}
+  #gc .melding{left:12px;right:12px;top:auto;bottom:217px;width:auto;padding:11px 14px 0 11px}#gc .melding .post{width:38px;height:38px}#gc .melding p{margin-top:9px;padding:8px 2px 9px}
   #gc .plan li{padding:0 0 11px 26px}#gc .plan b{font-size:15.5px;line-height:1.35}#gc .plan small{margin:0;font-size:13.5px;line-height:1.35;text-wrap:pretty}#gc .plan li:not(:last-child)::after{left:5px;right:auto;top:20px;bottom:-4px;width:1px;height:auto}
 }
 
@@ -181,6 +193,8 @@ h1{transform-origin:50% 0;transition:transform .95s var(--uit),opacity .35s}
   #gc .scherm .in{animation:gcschuif 1.1s var(--uit)}
   @keyframes gcschuif{from{transform:translateX(102%)}}
   #gc .gekozen .nieuw{animation:gcp .5s var(--uit) .1s backwards}
+  #gc .melding[data-stand=kijkt] p i{animation:klop 1.5s ease-in-out infinite}#gc .melding[data-stand=kijkt] p i::after{animation:golf 1.5s ease-out infinite}#gc .melding:is([data-stand=klaar],[data-stand=kijkt]) p span{animation:gcm .45s var(--uit)}#gc .melding[data-stand=kijkt] p span{animation-name:gcn}
+  @keyframes gcm{from{opacity:0;transform:translateY(7px)}}@keyframes gcn{from{opacity:0;transform:translateY(7px)}}
   #gc .klaar.aan .groen{animation:gcp .6s var(--uit) .1s backwards}#gc .klaar.aan .groen svg{animation:gcl .5s ease-out .4s backwards}
   @keyframes gcp{from{transform:scale(.5);opacity:0}}@keyframes gcl{from{stroke-dashoffset:24}}
 }
