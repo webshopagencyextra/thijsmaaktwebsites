@@ -117,6 +117,25 @@
   };
   const stuk = (kop, tekst, opnieuw) => { zetKader(false, true); vul(`<h1 tabindex="-1">${kop}</h1><p class="uitleg">${tekst}</p><div class="voet">${opnieuw ? `<button type="button" class="door" data-doe="opnieuw">Probeer opnieuw${PIJL}</button>` : `<a class="door" href="${APP}" target="_blank" rel="noopener">App Thijs${PIJL}</a>`}</div><p class="klein">Of mail naar <a href="mailto:thijs@webpakket.io">thijs@webpakket.io</a>.</p>`); };
 
+  /* ---- reviews onder de foto: twee tegelijk, om de beurt een nieuwe. Letterlijk overgenomen van Google via webpakket.nl/over-ons ---- */
+  const REVIEWS = [
+    ['Jules vos', 'Quinten & Thijs bedankt voor de goede samenwerking. We zijn erg blij met de website en de huidige marketing/google ads die jullie voor ons regelen. Zelf was ons dit nooit gelukt.'],
+    ['Kasper Born', 'Heel erg blij met mijn nieuwe website! Vanaf het begin goed contact, duidelijke uitleg en hij denkt echt mee over wat het beste werkt. De site is snel en mooi geworden.'],
+    ['De Installatiemannen', 'Wij hebben onze website laten ontwerpen door WebPakket en zijn er super tevreden over. Er is ontzettend goed meegedacht en dat heeft gezorgd voor een prachtig eindresultaat.'],
+    ['Huisman Bizot', 'Erg tevreden over Webpakket. Ze zijn zeer toegankelijk (geen gedoe met tickets), reageren snel en het resultaat is uitstekend. Je kunt hier met een gerust hart de bouw van je website aan uitbesteden.'],
+    ['Lex Jacobs', 'Gevraagd om op korte termijn een website te laten maken en binnen no time hadden ze hem al klaar! Precies zoals ik het voor ogen had en helemaal naar mijn wensen. Zeker een aanrader!'],
+    ['Josh Dooley', 'Echt een aanrader als je opzoek bent naar een goede webdesigner die goed met je meedenkt. We zijn erg blij met het eindresultaat en het contact!']];
+  const STER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z"/></svg>'.repeat(5), vak = $('.reviews ul');
+  const kaart = ([w, t]) => `<a href="${$('.alle').href}" target="_blank" rel="noopener"><span class="kop"><b>${w}</b>${$('.feit .g').outerHTML}</span><span class="sterren" role="img" aria-label="5 van 5 sterren">${STER}</span><q>${veilig(t)}</q></a>`;
+  vak.innerHTML = [0, 1].map(i => `<li>${kaart(REVIEWS[i])}</li>`).join('');
+  let volgende = 2, plekje = 0;
+  const wissel = () => {
+    if (document.hidden || !vak.offsetParent || vak.matches(':hover,:focus-within') || html.classList.contains('menuopen')) return;
+    const een = getComputedStyle(vak.children[1]).display === 'none', li = vak.children[een ? 0 : plekje], r = REVIEWS[volgende]; plekje = 1 - plekje; volgende = (volgende + 1) % REVIEWS.length;
+    li.classList.add('weg'); setTimeout(() => { li.innerHTML = kaart(r); li.classList.remove('weg'); }, 420);
+  };
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(wissel, 4500);
+
   /* ---- terugknop van de browser gaat een vraag terug. De code blijft in het adres staan ---- */
   const plek = (soort, n) => { try { history[soort + 'State']({ n }, ''); } catch (e) {} };
   const toon = (n, r) => { clearTimeout(door); scherm(n, r); };
