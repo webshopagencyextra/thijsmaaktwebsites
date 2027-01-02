@@ -60,9 +60,16 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 @media(hover:hover){.rij:hover{background:#fff}.hoofd:hover{background:#ff8f3d}.zwart:hover{background:#1c1c1c}.rij .schuin{transition:transform .3s var(--uit)}.rij:hover .schuin{transform:translate(3px,-3px)}}
 .plus{transition:transform .4s var(--uit)}[aria-expanded=true] .plus{transform:rotate(45deg)}
 
-/* Google-score, tweede regel in de oranje knop */
-.keur{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:clamp(12.5px,3.5vw,14px);font-weight:600;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
-.keur img{width:16px;height:16px;padding:2px;border-radius:50%;background:#fff}.keur strong{font-weight:800}.keur svg{width:15px;height:15px;stroke:none}.keur .s{width:13px;height:13px;margin-left:-2px;fill:#fff}.keur .v{fill:#1d9bf0}
+/* Google-score, los boven de knoppen over het shirt */
+.keur{position:absolute;z-index:2;left:50%;bottom:11px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;color:#000;font-size:clamp(15px,4.2vw,17px);font-weight:600;letter-spacing:-.025em;line-height:1;white-space:nowrap}
+.keur strong{font-weight:800}.keur svg{width:18px;height:18px;stroke:none}.keur .g{fill:#000}.keur .s{width:17px;height:17px;margin-left:-3px;fill:#000}.keur .v{fill:#0b7fd4}
+@container (max-height:90px){.keur{display:none}}
+
+/* tweede regel in de oranje knop: plekken deze week */
+.plek{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:clamp(12.5px,3.5vw,14px);font-weight:600;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+.plek i{width:8px;height:8px;border-radius:50%;background:#c20d0d}
+.plek b.nog{display:block;margin:-1px 0;padding:1px 6px 2px;background:#c20d0d;color:#fff;font-size:inherit;font-weight:700;letter-spacing:-.02em}.plek:has(.nog) i{display:none}
+@media(max-width:480px){.plek .nog+span{display:none}}
 
 /* uitklappen */
 .klap{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--uit),visibility 0s .45s}
@@ -73,13 +80,14 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 .drie a:active{background:#fff}.drie .vak{border-radius:50%}.drie .app{background:#25D366}
 @media(hover:hover){.drie a:hover{background:#fff}}
 .klap a:focus-visible{outline-offset:-3px}
-.onder{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2;border-top:5px solid var(--grijs);padding:0 14px 0 9px;background:var(--wit)}
-.volg{display:flex}
-.volg a{display:grid;place-items:center;width:44px;height:44px;transition:background .2s}
-.volg svg{width:24px;height:24px}
-.site{padding:10px 0;font-size:15px;color:#2e2e2e}
-.site b{font-weight:700;color:#000}
-@media(hover:hover){.volg a:hover{background:var(--wit)}.site:hover{text-decoration:underline;text-underline-offset:.25em}}
+/* voet: klein en los van de knoppen */
+.onder{display:flex;align-items:center;justify-content:space-between;gap:0 12px;position:relative;z-index:2;margin-top:12px;color:#1c1c1c;font-size:12px;letter-spacing:-.01em;line-height:1.2}
+.volg{display:flex;margin-left:-9px}
+.volg a{display:grid;place-items:center;width:38px;height:36px}.volg svg{width:19px;height:19px}
+.info{display:flex;align-items:center;gap:0 12px;white-space:nowrap}.info a{padding:8px 0;text-decoration:underline;text-decoration-color:rgba(0,0,0,.3);text-underline-offset:.25em}
+@media(hover:hover){.info a:hover{text-decoration-color:#000}.volg a:hover{opacity:.6}}
+@media(max-width:480px){.onder{flex-direction:column}.volg{margin:0}.info{gap:0 11px;font-size:clamp(10.5px,3vw,12px)}}
+.ruimte::before{content:'';position:absolute;z-index:1;left:0;right:0;bottom:0;height:calc(100lvh - 100svh + 110px);background:linear-gradient(transparent,rgba(203,203,203,.92) 55%)}
 
 @media(prefers-reduced-motion:no-preference){
   .knoppen>li{animation:op .7s var(--uit) backwards;animation-delay:calc(.12s + var(--i)*.07s)}
@@ -88,13 +96,12 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
   @keyframes op{from{opacity:0;transform:translateY(28px)}}
 }
 @media(max-width:350px){.hoofd{grid-template-columns:44px 1fr;padding-right:6px}.hoofd .eind{display:none}}
-@media(max-width:340px){.onder{padding:0 10px 0 0}.site{font-size:13.5px}}
 /* liggende telefoon: knoppen naast het hoofd */
 @media(max-height:520px) and (orientation:landscape){
   :root{--w:min(44vw,420px)}
   main{display:grid;grid-template:auto 1fr auto/1fr 1fr;padding-inline:max(18px,env(safe-area-inset-left));column-gap:18px}
   .ruimte::after{left:calc(var(--w)*.5 + 18px)}
-  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.rij{min-height:50px}.hoofd b{font-size:17px}main:has(.open) .onder{display:none}main:has(.open) .knoppen{grid-area:1/2/4/3}main:has(.open) .rij{min-height:44px}main:has(.open) .drie a{padding:8px 6px;gap:4px}.vak{height:38px}#hoofd{bottom:-20px!important}
+  .kop{grid-area:2/1/4/2}.knoppen{grid-area:1/2/3/3;align-self:center}.onder{grid-area:3/2}.rij{min-height:50px}.hoofd b{font-size:clamp(12px,2.05vw,17px)}.onder{flex-direction:column;margin-top:4px}.volg{margin:0}.volg a{height:30px}.info{font-size:11.5px}.info a{padding:5px 0}main:has(.open) .onder{display:none}main:has(.open) .knoppen{grid-area:1/2/4/3}main:has(.open) .rij{min-height:44px}main:has(.open) .drie a{padding:8px 6px;gap:4px}.vak{height:38px}#hoofd{bottom:-20px!important}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -103,13 +110,13 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
 <div class="ruimte" aria-hidden="true"><canvas id="ruimte"></canvas></div>
 <main>
   <h1><span class="a">Thijs maakt</span> <span class="b">websites</span></h1>
-  <div class="kop"><canvas id="hoofd" role="img" aria-label="Thijs, webdesigner uit Apeldoorn"></canvas></div>
+  <div class="kop"><canvas id="hoofd" role="img" aria-label="Thijs, webdesigner uit Apeldoorn"></canvas><span class="keur"><svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.500c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><strong>4,9</strong><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z"/></svg><span>35+ reviews</span><svg class="v" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500l2.700 2.100 3.400-.3 1.100 3.200 2.900 1.800-.9 3.300.9 3.300-2.900 1.800-1.100 3.200-3.400-.3L12 21.700l-2.700-2.100-3.400.3-1.100-3.200-2.900-1.800.9-3.300-.9-3.300 2.900-1.800 1.100-3.200 3.400.3z"/><path d="m7.800 11.800 2.900 2.900 5.500-5.800" fill="none" stroke="#fff" stroke-width="2.300"/></svg></span></div>
 
   <ul class="knoppen">
     <li style="--i:0">
       <a class="rij hoofd" href="https://www.webpakket.nl/gratis-websiteconcept?lp=%2F" target="_blank" rel="noopener">
         <span class="vak"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15"/><path d="M3 9h18M6 6.800h.01M8.600 6.800h.01"/></svg></span>
-        <span><b>Gratis website concept aanvragen</b><span class="keur"><img src="/assets/google-g.webp" width="15" height="15" alt="Google"><strong>4,9</strong><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z"/></svg><span>35+ reviews</span><svg class="v" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500l2.700 2.100 3.400-.3 1.100 3.200 2.900 1.800-.9 3.300.9 3.300-2.900 1.800-1.100 3.200-3.400-.3L12 21.700l-2.700-2.100-3.400.3-1.100-3.200-2.900-1.800.9-3.300-.9-3.300 2.900-1.800 1.100-3.200 3.400.3z"/><path d="m7.800 11.800 2.900 2.900 5.500-5.800" fill="none" stroke="#fff" stroke-width="2.300"/></svg></span></span>
+        <span><b>Gratis website concept aanvragen</b><span class="plek"><i></i><span>Kijk of je in aanmerking komt</span></span></span>
         <svg class="eind schuin" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M6.500 4H16v9.500"/></svg>
       </a>
     </li>
@@ -141,14 +148,18 @@ svg{display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:
     </li>
   </ul>
 
-  <div class="onder"><nav class="volg" aria-label="Volg mij">
+  <footer class="onder"><nav class="volg" aria-label="Volg mij">
     <a href="https://www.tiktok.com/@thijsmaaktwebsites" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3v12.200a3.800 3.800 0 1 1-3.800-3.800M13 3c.3 3 2.400 5 5.500 5.200"/></svg></a>
     <a href="https://www.instagram.com/thijs.maaktwebsites/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="4.800"/><circle cx="12" cy="12" r="4"/><path d="M16.800 7.200h.01" stroke-width="2.400"/></svg></a>
     <a href="https://www.linkedin.com/in/thijs-rutten-3a0b401b8" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.500 10v9M5.500 5.500h.01M10.500 19v-9M10.500 14a4 4 0 0 1 8 0v5"/></svg></a>
   </nav>
-  <a class="site" href="/"><b>Thijs</b>maakt<b>websites</b>.nl</a></div>
+  <div class="info"><a href="/">thijsmaaktwebsites.nl</a><a href="/privacybeleid">Privacy</a><a href="/algemene-voorwaarden">Voorwaarden</a><span>Geen cookies</span></div></footer>
 </main>
 <script>
+/* Plekken voor een gratis concept deze week. Vul hier het echte aantal in, bijvoorbeeld 2. Bij 0 staat er geen aantal in de knop */
+const PLEKKEN = 0;
+if (PLEKKEN > 0) document.querySelector('.plek span').insertAdjacentHTML('beforebegin', `<b class="nog">Deze week nog ${PLEKKEN} ${PLEKKEN === 1 ? 'plek' : 'plekken'}</b>`);
+
 document.querySelectorAll('button[aria-controls]').forEach(k => k.addEventListener('click', () => {
   const open = k.getAttribute('aria-expanded') !== 'true';
   document.querySelectorAll('button[aria-controls]').forEach(a => { const o = a === k && open; a.setAttribute('aria-expanded', o); a.parentElement.classList.toggle('open', o); });
