@@ -21,7 +21,7 @@ module.exports = async (req, res) => {
   const wie = leesCode(b.code); if (!wie) return res.status(404).json({ ok: false });
   /* de nieuwste aanvraag met dit mailadres en bedrijf op de beheerpagina */
   const bij = f => noteer(d => { const l = d.leads.filter(l => l.mail === wie.email && l.bedrijf === wie.bedrijf).sort((a, b) => b.sinds.localeCompare(a.sinds))[0]; return l ? f(l) : false; });
-  if (!b.antwoorden && !gezien.has(b.code)) { if (gezien.size > 2000) gezien.clear(); gezien.add(b.code); if (!/\?kijk/.test(req.headers.referer || '')) await bij(l => l.t.some(t => t.i === 'oog') ? false : void l.t.push(moment('oog', 'Portaal geopend'))); }
+  if (!b.antwoorden && !gezien.has(b.code) && !/\?kijk/.test(req.headers.referer || '')) { if (gezien.size > 2000) gezien.clear(); gezien.add(b.code); await bij(l => l.t.some(t => t.i === 'oog') ? false : void l.t.push(moment('oog', 'Portaal geopend'))); }
   if (!b.antwoorden) return res.status(200).json({ ok: true, naam: wie.naam, bedrijf: wie.bedrijf, website: wie.website, telefoon: wie.telefoon });
 
   const nu = Date.now(), eerder = (keer.get(b.code) || []).filter(t => nu - t < 3600000);
