@@ -2,13 +2,14 @@
 // De code is de aanvraag zelf, versleuteld (zie _portaal.js). Er wordt hier niets bewaard.
 const { leesCode } = require('./_portaal');
 const { NAAR, opmaak, stuur, voornaam, contact } = require('./_mail');
+const { moment, mailMoment, noteer } = require('./_opslag');   // tijdlijn op /beheer
 const schoon = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 const lijst = (x, max, n) => (Array.isArray(x) ? x : []).slice(0, max).map(s => schoon(s, n)).filter(Boolean);
 /* bestandstype komt uit de inhoud, niet uit de naam */
 const soortVan = b => b.subarray(0, 3).equals(Buffer.from([0xff, 0xd8, 0xff])) ? 'jpg' : b.subarray(0, 4).toString('latin1') === '\x89PNG' ? 'png' : b.subarray(0, 5).toString() === '%PDF-' ? 'pdf' : b.subarray(0, 4).toString() === 'RIFF' && b.subarray(8, 12).toString() === 'WEBP' ? 'webp' : /<svg[\s>]/i.test(b.subarray(0, 3000).toString()) && !/<script|<foreignObject|\son\w+\s*=|javascript:/i.test(b.toString()) ? 'svg' : '';
 /* we bellen de volgende werkdag, gerekend in Nederlandse tijd */
 const belDag = () => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Amsterdam' })); do d.setDate(d.getDate() + 1); while (d.getDay() % 6 === 0); return ['', 'maandag', 'dinsdag', 'woensdag', 'donderdag', 'vrijdag'][d.getDay()]; };
-const keer = new Map();   // een rem per link tegen misbruik
+const gezien = new Set(), keer = new Map();   // een rem per link tegen misbruik
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -18,6 +19,9 @@ module.exports = async (req, res) => {
   let b = {}; try { b = (typeof req.body === 'string' ? JSON.parse(req.body) : req.body) || {}; } catch (e) { return res.status(400).json({ ok: false }); }
   if (!process.env.RESEND_API_KEY) { console.error('RESEND_API_KEY ontbreekt'); return res.status(503).json({ ok: false }); }
   const wie = leesCode(b.code); if (!wie) return res.status(404).json({ ok: false });
+  /* de nieuwste aanvraag met dit mailadres en bedrijf op de beheerpagina */
+  const bij = f => noteer(d => { const l = d.leads.filter(l => l.mail === wie.email && l.bedrijf === wie.bedrijf).sort((a, b) => b.sinds.localeCompare(a.sinds))[0]; return l ? f(l) : false; });
+  if (!b.antwoorden && !gezien.has(b.code)) { if (gezien.size > 2000) gezien.clear(); gezien.add(b.code); if (!/\?kijk/.test(req.headers.referer || '')) await bij(l => l.t.some(t => t.i === 'oog') ? false : void l.t.push(moment('oog', 'Portaal geopend'))); }
   if (!b.antwoorden) return res.status(200).json({ ok: true, naam: wie.naam, bedrijf: wie.bedrijf, website: wie.website, telefoon: wie.telefoon });
 
   const nu = Date.now(), eerder = (keer.get(b.code) || []).filter(t => nu - t < 3600000);
@@ -43,9 +47,13 @@ module.exports = async (req, res) => {
   const voor = voornaam(wie.naam);
   const bericht = { to: [NAAR], reply_to: wie.email, subject: `Bellen ${dag}: ${wie.bedrijf} heeft het portaal ingevuld`, ...opmaak({ kop: [`Bellen ${dag}:`, wie.bedrijf], voor: [`${wie.naam} heeft het portaal ingevuld en verwacht ${dag} een belletje.${bijlagen.length ? ' De bestanden zitten als bijlage bij deze mail.' : ''}`], kern: [['Beste nummer', telefoon], ['Branche', branche], ['Budget', wie.budget || nvt]], knoppen: contact(wie.naam, telefoon, `Hoi${voor ? ' ' + voor : ''}, met Thijs. Ik heb je antwoorden voor je gratis websiteconcept binnen.`), rijen, klein: `Antwoord op deze mail gaat direct naar ${wie.naam}.`, groet: false, preview: diensten.join(', ').slice(0, 90) }) };
   if (bijlagen.length) bericht.attachments = bijlagen;
-  if (!await stuur(bericht)) return res.status(502).json({ ok: false });
+  const nr = await stuur(bericht); if (!nr) return res.status(502).json({ ok: false });
 
   // de bevestiging bevat geen vrije tekst
-  await stuur({ to: [wie.email], reply_to: NAAR, subject: 'Je antwoorden zijn binnen', ...opmaak({ kop: [voor ? `Dank je, ${voor}.` : 'Dank je.', `We bellen je ${dag}.`], voor: [`Je antwoorden zijn goed binnengekomen. Waarschijnlijk bellen we je ${dag} nog even, om de laatste dingen kort te sluiten.`, 'Na dat belletje gaan we aan de slag met je drie concepten. Daarna kies jij, en je zit nergens aan vast.'], na: ['Nog iets vergeten? Antwoord gewoon op deze mail.'], hulp: true, preview: `We bellen je ${dag}, daarna gaan we aan de slag.` }) });
+  const dank = { to: [wie.email], reply_to: NAAR, subject: 'Je antwoorden zijn binnen', ...opmaak({ kop: [voor ? `Dank je, ${voor}.` : 'Dank je.', `We bellen je ${dag}.`], voor: [`Je antwoorden zijn goed binnengekomen. Waarschijnlijk bellen we je ${dag} nog even, om de laatste dingen kort te sluiten.`, 'Na dat belletje gaan we aan de slag met je drie concepten. Daarna kies jij, en je zit nergens aan vast.'], na: ['Nog iets vergeten? Antwoord gewoon op deze mail.'], hulp: true, preview: `We bellen je ${dag}, daarna gaan we aan de slag.` }) }, nr2 = await stuur(dank);
+  await bij(l => {
+    l.portaal = [['Branche', branche], ['Beste nummer', telefoon], ...rijen.slice(0, 9)].filter(r => r[1] !== nvt).map(([a, b]) => [a, [].concat(b).join(', ')]); if (l.st === 'Nieuw') l.st = 'Bellen';
+    l.t.push(moment('vink', 'Portaal ingevuld', bijlagen.length ? `Met ${beeld.toLowerCase()}. De bestanden zitten als bijlage bij de mail aan Thijs.` : '', { k: 'g' }), mailMoment(nr, bericht), ...(nr2 ? [mailMoment(nr2, dank)] : []));
+  });
   return res.status(200).json({ ok: true });
 };
