@@ -44,7 +44,7 @@ const bijwerken = async lijst => {
         if (!regels) continue;   // volgende keer
         const bel = m.titel.startsWith('Bel'), l = nieuweLead(bel ? 'bel' : 'aanvraag', { naam: wel(pak('Naam')) || (bel && !/^[\d+() -]+$/.test(m.titel.slice(15)) ? m.titel.slice(15) : ''), bedrijf: bel ? '' : pak('Bedrijf') || m.titel.slice(16), tel: pak('Telefoon', 'Telefoonnummer'), mail: pak('E-mail'), site: wel(pak('Website')) },
           bel ? [['Vraag', pak('Waarmee helpen')]].filter(r => wel(r[1])) : [['Budget', pak('Budget')], ['Hoe ver', pak('Hoe ver')], ['Herkent', pak('Herkent')], ['Moet opleveren', pak('Moet opleveren', 'Nieuwe site moet opleveren')]].filter(r => wel(r[1])), []);
-        l.sinds = m.w; l.t = [post, { ...moment(bel ? 'bel' : 'vorm', bel ? 'Vroeg om terug te bellen' : 'Aanvraag binnen', 'Overgenomen uit de mail', { k: 'a' }), w: m.w }]; d.leads.push(l);
+        l.sinds = m.w; l.t = [{ ...moment(bel ? 'bel' : 'vorm', bel ? 'Vroeg om terug te bellen' : 'Aanvraag binnen', 'Overgenomen uit de mail', { k: 'a' }), w: m.w }, post]; d.leads.push(l);
       } else if (/heeft het portaal ingevuld$/.test(m.titel) && m.naar === NAAR) {
         if (!regels) continue;
         const l = bij(m.antwoord || pak('E-mail'));
