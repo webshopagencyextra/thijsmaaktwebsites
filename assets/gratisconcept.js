@@ -2,7 +2,7 @@
    De aanvraag wordt nog NERGENS heen gestuurd: dat komt in verstuur() */
 (() => {
   const html = document.documentElement, main = document.querySelector('main'), knop = document.querySelector('.hoofd');
-  const REVIEWS = `<p class="keur"><svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.500c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><strong>4,9</strong><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z"/></svg><span>uit 35+ reviews</span></p>`;
+  const REVIEWS = `<p class="keur"><span><strong>150+</strong> websites gemaakt</span><span><svg class="g" viewBox="0 0 48 48" role="img" aria-label="Google"><path fill="#EA4335" d="M24 9.500c3.500 0 6.700 1.200 9.200 3.600l6.900-6.900C35.900 2.400 30.500 0 24 0 14.600 0 6.500 5.400 2.600 13.200l8 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.2-3.100-.4-4.600H24v9h12.900c-.6 3-2.300 5.500-4.800 7.200l7.700 6C44.400 38 47 31.800 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-8-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.400-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-8 6.200C6.500 42.600 14.600 48 24 48z"/></svg><strong>4,9</strong><svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.700 7.300.9-5.400 5 1.400 7.200L12 18l-6.400 3.600L7 14.400l-5.400-5 7.300-.9z"/></svg>gemiddeld</span></p>`;
   const svg = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d.split('|').map(p => `<path d="${p}"/>`).join('')}</svg>`;
   const PIJL = 'M4 12h16|M14 6l6 6-6 6', VINK = 'M5 12.500 10 17.500 19.500 7.500', TERUG = 'M20 12H4|M10 6l-6 6 6 6';
 
@@ -90,11 +90,12 @@
     if (n >= 0 && !html.classList.contains('gc-rand')) { html.classList.add('gc-rand'); getComputedStyle(document.getElementById('ruimte')).opacity; }
     clearTimeout(randWeg); if (n < 0) randWeg = setTimeout(() => html.classList.remove('gc-rand'), 1200);
     html.classList.toggle('gc', n >= 0); main.inert = n >= 0; gc.inert = n < 0;
-    if (n < 0) { speel(); if (vorige >= 0) { window.ring?.(-innerHeight * 0.3); knop.focus({ preventScroll: true }); } return; }
+    if (n < 0) { html.classList.remove('gc-vraag'); speel(); if (vorige >= 0) { window.ring?.(-innerHeight * 0.3); knop.focus({ preventScroll: true }); } return; }
     $$('[data-stap]').forEach(s => { const aan = +s.dataset.stap === n; s.classList.remove('in-v', 'in-t'); s.classList.toggle('aan', aan); if (aan && vorige >= 0 && vorige !== n) s.classList.add(n > vorige ? 'in-v' : 'in-t'); });
     $('.bouw').classList.toggle('weg', n === 0 || n === KLAAR); $('.bij').textContent = BIJ[n] || ''; $('.bij').classList.toggle('leeg', n < 2);
     $$('.vol').forEach((g, i) => g.classList.toggle('er', i < n - 1)); labels(n > vorige);
     $('.tel').textContent = n && n <= AANTAL ? `${n} van ${AANTAL}` : n === GEGEVENS ? 'Bijna klaar' : ''; $('.terug').style.visibility = n === KLAAR ? 'hidden' : '';
+    html.classList.toggle('gc-vraag', n > 0 && n < KLAAR);   // tijdens de vragen geen logo, alleen terug
     const baan = $('.baan'), af = Math.max(0, n - 1); baan.style.setProperty('--deel', af / GEGEVENS); baan.setAttribute('aria-valuenow', af);
     $('.rol').scrollTop = 0; if (vorige !== n) window.ring?.((n > vorige ? 1 : -1) * innerHeight * (vorige < 0 ? 0.3 : 0.06));   // de websites aan de zijkanten schuiven een klein stukje mee
     speel(); $('.aan h2').focus({ preventScroll: true }); if (n === GEGEVENS) invoer.forEach(breed);

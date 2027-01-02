@@ -6,7 +6,8 @@
 @media(max-width:620px){:root{--gc-s:.17}}
 
 /* overgang: naam wordt een klein logo, hoofd en knoppen gaan weg, de websites vervagen naar de zijkanten */
-h1{transform-origin:50% 0;transition:transform .95s var(--uit)}
+h1{transform-origin:50% 0;transition:transform .95s var(--uit),opacity .35s}
+.gc-vraag h1{opacity:0}.gc-vraag #gc .thuis{display:none}
 .kop{transition:transform .8s var(--uit),opacity .45s}
 .knoppen>li,.onder{transition:transform .65s var(--uit),opacity .35s}
 .knoppen>li{transition-delay:calc((3 - var(--i))*.04s)}
